@@ -1,0 +1,5 @@
+Origen: Guía 3 — Ejercicio 9 (aplicado a Gauss-Seidel y Relajación SOR)
+Fuente: 1er-parcial/guias-y-practicas/TP 03.pdf (pág. 3) y teoria/ppts-y-clases/CLASE6_25.md (págs. 37-56).
+
+Consigna:
+Resolver el sistema 6x6 del Ejercicio 9 de la Guía 3 con x^(0) = 0 y tol = 5 * 10^-6 mediante Gauss-Seidel (omega = 1.0) y Método de Relajación (SOR), comparando el efecto del factor omega.

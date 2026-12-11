@@ -1,0 +1,34 @@
+EJERCICIO: Guía 3 - Ejercicio 9 con Gauss-Seidel y SOR
+Script utilizado: ../sor.py
+Fundamento teórico: CLASE6_25.md (págs. 37-56) y Resumen Final.md (págs. 13-14).
+
+1. Cómo funciona SOR (según CLASE6_25.md págs. 53-56):
+- Parte de Gauss-Seidel escrito en función del residuo de cada fila r_i^(k):
+    x_i^(k+1) = x_i^(k) + r_i^(k) / a_ii
+- Multiplica ese paso por un factor de relajación omega (ω):
+    x_i^(k+1) = x_i^(k) + (ω * r_i^(k)) / a_ii
+- Casos según ω:
+    * ω = 1       -> Gauss-Seidel común.
+    * 1 < ω < 2   -> Sobre-relajación (acelera la convergencia).
+    * 0 < ω < 1   -> Sub-relajación (amortigua el paso).
+    * ω > 2       -> Diverge siempre.
+
+2. Resultados comparativos (Guía 3 Ej 9, x^(0) = 0, tol = 5e-6, Norma M, float64):
+Comando barrido: uv run 1er-parcial/03-sistemas-ecuaciones-lineales/gauss-seidel-sor/python/sor.py --sweep
+- Jacobi (referencia previa): 95 iteraciones
+- ω = 0.70 (sub-relajación):  91 iteraciones (CONVERGE)
+- ω = 1.00 (Gauss-Seidel):    50 iteraciones (CONVERGE, error real 1.250e-05, residuo 4.032e-06)
+- ω = 1.15 (sobre-relajación):36 iteraciones (CONVERGE)
+- ω = 1.30 (sobre-relajación):26 iteraciones (CONVERGE, error real 1.094e-06, residuo 4.760e-06)
+- ω = 1.45 (sobre-relajación):63 iteraciones (CONVERGE)
+- ω = 1.60:                  300 iteraciones (NO CONVERGE en max_iter)
+- ω = 1.85:                   72 iteraciones (DIVERGE)
+- ω = 2.05:                   46 iteraciones (DIVERGE)
+
+3. Conclusiones clave:
+- Gauss-Seidel (50 iter) reduce casi a la mitad las iteraciones respecto de Jacobi (95 iter) por usar los valores recién actualizados en la misma iteración.
+- Con sobre-relajación óptima (ω ≈ 1.30), SOR baja a 26 iteraciones (casi 4x menos que Jacobi) y mejora el error real (1.094e-06).
+- Un ω demasiado grande (≥ 1.60 en este sistema, y siempre para ω > 2) provoca oscilación y divergencia.
+
+4. Preguntas y respuestas sobre la resolución:
+(Se irán agregando acá a medida que surjan dudas.)

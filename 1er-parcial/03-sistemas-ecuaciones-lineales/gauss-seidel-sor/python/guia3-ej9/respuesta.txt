@@ -1,0 +1,8 @@
+Fundamento teórico: CLASE6_25.md (págs. 37-56) y Resumen Final.md (págs. 13-14).
+
+El método SOR modifica Gauss-Seidel multiplicando el residuo por fila por un factor de relajación ω: x_i^(k+1) = x_i^(k) + (ω * r_i^(k)) / a_ii.
+
+Para el sistema de Guía 3 Ej 9 (x^(0) = 0, tol = 5e-6, Norma M):
+- Gauss-Seidel (ω = 1.00): converge en 50 iteraciones (vs. 95 de Jacobi).
+- SOR con sobre-relajación (ω = 1.30): converge en 26 iteraciones, con solución x = [2.63636, 3.01136, 0.22727, 4.52273, 9.45454, 3.92045]^T (error real 1.09e-6).
+- Para ω >= 1.85 (y teóricamente siempre para ω > 2) el método diverge.
