@@ -31,4 +31,9 @@ Comando barrido: uv run 1er-parcial/03-sistemas-ecuaciones-lineales/gauss-seidel
 - Un ω demasiado grande (≥ 1.60 en este sistema, y siempre para ω > 2) provoca oscilación y divergencia.
 
 4. Preguntas y respuestas sobre la resolución:
-(Se irán agregando acá a medida que surjan dudas.)
+
+P1: ¿Qué es ω (omega)? ¿Es parámetro de entrada? ¿Mide sensibilidad al error? ¿Por qué bajan las iteraciones hasta un sweet spot y luego vuelven a subir?
+R1: ω es un parámetro de entrada elegido arbitrariamente por el usuario (Resumen Final.md pág. 14). NO mide sensibilidad al error (eso lo mide cond(A)); ω es un multiplicador del tamaño del paso de corrección en cada variable.
+    - Con ω = 1 (Gauss-Seidel), en cada fila se corrige exactamente r_i / a_ii para anular el residuo de esa fila; pero al mover x_i también cambian las demás filas (CLASE6_25.md pág. 55).
+    - Si el método avanza lento en la misma dirección, un 1 < ω < 2 moderado (ej. 1.30) "empuja un poco más allá" y acorta el camino -> bajan las iteraciones (50 -> 26).
+    - Si ω sube demasiado (ej. 1.45, 1.60), la corrección se pasa de largo de la solución, obligando a volver hacia atrás y rebotar (oscilación) -> vuelven a subir las iteraciones, hasta diverger (siempre para ω > 2, CLASE6_25.md pág. 56).
