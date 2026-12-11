@@ -1,0 +1,13 @@
+Origen: Guía 3 — Ejercicio 9
+Fuente: 1er-parcial/guias-y-practicas/TP 03.pdf (pág. 3) y 1er-parcial/guias-y-practicas/Resolución Ej9G3- Ignacio- RvCarla_vc.md
+
+Consigna:
+Programe el método de Jacobi y resuelva el siguiente sistema de ecuaciones lineales.
+Utilice x^(0) = 0 y considere una tolerancia de 5 * 10^-6.
+
+ 4 x1 - 2 x2        -   x4               =  0
+   x1 + 4 x2 -   x3        -   x5        =  5
+          x2 + 4 x3               -   x6 =  0
+-  x1               + 4 x4 -   x5        =  6
+      -   x2        -   x4 +   x5 -   x6 = -2
+             -   x3        -   x5 + 4 x6 =  6
