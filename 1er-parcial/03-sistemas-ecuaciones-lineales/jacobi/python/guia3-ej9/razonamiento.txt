@@ -36,4 +36,26 @@ c) Simple precisión (float32, equivalente a REAL(4)), parada por diferencia con
 - En float32 (REAL(4)), la precisión de máquina (~1.19e-7) impone un piso de error real (~4.3e-7) aunque se pida tol=1e-8.
 
 4. Preguntas y respuestas sobre la resolución:
-(Se irán agregando acá a medida que surjan dudas sobre el ejercicio.)
+
+P1: ¿Qué es el radio espectral y qué es rho(T_J) = 0.871495?
+R1: "rho" es la letra griega que simboliza el radio espectral de una matriz: el mayor valor absoluto de sus autovalores (max |lambda_i|).
+    Al escribir Jacobi como x^(k+1) = c + T_J * x^(k) con T_J = -D^(-1)(L+U), el error se multiplica por T_J en cada paso (e^(k+1) = T_J * e^(k)).
+    Por eso, Jacobi converge para cualquier x^(0) SI Y SOLO SI rho(T_J) < 1. Como 0.871495 < 1 pero está cerca de 1, converge lento (95 iteraciones).
+    La dominancia diagonal estricta es más fácil de chequear a mano y garantiza rho < 1, pero es condición suficiente, no necesaria.
+
+P2: ¿Qué es norma infinito y qué significa cond_inf(A) = 54.0909?
+R2: La norma infinito (o Norma M) de un vector es el máximo valor absoluto de sus componentes: ||v||_inf = max_i |v_i|.
+    Para matrices (norma inducida), es el máximo de la suma de valores absolutos por fila.
+    El número de condición cond_inf(A) = ||A||_inf * ||A^(-1)||_inf = 54.0909 mide cuánto puede amplificarse un error en los datos (A o b) o de redondeo hacia la solución x.
+    Un valor ~54 indica que el sistema está bien condicionado (no es sensible; un sistema mal condicionado tiene cond de miles o millones).
+
+P3: ¿Parada por diferencia y por residuo son dos técnicas de frenado distintas?
+R3: Sí. (1) Por diferencia: ||x^(k) - x^(k-1)|| < tol (mide cuánto cambió x entre dos pasos). (2) Por residuo: ||b - A x^(k)|| < tol (mide cuánto falla Ax = b).
+
+P4: ¿5e-6 es notación exponencial y equivale a 0.000005 (6 ceros contando el de la izquierda de la coma)?
+R4: Sí, exacto: 5e-6 = 5 * 10^(-6) = 0.000005 (un cero a la izquierda de la coma + 5 ceros después de la coma = 6 ceros antes del 5).
+
+P5: ¿Por qué el error real dio 2.780e-05 (mayor que tol=5e-6)? ¿Cortó antes? ¿Qué es el residuo?
+R5: El algoritmo NO conoce x_exacto mientras corre, así que no puede frenar midiendo ||x^(k) - x_exacto||. Solo mide ||x^(k) - x^(k-1)||.
+    En la iteración 95 el paso entre x^(95) y x^(94)} bajó de 5e-6 y cortó; pero como rho = 0.8715 es alto, los pasos son chicos aunque todavía falte bastante para llegar a x_exacto (de ahí 2.780e-05).
+    El residuo es r = b - A x^(k), es decir, cuánto se desvía A*x^(k) de b (sería 0 si x^(k) fuera exacto), y sirve como la otra métrica de corte.
