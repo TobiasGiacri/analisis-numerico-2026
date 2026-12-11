@@ -1,0 +1,22 @@
+# Ejercicios clave para repasar antes del Final
+
+Lista de ejercicios seleccionados (resueltos por cátedra o de parciales/guías avanzadas) para practicar en Python antes del examen final.
+
+---
+
+## 1. Sistemas de Ecuaciones Lineales — Métodos Directos
+
+- **Parcial SEL (Gauss, Inversa, Condición y Sensibilidad)**
+  - **Fuente:** `1er-parcial/parciales-anteriores/Ejercicio Resuelto de Parcial- SEL-V2.md` (incisos **a, b, c**) — Ing. Ezequiel Ayarzabal (UNMdP).
+  - **Qué evalúa:** pivoteo por diagonal casi nula (`0.2`, `0.1`, `0.2`), triangulación de Gauss, cálculo de inversa $A^{-1}$ y verificación ($A \cdot A^{-1} = I$), cálculo del número de condición ($\text{cond}_M(A)$) y cota de perturbación aceptable para no superar el `1.7%` de variación en $X$.
+- **Guía 3 — Ejercicio 1 (Gauss y Gauss-Jordan con Pivoteo Parcial)**
+  - **Fuente:** `1er-parcial/guias-y-practicas/Ejercicio Resuelto Guía TP N°3 - 1.md` y `1er-parcial/guias-y-practicas/TP 03.pdf`.
+  - **Qué evalúa:** triangulación de Gauss vs diagonalización de Gauss-Jordan y necesidad del pivoteo parcial.
+
+---
+
+## 2. Sistemas de Ecuaciones Lineales — Métodos Indirectos (Jacobi, Gauss-Seidel, SOR)
+
+- **Parcial SEL (Jacobi por residuo vs diferencia, y Gauss-Seidel)**
+  - **Fuente:** `1er-parcial/parciales-anteriores/Ejercicio Resuelto de Parcial- SEL-V2.md` (incisos **d, e, f**) — Ing. Ezequiel Ayarzabal (UNMdP).
+  - **Qué evalúa:** reordenamiento/pivoteo previo obligatorio para evitar ceros/valores chicos en la diagonal y lograr convergencia, diferencia entre cortar por residuo (`|r| < 5e-4`) vs cortar por diferencia (`|X_i - X_{i-1}| < 5e-4`), evolución del residuo con Gauss-Seidel y comparación con SOR (`ω`).

@@ -30,3 +30,4 @@ Most `.pdf`, `.docx`, `.pptx`, and `.odt` files have a pre-extracted plain-text 
   - `consigna.txt`: enunciado completo y referencia exacta de dónde salió (archivo/guía/página).
   - `razonamiento.txt`: resultados numéricos, comandos/parámetros usados y conclusiones en texto natural; **actualizarlo cada vez que el usuario haga nuevas preguntas sobre la resolución**, anotando preguntas y respuestas.
   - `respuesta.txt`: respuesta final entregable, densa y corta, al estilo de resolución de examen.
+- **Lista de repaso para el final:** registrar en [ejercicios-repaso-final.md](ejercicios-repaso-final.md) los ejercicios seleccionados (de parciales/finales/guías avanzadas) para repasar cada tema antes del final.
