@@ -59,3 +59,25 @@ P5: ¿Por qué el error real dio 2.780e-05 (mayor que tol=5e-6)? ¿Cortó antes?
 R5: El algoritmo NO conoce x_exacto mientras corre, así que no puede frenar midiendo ||x^(k) - x_exacto||. Solo mide ||x^(k) - x^(k-1)||.
     En la iteración 95 el paso entre x^(95) y x^(94)} bajó de 5e-6 y cortó; pero como rho = 0.8715 es alto, los pasos son chicos aunque todavía falte bastante para llegar a x_exacto (de ahí 2.780e-05).
     El residuo es r = b - A x^(k), es decir, cuánto se desvía A*x^(k) de b (sería 0 si x^(k) fuera exacto), y sirve como la otra métrica de corte.
+
+P6: ¿El radio espectral se da en las diapositivas de la cátedra?
+R6: NO aparece con ese nombre en las diapos de la cátedra (CLASE6_25.md usa norma de D^(-1)*C y demuestra la convergencia con dominancia diagonal estricta).
+    El radio espectral aparece en los libros de referencia (ej. Métodos Numéricos Aplicados con Software). Para el final de la cátedra alcanza con:
+    dominancia diagonal estricta => converge seguro (condición suficiente).
+
+P7: ¿El número de condición es otro método de cálculo?
+R7: No, no resuelve sistemas. Es un indicador (un número: cond(A) = ||A|| * ||A^(-1)||) que mide qué tan sensible es Ax = b a errores de redondeo o perturbaciones en A y b.
+    Si es chico (ej. ~54) el sistema es estable (bien condicionado); si es enorme (ej. 10^6), es muy sensible (mal condicionado).
+
+P8: ¿Por qué usar diferencia si residuo continuó más tiempo (101 vs 95 iter)? ¿No conviene siempre residuo? ¿Estaba mal usado 5e-6?
+R8: 5e-6 no estaba mal usado: simplemente se compara contra la métrica elegida (diferencia o residuo), no contra el error real.
+    Residuo tarda un poco más porque exige que A*x(k) esté cerca de b; diferencia corta cuando x(k) y x(k-1) se mueven poco.
+    No se usa siempre residuo porque: (1) calcular b - A*x(k) cuesta una multiplicación matriz-vector extra por iteración (la diferencia es gratis), y (2) en sistemas mal condicionados, un residuo chico tampoco garantiza error chico en x.
+
+P9: ¿Por qué mientras corre no conoce x_exacto?
+R9: Porque justamente estamos corriendo Jacobi para encontrar la solución desconocida: el método avanza paso a paso (x(0) -> x(1) -> x(2) ...) sin saber cuánto vale la respuesta exacta.
+    En Python calculamos x_exacto aparte con np.linalg.solve solo como referencia de laboratorio para medir el error real al terminar.
+
+P10: ¿Qué significa x^{(k)} y T_J? ¿x^{(k)} es potencia?
+R10: NO es potencia. Se escribe x(k) (con paréntesis arriba para no confundir con potencia) para indicar el vector x en la iteración k (x(0) inicial, x(1) iteración 1, x(k+1) iteración siguiente).
+     T_J es "T sub J" (T de matriz de iteración, sub J de Jacobi): en cada paso el algoritmo aplica x(k+1) = c + T_J * x(k).
