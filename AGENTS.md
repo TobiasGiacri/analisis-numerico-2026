@@ -14,3 +14,10 @@ Most `.pdf`, `.docx`, `.pptx`, and `.odt` files have a pre-extracted plain-text 
 ## Code & Program Folders
 
 - Fortran programs (`.f90`, `.f`) are grouped in self-contained folders alongside their input/output `.dat`/`.txt` files and Gnuplot `.p` scripts, organized by exam (`1er-parcial/`, `2do-parcial/`), topic, and numerical method.
+
+## Workflow de Estudio y Práctica con Python (`uv`)
+
+- **Objetivo:** el foco está en **entender el método numérico** y resolver los ejercicios (especialmente los más avanzados de cada guía), no en la implementación desde cero.
+- **Entorno único:** usar un único proyecto/entorno `uv` en la raíz del repositorio para reutilizarlo desde cualquier carpeta de método (`uv run ...`).
+- **Estructura por método:** dentro de la carpeta de cada método numérico (junto a sus programas en Fortran), crear una subcarpeta `python/` para su alternativa en Python.
+- **Modo de trabajo:** cuando el usuario indique un método (o grupo de métodos), usar librerías numéricas de Python (`numpy`, `scipy`, `matplotlib`, `sympy`, etc., y wrappers propios cuando una variante de cátedra no exista directa en la librería) exponiendo los **parámetros configurables equivalentes a los de Fortran** (por ejemplo: paso `h`, tolerancia, condiciones iniciales/frontera, factor de relajación `ω`, iteraciones máximas, etc.). Permitir al usuario especificar los valores de entrada, correr las pruebas/gráficos y analizar los resultados para responder las preguntas de la guía.
