@@ -1,0 +1,1181 @@
+<!-- Source: CLASE6_16.pdf -->
+
+<!-- Page 1 -->
+
+Análisis Numérico
+     para Ingeniería
+
+Clase Nro. 6
+
+---
+
+<!-- Page 2 -->
+
+Sistemas de Ecuaciones Lineales
+
+  Temas a tratar:
+
+     Normas Vectoriales y Matriciales.
+     Análisis de Sensibilidad de Sistemas Lineales.
+     Número de Condición.
+     Estimación del Error Relativo de la solución.
+     Método de Jacobi.
+     Método de Gauss-Seidel.
+     Análisis de la Convergencia de Jacobi.
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016   2
+
+---
+
+<!-- Page 3 -->
+
+Propiedades de las Normas Vectoriales
+    Para que una norma vectorial sea considerada como tal,
+    debe cumplir lo siguiente:
+
+
+
+                                                                   n
+   1)       ∥x∥≥0                              ∀ x∈R
+   2)       ∥x∥=0                              ⇔ x es el vector nulo
+                                                                 n
+   3)       ∥⋅x∥=∣∣⋅∥x∥                      ∀ ∈R y x∈R
+                                                              n
+   4)       ∥x y∥≤∥x∥∥ y∥                    ∀ { x , y }∈ R
+
+
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016   3
+
+---
+
+<!-- Page 4 -->
+
+Algunas Normas Vectoriales
+   Norma Infinito ó Norma M
+
+
+                                   ∥x∥M =máx ∣xi∣
+                                                 1≤i≤n
+
+
+
+
+   Norma Euclidiana ó Norma E
+
+
+
+                                                  
+                                                       n
+                                                               2
+                                     ∥x∥E = ∑ xi
+                                                      i=1
+
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016   4
+
+---
+
+<!-- Page 5 -->
+
+Propiedades de las Normas Matriciales
+   Para que una norma matricial sea considerada como tal,
+   debe cumplir lo siguiente:
+
+
+
+                                                                       nxn
+  1)        ∥ A∥≥0                                ∀ A∈R
+  2)        ∥ A∥=0                                ⇔ A es la matriz nula
+                                                                     nxn
+  3)        ∥⋅A∥=∣∣⋅∥ A∥                        ∀ ∈R y A∈R
+                                                                 nxn
+  4)        ∥ AB∥≤∥A∥∥B∥                        ∀ { A , B }∈ R
+                                                                 nxn
+  5)        ∥ A⋅B∥≤∥A∥⋅∥B∥                        ∀ { A , B }∈ R
+
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016         5
+
+---
+
+<!-- Page 6 -->
+
+Algunas Normas Matriciales
+   Norma Infinito ó Norma M
+
+                                                              n
+                                ∥A∥M = máx ∑ ∣aij∣
+                                                1≤i≤m        j=1
+
+
+
+
+   Norma L
+
+                                                               m
+                                   ∥A∥L= máx ∑ ∣aij∣
+                                                 1≤ j≤n       i=1
+
+
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016   7
+
+---
+
+<!-- Page 7 -->
+
+Norma de Frobenius
+   Posee una forma muy similar a la norma euclidiana
+   para vectores
+
+
+
+
+                                              √
+                                                   m        n
+                               ∥ A∥F = ∑ ∑ ∣ai , j∣                     2
+
+                                                  i=1 j=1
+
+
+
+
+Ing. Francisco A. Lizarralde    Facultad de Ingeniería - UNMDP - 2016       8
+
+---
+
+<!-- Page 8 -->
+
+Utilización de las Normas
+   El concepto de norma de una matriz o vector es
+   una generalización del concepto de valor absoluto
+   o de módulo de un número complejo.
+
+   Las normas nos permiten calcular una medida de
+   la magnitud asociada a los vectores y matrices.
+
+   Los vectores y matrices, a diferencia de los
+   números escalares, están constituidos por varios
+   elementos.
+
+   Por lo tanto, si bien no es posible comparar
+   directamente dos vectores o dos matrices, si se
+   pueden comparar sus normas.
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016   9
+
+---
+
+<!-- Page 9 -->
+
+Sensibilidad
+    Se considera que un Sistema de Ecuaciones Lineales es sensible, si
+    al modificar alguno de los coeficientes de la matriz ó de los términos
+    independientes, la solución varía, pero en una proporción mayor.
+
+   Consideremos el siguiente Sistema:
+
+
+
+                               [                                     ][ ] [ ]
+                                    3.02 −1.05  2.53 x 1    −1.61
+                                    4.33  0.56 −1.78 ⋅ x 2 = 7.23
+                                   −0.83 −0.54  1.47 x 3    −3.38
+
+
+
+
+                                                         [ ]
+                                                        1
+                                   Solución:         x= 2
+                                                       −1
+
+Ing. Francisco A. Lizarralde          Facultad de Ingeniería - UNMDP - 2016     10
+
+---
+
+<!-- Page 10 -->
+
+Sensibilidad (II)
+   Si ahora modificamos levemente uno de los coeficientes de la matriz.
+
+
+
+
+                           [                                    ][ ] [ ]
+                                3.00    −1.05           2.53 x 1    −1.61
+                                4.33     0.56          −1.78 ⋅ x 2 = 7.23
+                               −0.83    −0.54           1.47 x 3    −3.38
+
+
+
+
+                                                 [                    ]
+                                               1.12767729
+                           Solución:        x= 6.52208910
+                                               0.73326549
+
+
+Ing. Francisco A. Lizarralde       Facultad de Ingeniería - UNMDP - 2016    11
+
+---
+
+<!-- Page 11 -->
+
+Sensibilidad (III)
+                La perturbación introducida en el sistema es:
+
+
+
+         ∥[    3.02 −1.05 2.53
+               4.33
+              −0.83 −0.54  1.47             ] [
+                                   3.00 −1.05 2.53
+                     0.56 −1.78 − 4.33   0.56 −1.78
+                                  −0.83 −0.54 1.47                           ]∥   M
+                                                                                      =0.02
+
+
+
+
+                                La variación de la solución es:
+
+
+
+                        ∥[     1.12767729
+                               6.52208910 −
+                               0.73326549   ] [ ]∥
+                                             1
+                                             2
+                                            −1                  M
+                                                                    =4.52208910
+
+
+Ing. Francisco A. Lizarralde      Facultad de Ingeniería - UNMDP - 2016                       12
+
+---
+
+<!-- Page 12 -->
+
+Sensibilidad (IV)
+        Una modificación de menos del 0,3 %, en la matriz A
+
+
+             ∥ A− A *∥M          0.02
+                               =      = 0.0029985 = 0.29985 %
+                  ∥ A∥M          6.67
+
+
+
+                  Produjo una variación del 226 %, en la solución.
+
+
+     ∥X− X *∥M               4.52208910
+                           =            = 2.26104455 = 226.104455 %
+          ∥X∥M                    2
+
+Ing. Francisco A. Lizarralde    Facultad de Ingeniería - UNMDP - 2016   13
+
+---
+
+<!-- Page 13 -->
+
+Ejemplo gráfico de sensibilidad (I)
+
+                                                                 Recta
+                                                                 Incertidumbre
+                                                                 de los datos
+       Incertidumbre
+       de la solución
+
+
+
+
+                                        Intersección
+
+
+
+
+                               Incertidumbre
+                               de la solución
+
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016             14
+
+---
+
+<!-- Page 14 -->
+
+Ejemplo gráfico de sensibilidad (II)
+
+                                                                 Recta
+                                                                 Incertidumbre
+                                                                 de los datos
+        Incertidumbre
+        de la solución
+
+
+
+
+                                          Intersección
+
+
+
+
+                               Incertidumbre
+                               de la solución
+
+Ing. Francisco A. Lizarralde    Facultad de Ingeniería - UNMDP - 2016            15
+
+---
+
+<!-- Page 15 -->
+
+Número de Condición
+   Cuando un sistema es muy sensible, pequeñas perturbaciones en la
+   matriz A, o en el vector de términos independientes, provocan grandes
+   cambios en la solución. Este fenómeno está a menudo asociado con un
+   elevado número de condición de la matriz A.
+
+                     Número de Condición de una Matriz
+
+                               Cond  A=∥ A∥⋅∥ A                       ∥
+                                                                       −1
+
+
+
+
+                     Y se cumple que:
+
+
+                               1=∥I∥⋅∥I           −1
+                                                     ∥≤Cond  A
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016        16
+
+---
+
+<!-- Page 16 -->
+
+Análisis de Sensibilidad
+    Analizaremos la sensibilidad de un sistema en el cuál, los coeficientes
+    de A y de b están levemente perturbados.
+
+
+                           ( A+ Δ A)⋅( X+ Δ X )=(b+ Δ b)
+
+
+
+    Si las perturbaciones             ∥Δ A∥               y       ∥Δ b∥      son pequeñas
+
+
+
+
+                       Se espera que          ∥Δ X∥              también lo sea.
+
+Ing. Francisco A. Lizarralde    Facultad de Ingeniería - UNMDP - 2016                  17
+
+---
+
+<!-- Page 17 -->
+
+Caso I - Perturbación solo en b
+                                  A⋅( X +Δ X )=(b + Δ b)
+  Distribuyendo el producto, obtenemos:
+
+                                                                           −1
+                   A⋅X + A⋅Δ X =b+ Δ b ⇒ Δ X= A ⋅Δ b
+   Aplicando propiedades de las normas, tenemos:
+
+                                      ∥Δ X∥ ≤ ∥ A ∥⋅∥Δ b∥            −1
+
+
+                                       ∥b∥ ≤ ∥ A∥⋅∥X∥
+    Y multiplicando miembro a miembro, obtenemos:
+
+
+                               ∥Δ X∥⋅∥b∥≤ A ∥⋅∥ A∥⋅∥Δ b∥⋅∥X∥
+                                         ∥ −1
+
+
+Ing. Francisco A. Lizarralde       Facultad de Ingeniería - UNMDP - 2016        18
+
+---
+
+<!-- Page 18 -->
+
+Caso I - Perturbación solo en b
+    Reemplazamos por la definición de Cond(A):
+
+
+                       ∥Δ X∥⋅∥b∥≤Cond ( A)⋅∥Δ b∥⋅∥X∥
+
+
+                               Y finalmente reordenamos, para obtener:
+
+
+                                    ∥Δ X∥            ∥Δ b∥
+                                          ≤Cond ( A)⋅
+                                     ∥ X∥             ∥b∥
+
+Ing. Francisco A. Lizarralde         Facultad de Ingeniería - UNMDP - 2016   19
+
+---
+
+<!-- Page 19 -->
+
+Caso II - Perturbación solo en A
+   Si la perturbación sólo se produce en los elementos de la matriz A:
+
+
+                               ( A+ Δ A)⋅( X+ Δ X )=b
+
+
+
+             Mediante un razonamiento similar al anterior, obtenemos:
+
+
+                               ∥Δ X∥            ∥Δ A∥
+                                     ≤Cond ( A)⋅
+                                ∥ X∥             ∥A∥
+
+Ing. Francisco A. Lizarralde     Facultad de Ingeniería - UNMDP - 2016   20
+
+---
+
+<!-- Page 20 -->
+
+Caso III - Perturbación en A y b.
+   Si la perturbación se produce tanto en los elementos de la matriz A,
+   como en los elementos del vector b :
+
+
+                           ( A+ Δ A)⋅( X+ Δ X )=(b+ Δ b)
+
+
+      La cota de error relativo queda dada por la siguiente expresión:
+
+
+        ∥Δ X∥
+         ∥ X∥
+              ≤
+                                   Cond ( A)
+
+                               1−Cond ( A)⋅
+                                                 ⋅
+                                                   ∥Δ A∥ ∥Δ b∥
+                                           ∥Δ A∥ ∥ A∥
+                                                        +
+                                                          ∥b∥      [       ]
+                                            ∥ A∥
+Ing. Francisco A. Lizarralde       Facultad de Ingeniería - UNMDP - 2016       21
+
+---
+
+<!-- Page 21 -->
+
+Sensibilidad de Sistemas
+                   Cota de Error Relativo de la Solución
+
+        ∥Δ X∥
+         ∥ X∥
+              ≤
+                                   Cond ( A)
+
+                               1−Cond ( A)⋅
+                                                 ⋅
+                                                   ∥Δ A∥ ∥Δ b∥
+                                           ∥Δ A∥ ∥ A∥
+                                                        +
+                                                          ∥b∥      [            ]
+                                            ∥ A∥
+
+       Tener en cuenta que
+       para que la expresión                                              1
+       anterior sea válida
+                                                               ∥Δ A∥ <
+       debe cumplirse que :
+                                                                       ∥ A−1∥
+
+Ing. Francisco A. Lizarralde       Facultad de Ingeniería - UNMDP - 2016            22
+
+---
+
+<!-- Page 22 -->
+
+Métodos Iterativos
+
+
+   Un método iterativo es un método que va calculando
+   progresivamente aproximaciones a la solución de un
+   problema.
+
+   Cada aplicación del método, se denomina iteración y se
+   espera que la solución obtenida sea más aproximada
+   que la de la iteración anterior.
+
+   Este proceso se repite hasta que se satisfaga cierta
+   condición con respecto a la exactitud del resultado.
+
+
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016   24
+
+---
+
+<!-- Page 23 -->
+
+Métodos Iterativos                                                  (continuación)
+
+
+   A diferencia de los métodos directos, los métodos
+   iterativos, no finalizan luego de una secuencia finita de
+   pasos, sino que se puede interrumpir el proceso, una vez
+   alcanzada la exactitud deseada en la solución.
+
+   Los métodos iterativos se utilizan cuando no se conoce
+   un método para obtener la solución en forma exacta, o
+   su obtención requiere de mucho esfuerzo de cálculo.
+
+   También se utilizan cuando una respuesta aproximada
+   es suficiente, y cuando el número de iteraciones es
+   relativamente reducido.
+
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016              25
+
+---
+
+<!-- Page 24 -->
+
+Método Iterativo de Jacobi
+
+   Partiendo    del                     A⋅x=b
+   Sistema original
+
+
+
+   Sustituimos A por:                   A=CD ⇒ CD⋅x=b
+
+   Donde D es una
+   matriz que contiene
+   sólo los elementos
+                                        C⋅xD⋅x=b
+   de la diagonal de A
+
+                                           −1                    −1    −1
+                                        D ⋅C⋅xD ⋅D⋅x=D ⋅b
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016        26
+
+---
+
+<!-- Page 25 -->
+
+Método Iterativo de Jacobi (II)
+
+                                −1                 −1                   −1
+                               D ⋅C⋅xD ⋅D⋅x=D ⋅b
+
+          Sustituyendo D.D-1, por la matriz identidad, nos queda:
+
+                                       −1                              −1
+                                     D ⋅C⋅xI⋅x=D ⋅b
+
+
+            Y finalmente, reordenando
+                                                 −1                    −1
+                                     x=−D ⋅C⋅xD ⋅b
+Ing. Francisco A. Lizarralde         Facultad de Ingeniería - UNMDP - 2016   27
+
+---
+
+<!-- Page 26 -->
+
+Método Iterativo de Jacobi (III)
+
+                                                 −1                   −1
+                                    x=−D ⋅C⋅xD ⋅b
+
+
+                               Renombrando a los productos obtenidos
+
+                                          −1                                 −1
+                                B=−D ⋅C                  y      Z=D ⋅b
+
+                                                Nos queda:
+
+                                              x=B⋅xZ
+
+Ing. Francisco A. Lizarralde         Facultad de Ingeniería - UNMDP - 2016        28
+
+---
+
+<!-- Page 27 -->
+
+Método Iterativo de Jacobi (IV)
+        Partiendo de la siguiente expresión:
+
+
+                                       x=Z +B⋅x
+
+
+        Y aplicando un esquema iterativo, de la forma:
+
+
+                                     (k +1)                  (k )
+                                 x            =Z + B⋅x
+
+
+        Podremos obtener la solución del sistema, siempre y cuando
+        dicho esquema resulte convergente.
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016   29
+
+---
+
+<!-- Page 28 -->
+
+Método Iterativo de Jacobi
+   Otra forma de escribir el esquema iterativo de Jacobi, es la siguiente:
+
+
+                                                    n
+                                             b i       aij k 
+                                   xik1
+                                           =     − ∑ ⋅x j
+                                             aii   j=1 aii
+                                                                   j≠i
+
+
+
+       Y sacando el denominador como factor común, nos queda:
+
+
+
+
+                                                        [                      ]
+                                                                         n
+                                              1
+                               x   i
+                                    k1
+                                            = ⋅ bi − ∑ aij⋅x jk
+                                             aii     j=1
+                                                                       j≠i
+
+
+Ing. Francisco A. Lizarralde           Facultad de Ingeniería - UNMDP - 2016       30
+
+---
+
+<!-- Page 29 -->
+
+Método Iterativo de Gauss-Seidel
+El método iterativo de Gauss-Seidel, es una mejora del método de Jacobi
+
+
+
+
+                                                          [                            ]
+                                                                           n
+                                               1
+                               x   i
+                                    k1
+                                             = ⋅ bi − ∑ aij⋅x jk
+                                              aii     j=1
+                                                                         j≠i
+
+
+
+   Podemos re-escribir el esquema anterior de la siguiente manera:
+
+
+
+
+                                       [                                                   ]
+                                                       i−1                         n
+                         1
+       x   i
+            k1
+                       = ⋅ b i − ∑ aij⋅x j − ∑ aij⋅x j
+                                          k         k 
+                        aii      j=1           j=i1
+
+
+Ing. Francisco A. Lizarralde               Facultad de Ingeniería - UNMDP - 2016               34
+
+---
+
+<!-- Page 30 -->
+
+Método Iterativo de Gauss-Seidel
+
+
+                               [                                                   ]
+                                               i−1                         n
+                        1
+       x   i
+            k1
+                      = ⋅ b i − ∑ aij⋅x j − ∑ aij⋅x j
+                                         k         k 
+                       aii      j=1           j=i1
+
+
+   Como al calcular la incógnita i (para i=2, 3, ...,n) en la iteración
+   (k+1), ya conocemos los valores de las incógnitas (x1, x2, …, xi-1 )
+   correspondientes a dicha iteración, podemos utilizarlas en el cálculo,
+   en lugar de los valores de la iteración anterior (k).
+
+
+
+
+                               [                                                       ]
+                                               i−1                             n
+                        1
+       x   i
+            k1
+                      = ⋅ b i − ∑ aij⋅x jk1
+                                               − ∑ aij⋅x jk 
+                       aii      j=1              j=i1
+
+
+Ing. Francisco A. Lizarralde       Facultad de Ingeniería - UNMDP - 2016                   35
+
+---
+
+<!-- Page 31 -->
+
+Detención del proceso iterativo
+    Existen diferentes formas de medir el acercamiento a la solución:
+
+
+
+     Medida 1:
+                                        ∥X k −X k −1∥
+                                                           
+                                            ∥X ∥k 
+
+
+
+
+                                 k                       k 
+      Medida 2:                ∥r ∥ = ∥A⋅X −b∥  
+
+
+Ing. Francisco A. Lizarralde    Facultad de Ingeniería - UNMDP - 2016   38
+
+---
+
+<!-- Page 32 -->
+
+Convergencia en Jacobi
+    Una matriz se considera estrictamente diagonalmente
+    dominante, si se cumple que:
+
+
+                                n
+
+                               ∑ ∣aij∣∣aii∣                  para i=1, 2, ,n
+                               j=1
+                               j≠i
+
+
+
+
+  sea       x = [ x 1, x 2 ,, x n ]             la solución del sistema     A⋅x=b
+
+
+Ing. Francisco A. Lizarralde        Facultad de Ingeniería - UNMDP - 2016            39
+
+---
+
+<!-- Page 33 -->
+
+Convergencia en Jacobi
+
+
+                                          [                               ]
+                                                            n
+                        1
+                 x i =    ⋅ bi − ∑ aij⋅x j                                   para i=1, 2,, n
+                        aii       j=1
+                                                        j≠i
+
+
+    La solución aproximada en la iteración k, es :
+
+                               x   k 
+                                          = [ x , x ,, x
+                                                     k 
+                                                     1
+                                                                k 
+                                                                2
+                                                                              k 
+                                                                              n      ]
+     Por lo tanto, el error de la componente i, en la iteración k, es :
+
+                               k                          k 
+                               ∈
+                               i          = x i−x          i          para i=1, 2,, n
+
+Ing. Francisco A. Lizarralde              Facultad de Ingeniería - UNMDP - 2016                   40
+
+---
+
+<!-- Page 34 -->
+
+Convergencia en Jacobi
+   Dado el esquema iterativo de Jacobi:
+
+
+
+
+                                                  [                             ]
+                                                                  n
+                                         1
+                          x    i
+                                k 
+                                       = ⋅ b i − ∑ aij⋅x jk −1
+                                        aii      j=1
+                                                                 j≠i
+
+
+
+    Escribimos el error de la componente i, en la iteración k, es:
+
+
+
+
+                                           [                          ] [                 ]
+                                                        n                            n
+                                   1                   1
+ ∈  k 
+    i      = x i −x      k 
+                          i      = ⋅ bi − ∑ aij⋅x j − ⋅ bi − ∑ aij⋅x jk−1
+                                  aii     j=1         aii     j=1
+                                                       j≠i                          j≠i
+
+
+
+Ing. Francisco A. Lizarralde            Facultad de Ingeniería - UNMDP - 2016             41
+
+---
+
+<!-- Page 35 -->
+
+Convergencia en Jacobi
+   Tomando al denominador como factor común, nos queda:
+
+
+
+
+                                                     [                                   ]
+                                                          n                  n
+                                                −1
+              ∈  (k)
+                 i     = ̄x i −x   (k )
+                                   i          =     ⋅ ∑ aij⋅̄x j − ∑ aij⋅x j(k−1)
+                                                aii   j=1          j=1
+                                                         j≠i                j≠i
+
+
+
+
+  Y reordenando los elementos de la sumatoria, obtenemos:
+
+
+
+
+                                          [                         ] [                            ]
+                                                n                                   n
+                               −1                                            −1
+  ∈(ki ) = ̄x i −x(ki ) =
+                               aii
+                                   ⋅           ∑ ij ̄ j j ) =
+                                                a ⋅( x −x (k−1)
+                                                                             a ii
+                                                                                  ⋅ ∑ aij⋅∈(k−1)
+                                                                                            j
+                                               j=1                                  j=1
+                                               j≠i                                 j≠i
+
+
+
+Ing. Francisco A. Lizarralde        Facultad de Ingeniería - UNMDP - 2016                              42
+
+---
+
+<!-- Page 36 -->
+
+Convergencia en Jacobi
+   Si llamamos Єmáx al máximo error producido en sus distintas
+   componentes, tenemos:
+
+                                    n                                    n
+        (k )
+        i
+            1
+           ∣ ii∣ j=1
+                      (k−1)  1
+                               ∣
+                            ∣ ii∣ j=1
+                                   j≠i
+                                         (k−1)
+
+                                                   ∣
+    ∣∈ ∣ = a ⋅ ∑ aij⋅∈ j ≤ a ⋅ ∑ ∣aij∣⋅∣∈máx ∣ ≤ δ⋅∣∈máx ∣
+                                                     (k −1)
+
+
+                                                                        j≠i
+
+
+
+
+     Y si denominamos delta a la componente de mayor valor absoluto,
+     tenemos:
+
+
+
+
+                                         {                                                        }
+                                              n            n             n              n−1
+
+                                             ∑ ∣a1j∣ ∑ ∣a 2j∣ ∑ ∣a3j∣                   ∑ ∣anj∣
+                                             j=2           j=1          j=1             j=1
+                                                           j≠2          j≠3
+                       = máx                          ,            ,             ,,
+                                              ∣a11∣         ∣a22∣         ∣a33∣          ∣ann∣
+Ing. Francisco A. Lizarralde             Facultad de Ingeniería - UNMDP - 2016                        43
+
+---
+
+<!-- Page 37 -->
+
+Convergencia de Jacobi
+   Vemos entonces que para que el método resulte convergente, el
+   error deberá ir decreciendo, conforme avancen las iteraciones.
+   Y para que ello suceda deberá cumplirse que δ < 1.
+
+                       Y para que δ < 1 deberá cumplirse que:
+
+
+                                n
+
+                               ∑ ∣aij∣∣aii∣              para i=1, 2,, n
+                               j=1
+                               j≠i
+
+
+
+
+               Es decir, la matriz debería ser
+        estrictamente diagonalmente dominante.
+Ing. Francisco A. Lizarralde         Facultad de Ingeniería - UNMDP - 2016   44
+
+---
+
+<!-- Page 38 -->
+
+Ejemplo de Aplicación
+
+
+
+                               [                                                       ]
+                          −8.26           1.26         5.30        1.02      0.04
+                           0.96         −12.03         −3.6        2.54      0.60
+                       A=  1.28           2.90       −12.81        2.49     −1.03
+                           3.60           1.26        −1.62        8.67     −1.10
+                           2.04           1.17        −2.31        0.30     −9.67
+
+
+                                                                  Valores Iniciales
+
+
+
+
+                         [ ]                                                   []
+                        0.02                                                     1.0
+                       −3.21                                                     1.0
+                    b=  0.24                                               x 0 = 1.0
+                        1.68                                                     1.0
+                       −5.59                                                     1.0
+
+
+
+                                   Cota de error : 10-10
+Ing. Francisco A. Lizarralde       Facultad de Ingeniería - UNMDP - 2016                   45
+
+---
+
+<!-- Page 39 -->
+
+Diferencia relativa entre dos iteraciones
+
+
+
+
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016   46
+
+---
+
+<!-- Page 40 -->
+
+Valor del Residuo
+
+
+
+
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016   47
+
+---
+
+<!-- Page 41 -->
+
+Comparación entre métodos
+Cantidad de operaciones para resolver un Sistema de n
+Ecuaciones Lineales con n >> 1.
+
+
+       Métodos Directos : Cantidad de Operaciones = (O) n3 / 3.
+
+
+       Métodos Indirectos : Cantidad de Operaciones = (O) n2.
+
+
+       Métodos Indirectos adaptados a matrices muy ralas :
+       Cantidad de Operaciones = (O) n
+
+
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016   48
+
+---
+
+<!-- Page 42 -->
+
+Ventajas de los Métodos indirectos
+   Necesitan una menor cantidad de operaciones
+   que los métodos directos para resolver
+   sistemas grandes.
+
+   La solución se obtiene a partir del refinamiento
+   de los valores iniciales propuestos, por lo tanto,
+   son auto-correctivos.
+
+   Son mucho menos sensibles a los errorres
+   acumulativos por redondeo, que los métodos
+   directos.
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016   49
+
+---
+
+<!-- Page 43 -->
+
+Método de Relajación (SOR)
+
+   Los métodos SOR (Succesive Over Relaxation) se
+   crearon para acelerar la convergencia de Gauss-
+   Seidel, sobre todo para cálculos manuales.
+   A partir del esquema de Gauss-Seidel, podemos
+   reescribir la expresión como:
+
+
+
+
+                                            [                                            ]
+                                                           i−1                    n
+        (k+ 1)         1                 (k + 1)
+   x   i          = x + ⋅ b i − ∑ aij⋅x j
+                               i
+                                (k )
+                                                 − ∑ aij⋅x j(k )
+                       aii      j=1                j=i
+
+
+
+
+                                                            Residuo en la iteración k
+Ing. Francisco A. Lizarralde           Facultad de Ingeniería - UNMDP - 2016            50
+
+---
+
+<!-- Page 44 -->
+
+Método de Relajación (SOR)
+
+
+                                          [                                             ]
+                                                        i−1                     n
+     (k+ 1)          1                 (k + 1)
+x   i           = x + ⋅ b i − ∑ aij⋅x j
+                          i
+                           (k )
+                                               − ∑ aij⋅x j(k )
+                     aii      j=1                j=i
+
+
+
+
+                                                      Es el residuo en la iteración k
+
+ Por lo que nos queda como:
+
+                                                                        (k )
+                                       (k +1)               (k )     r i
+                                  x   i          = x       i       +
+                                                                      aii
+Ing. Francisco A. Lizarralde           Facultad de Ingeniería - UNMDP - 2016            51
+
+---
+
+<!-- Page 45 -->
+
+Método de Relajación (SOR)
+ Una de las estrategias para acelerar la convergencia
+ consiste en hacer cero la componente de mayor valor
+ absoluto del residuo.
+
+ Sin embargo, Southwell y sus colaboradores pronto
+ observaron que llevar a cero a la componente máxima
+ del residuo, era menos eficiente que ”relajarlo” a un
+ valor más allá de cero (sobre-relajación), pues una
+ componente nula del residuo, puede hacer crecer a
+ las demás componentes.
+
+ Partiendo de la expresión de Gauss Seidel, y afectando
+ al residuo por un valor ω se puede obtener una mejora
+ en la velocidad de convergencia.
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016   52
+
+---
+
+<!-- Page 46 -->
+
+Método de Relajación (SOR)
+
+   Se puede demostrar que si el valor de ω mayor a 2
+   el método diverge.
+
+   Si el valor de ω es menor a 2 y mayor a 1 se denomina
+   sobre-relajación y si es menor a 1 sub-relajación.
+
+
+
+                                                                          (k )
+                                    (k +1)               (k )     ω⋅r    i
+                               x   i         = x        i       +
+                                                                   aii
+
+
+Ing. Francisco A. Lizarralde         Facultad de Ingeniería - UNMDP - 2016       53
+
+---
+
+<!-- Page 47 -->
+
+Método de Relajación (SOR)
+
+
+
+
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016   54
+
+---
+
+<!-- Page 48 -->
+
+PREGUNTAS ...
+
+
+
+
+Ing. Francisco A. Lizarralde   Facultad de Ingeniería - UNMDP - 2016   55
