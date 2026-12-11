@@ -1,6 +1,6 @@
-El sistema no es estrictamente diagonalmente dominante (en la fila 5: |1| < |-1|+|-1|+|-1| = 3), pero el método de Jacobi converge igualmente porque el radio espectral de su matriz de iteración verifica rho(T_J) = 0.8715 < 1 (condición necesaria y suficiente).
+Fundamento teórico: CLASE6_25.md (págs. 27-35, Método de Jacobi y Norma M) y Resumen Final.md (pág. 13).
 
-Con x^(0) = 0, tol = 5e-6 y criterio de corte por diferencia en norma infinito:
-- Converge en 95 iteraciones (101 iteraciones si se corta por norma del residuo).
-- Solución obtenida (float64): x = [2.63636, 3.01136, 0.22727, 4.52272, 9.45452, 3.92045]^T.
-- Error respecto de la solución exacta: 2.78e-5 (residuo 1.03e-5).
+En la fila 5 del sistema, |1| < |-1|+|-1|+|-1| = 3, por lo que la matriz NO es estrictamente diagonalmente dominante (no se cumple la condición suficiente de convergencia de la cátedra). Sin embargo, al aplicar el esquema iterativo de Jacobi con x^(0) = 0 y tol = 5e-6 usando Norma M (norma infinito) de la diferencia entre iterados sucesivos, el método converge en 95 iteraciones (101 si se corta por norma del residuo ||b - A*x||_M).
+
+Solución obtenida (REAL(8) / float64):
+x = [2.63636, 3.01136, 0.22727, 4.52272, 9.45452, 3.92045]^T.

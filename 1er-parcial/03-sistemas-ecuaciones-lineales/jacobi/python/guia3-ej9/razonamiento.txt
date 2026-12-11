@@ -81,3 +81,17 @@ R9: Porque justamente estamos corriendo Jacobi para encontrar la solución desco
 P10: ¿Qué significa x^{(k)} y T_J? ¿x^{(k)} es potencia?
 R10: NO es potencia. Se escribe x(k) (con paréntesis arriba para no confundir con potencia) para indicar el vector x en la iteración k (x(0) inicial, x(1) iteración 1, x(k+1) iteración siguiente).
      T_J es "T sub J" (T de matriz de iteración, sub J de Jacobi): en cada paso el algoritmo aplica x(k+1) = c + T_J * x(k).
+
+P11: ¿Lo del radio espectral salió de la cátedra o de un libro?
+R11: Salió de la bibliografía externa (teoria/libros/63937573-Metodos-Numericos-Aplicados-Con-Software-jb-Decrypted.md), NO de las diapos de cátedra.
+     Fundamento oficial de cátedra: CLASE6_25.md (págs. 27-35) y Resumen Final.md (pág. 13), que usan Norma M y dominancia diagonal estricta como condición suficiente.
+
+P12: ¿El residuo es lo mismo que el error? ¿Sabemos el error calculando el residuo?
+R12: NO son lo mismo y NO da el error exacto.
+     - Error real: e = x_exacto - x* (desconocido).
+     - Residuo: r = b - A*x* (mide cuánto se desvía A*x* de b).
+     Si cond(A) es chico (sistema bien condicionado), un residuo chico implica error chico; si cond(A) es grande (mal condicionado), un residuo chico puede esconder un error grande en x.
+
+P13: Si no conocemos x_exacto, ¿contra qué se calcula el residuo?
+R13: Se calcula contra b (los términos independientes), que SÍ son dato del problema.
+     Se reemplaza la aproximación x(k) en A*x(k) y se compara contra b: r = b - A*x(k). Si x(k) fuera exacto, r daría 0.
