@@ -1,0 +1,10 @@
+ * El error para n=2 y n=3 tienen orden del error O(h5), es decir, 
+   un polinomio cuadrático o cúbico tienen un error similar.
+   
+ * El coeficiente (-1/90) es mas pequeño que (-3/80) en valor
+   absoluto. Esta relación ocurre con todas las fórmulas de orden
+   par con las de orden impar que le sigue. En consecuencia, las
+   mas útiles son las de orden par.
+
+Error local (1/3) = -(1/90) * (h^5) * f''''(e)
+Error local (3/8) = -(3/80) * (h^5) * f''''(e)

@@ -1,0 +1,31 @@
+Metodo de punto fijo para sistemas de ecuaciones no lineales
+
+Utiliza la version sistematica del punto fijo para construir una relacion que garantice
+existencia y unicidad de la raiz.
+Se parte del sistema:        
+                                      F(x)=0
+y lo reescribimos como: 
+                                  x=x-LAMDA*F(x)=0     LAMDA matriz no singular
+
+Podemos denominar:              FI(x)=x-LAMDA*F(x)     si F(x) tiene derivada cont en 
+                                                       todo el dominio q se trabaje
+                                FI'(x)=I-LAMDA*F'(x)      I matriz identidad
+Se puede definir el siguiente esquema iterativo:
+
+                          Xk+1=FI(Xk) para k=1,2,...
+
+El cual converge rapidamente si la norma de FI'(x) es pequena para todo punto del dominio
+
+Se elige la matriz LAMDA de forma que dado un conjunto de valores iniciales Xo
+                        
+                             FI'(Xo)= I-LAMDA*F'(Xo)=0
+
+Si la matriz jacobiana F'(x) es no singular:
+                             
+                                  LAMDA= [F'(Xo)]^-1
+
+Si en el proceso de calculo de LAMDA resultara qye F'(Xo) es singular se debe elegir un
+nuevo valor para Xo de forma tal que se verifique que el determinante de LAMBDA <>0
+
+Desventaja:
+-Se debe  elegir un punto de partida que garantice que el jacobiano sea no singular.

@@ -1,0 +1,97 @@
+GUIA 3:
+	cosas que faltan del programa:
+		modularizacion del orden N(el programa solo calcula orden 1)
+		El programa no grafica + que si se tuviera la funcion origianal para comprar que la grafique tambien
+		Ajuste del paso H (no lo pude implementar de forma modularizada)
+	resu:
+		El programa debe calcualr ecuaciones diferenciales de orden 1..N con los valores iniciales, es decir, tenemos que tener
+	las derivadas de 1 a n y el (x0;y0).
+	TODOS los metodos son calcular la funcion aproximada con taylor (euler2, euler mod3,runge kutta4,runge kutta felberg6)
+	EL ERROR DE LA SERIE DE TAYLOR ES EL TERMINO QUE LE SIGUE AL QUE CALCULAMOS
+	POR ENDE EL ERROR DE LOS METODOS ES:
+	3 TERMINO PARA EULER (el error local es de O(h^3) y global O(h^2))
+	4 TERMINO PARA EULER MOD (el error local es de O(h^4) y global O(h^3))
+	5 TERMINO PARA RK (el error local es de O(h^5) y global O(h^4)) 
+	7 TERMINO PARA RKF (el error local es de O(h^7) y global O(h^6)) 
+GUIA 4:
+	cosas que faltan del programa:
+		los metodos de factorizacion junto con encontrar la solucion
+		calculo de errores 
+		generalizar y modularizar todo
+	resu:   (todo para matrices cuadradas)
+		metodos de resolucion O(N3/3)
+		gauss: lo que hace es triangular la matriz para encontrar la solucion 
+		gauss-jordan: mejora de gauss donde hace una doble triangulacion facil para encontrar el vector de soluciones
+		pivoteo, ya sea por culumnas o filas lo que intenta haces es dejar el mayor valor absoluto posible en las diagonales,
+		para casi todos los metodos recomiendo pivotear.
+		(GAUSS Y GAUS-JORDAN RESUELVEN MATRICES DDONDE SON DIAGONALMENTE DOMINANTES)
+
+		thomas: para resolver problemas con matrices tri diagonales.
+
+		metodos de resolucion, factorizados(LU) (A=L*U)
+		crout o doolittle, lo que hacen estos metodos es factorizar la matriz original tranformando en la multiplicacion de 2
+		matrices trianguladas, unos tienen 1 en la diagonal y la otra los valores reales.
+		en muhcos casos sirven para agilizar los calculos.
+		norma: cuantificamos el valor de una matriz o arreglo para comparaciones
+		numero de condicion: indica el nivel de sensibilidad que tiene nuestra matriz
+		
+		metodos iterativos O(N2)
+		lo que hacen estos metodos es partir de una solucion arbitraria e ir iterando para converger la sn inicial en la sn
+		correcta, suele finalizar cuando despues de cada iteracion no hay cambios notable. En estos metodos se requiere que la 
+		matriz sea diagonalmente dominante.
+		jacobi: calcula el valor del proximo resultado apartir de la matriz y del resultado anterior
+		gauss-seidel: mejora el metodo de jacobi(recomendado)
+		para detener estos metodos se suele utilizar las normas para verificar si hubo cambios considerables
+		Necesitan una menor cantidad de operaciones que los métodos directos para resolver sistemas grandes.
+		La solución se obtiene a partir del refinamiento de los valores iniciales propuestos, por lo tanto,
+		son auto-correctivos.
+		Son mucho menos sensibles a los errorres acumulativos por redondeo, que los métodos directos.
+GUIA 5:
+	cosas que faltan del programa:
+		metodo de crank-nicolson
+		generalizar y modularizar todo
+	resu: lo que se ve en esta unidad son ecuaciones diferenciales de segundo orden, como sabemos habra dx2 dy2 dxy dx dy, dependiendo donde esten los coeficientes, seran parabolicas, 	hiperbolicas o elipticas.
+	Lo que se tiene en comun para este tipo de problemas, son las condiciones frontera (dirichet y neumann) y condiciones iniciales 
+	elipticas: SON PROBLEMAS ESTACIONARIOS, es decir, no dependen del tiempo, suelen depender de x, y, z. 
+	para resovler este tipo de problemas tenemos los metodos:
+	diferencias finitas: lo que hace es crear una grilla divididad en bloques de ancho H y altura K, la cual tendra n nodos, que 	podemos expresar como matriz, luego discretizamos la funcion con taylor de segundo orden y para calcular cada nodo aplicamos el 	metodo de resolucion de gauss-seidel, de la forma que: mat(i,j)=el promedio del al rededor de 4 nodos.
+	ya que usamos el metodo de gauss-seidel podemos aprovechas el metodo SOR donde: 
+	mat(i,j)=mat(i,j)+w*(mat(i-1,j)+mat(i+1,j)+mat(i,j-1)+mat(i,j+1)-4*mat(i,j))/4. Siendo W un valor dependiende de la cantidad de 	nodos que haya.
+	parabolicas: son dependientes del espacio y el tiempo, es decir x,y,z y t. en este curso vemos unidimensionales en tiempo.
+	lo que vamos a obtner independiente del metodo es, como evoluciona nuestra funcion en el espacio respecto a t tiempo.
+	SI O SI teneos que tener condiciones iniciales y de borde.
+	metodo explicito:
+	primero debemos fijarnos las propiedades constantes de nuestra ecucaion ya sea, calor, electricidad etc, k, c y p
+	leugo debemos determinar un deltaX respectivo o un deletaT y calcular el restante.
+	con todas estas propiedades obtenidas generamos nuestra constante R, la cual si es mayor a 0.5 hace que el metodo se torne 	insetable.
+	el calculo se basa en:
+	x(i)=r*(xant(i+1.)+xant(i-1.))+(1.-2.*r)*xant(i), poruqe un vector y no una matriz? debido a que el problemas es unidimencional si 	no para cada tiempo habria una matriz
+	metodo de crank-nicolson: se caracterizaa por traer mas estabilidad a los metodos de resolucion de escueciones dif de segundo 	orden, y lo hace implicito el hecho de tener que resolver un sistemas de ecuaciones para cada paso en el tiempo
+	hiperbolicas: tambien dependen del tiempo y suelen ser unidimencionales, la diferencia de estas es que, tambien se requiere condicion de frontera y condiciones incilaes.
+	luego de tener el vector inicial, se calcula un segundo vector como promedio de los valores anteriores
+	xant=condicion incial
+	xant2(i)=xant(i-1)+xant(i+1)/2
+	y luego el vector actual:
+	x(j)=xant2(j-1)+xant2(j+1)-xant(j)
+	estos tipos de problemas suele darse con cuertas o determinados problemas fisicos los cuales poseen periodos y ciclos.
+GUIA 6:
+	lo que se da en esta unidad es, aproximar funciones con diferentes metodos, y tambien integrarlas.
+	los criterios principales son:
+	polinimio interpolante, se basa en el polinomio de taylor.
+	polinomio interpolante de lagrange: lo que haces es crear un polinomio de orden n-1 el cual
+	se basa en la combinacion des los puntos asociados a la funcion original (este se suele usar en funciones trigonometricas o logaritmicas)
+	polinomio de newton (diferencias finitas): se suele utilizar cuando los valors de x no estan muy separados, se crea la tabla de diferencias, estas se toman
+	como si fueran "derivadas" y se encuentra en polinomio de grado n-1 de una forma parecida a taylor
+	si los puntos no fueran equispaciados podriamos usar diferencias divididas.
+	splines cubicos: para cada distancia entre puntos calcula un polinomio de grado 3, es decir
+	si tuvieramos n puntos, obtendriamos n-1 polinomios de grado 3. este metodo se suele usar cuando queresmos que la aproximacion se acerque
+	DE FORMA GRAFICA a la funcion original
+	minimos cuadrados: Es un polinomio de grado n(eleccion) donde el criterio es que la diferencia entre puntos sea minima, sale de generar un sistema
+	de ecuaciones aplicando derivadas a cada coeficiente
+	INTEGRALES:
+	todas las integrales se resuelven transformando la funcion original en un polinomio de grado 1,2 o 3 aplicando diferencias finitas.
+	trapecios= pol 1 mucha sencillez		
+	simpson 1/3 = pol 2 menor error (SOLO SE PUEDE USAR SI N ES IMPAR)
+	simpson 3/8 = pol 3 error inbtermedio, y un poco mas complejo (CANTIDAD DE PUNTOS 3N+1 DONDE N ES LA CANTR DE ARCOS)
+	romberg es una mejora de trapecios (2^N+1 PUNTOS DONDE 2^N ES EL NUM MAX DE TRAPECIOS)
+	

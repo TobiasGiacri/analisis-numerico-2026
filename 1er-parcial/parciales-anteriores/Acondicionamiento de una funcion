@@ -1,0 +1,3 @@
+Error producido al calcular una funcion
+El valor de una funcion f(x) esta bien condicionado si la exactitud encontrada en el valor calculado para f(x) es casi la misma que la de x.
+El error relativo de la funcion es proporcional al error relativo de la variable 

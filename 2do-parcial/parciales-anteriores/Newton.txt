@@ -1,0 +1,26 @@
+El método de Newton utiliza iterativamente las rectas tangentes que pasan por las aproximaciones de la raiz.
+
+El método requiere una buena estimación inicial. De otro modo, la solución iterativa puede divergir o converger a una solución irrelevante.
+
+La tasa de convergencia iterativa del método es alta, cuando funciona (es cuadrática).
+
+El método de Newton puede encontrar raíces complejas si las variables se definen como complejas.
+
+
+               xn+1 = xn - [ f(xn ) / fprima(xn ) ]
+
+
+CONDICIONES SUFICIENTES PARA LA CONVERGENCIA.
+1 ) Existencia de la raíz en [a,b]
+          f(a)*f(b) < 0
+2) Unicidad de la raíz
+          fprima(x)<>0 para todo x perteneciente a [a,b]
+3) Concavidad
+          fsegunda(x)>0 o fsegunda(x)<0 para todo x perteneciente a [a,b]
+4 ) Intersección de todas las tangentes dentro de [a,b]
+La tangente a la curva en aquel extremo de [a,b] en el cual f ’(x) sea mínima deberá intersectar al eje x
+dentro del intervalo, a fin de asegurar que la sucesión de valores xi caiga dentro de [a,b].
+
+CONVERGENCIA cuadratica
+e(n+1)=(g''(eps)*en^2) / 2
+

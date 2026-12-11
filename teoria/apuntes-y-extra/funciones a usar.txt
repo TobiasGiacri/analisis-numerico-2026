@@ -1,0 +1,4 @@
+romberg  en carpeta Pili
+trapecios funciones chequeadas
+spline funciones cheqeadas
+todas las demas ten Todos los programas

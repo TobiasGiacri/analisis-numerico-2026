@@ -1,0 +1,33 @@
+Metodo punto fijo sistematico
+
+Como no es facil obtener un reordenamiento de manera que g(x) converja hacia la raiz 
+buscada se utiliza este metodo sistematico para calcular g(x), en vez de despejar 
+arbitrariamente una variable de f(x).
+Se basa en forzar el cumplimiento de la condicion suficiente de convergencia para g(x),
+de esta manera se asegura que g(x) converja hacia la raiz buscada.
+Se propone la siguiente funcion g(x):
+                                      g(x)= x-lamda*f(x)
+                                      g'(x)= 1-lamda*f'(x)
+Se determina el valor de lambda de forma tal que se cumpla la condicion de convergencia:
+                                    |g'(c)|<=L<1
+                               0< 1 -lamda*f'(x)<=L<1
+Si f'(x)>0 en [a;b]
+                           0<f'(x)min<|f'(x)|<f'(x)max
+                   0<lamda*f'(x)min<lamda*|f'(x)|<lamda*f'(x)max
+                 0<1-lamda*f'(x)max<1-lamda*|f'(x)|<1-lamda*f'(x)min<=L<1
+                
+              0<1-lamda*f'(x)max<G'(X)1-lamda*|f'(x)|<1-lamda*f'(x)min<=L<1
+
+Por lo tanto para que resulte convergente, el valor de lambda debe ser:
+                                  
+                                      lamda =     1
+                                               f'(x)max
+
+
+RESTRICCION: Se debe calcular en un intervalo donde f'(x) no cambie de signo.
+
+Ventajas:
+-No existe el problema de divergencia.
+-Converge mas rapido que punto fijo.
+Desventaja:
+-requiere la continuidad de la funcion.

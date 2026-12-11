@@ -1,0 +1,28 @@
+EDPH
+
+Se resuelve la ecuacion de la cuerda unidimensional usando diferencias finitas
+reemplazando las derivadas por cociente de diferencias
+
+Para la discretizacion se utiliza diferencias centrales para discretizar t y x
+No hay errores mezclados.
+Despejamos el valor de la solucion en t=tj+1
+
+En r=1 se logra estabilidad y convergencia
+
+Se tiene la necesidad de conocer los valores de u en un paso de tiempo anterior al inicio.
+Los valores de u en un tiempo anterior al inico se pueden obtener a partir de las 
+velocidades inciales especificas.
+
+Utilizaremos una aproximacion por diferencia central:
+
+Este valor v(x) es conocido ya que forma parte de las condiciones iniciales
+u(i,-1)=u(i,1)-2v(x)deltat
+
+Reemplazamos en la expresion hallada
+Obtenemos la solucion en t=1
+
+Para x              t cte
+i-1; i; i+1
+
+Para t              x cte
+j-1; j; j+1

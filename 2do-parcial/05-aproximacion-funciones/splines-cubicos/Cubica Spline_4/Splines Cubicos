@@ -1,0 +1,36 @@
+Interpolación por Splines Cúbicos
+
+Se utiliza cuando aumenta el grado del polinomio a aproximar.
+Es una aproximacion polinómica segmentaria, se divide el intervalo de aproximacion en 
+trazas para evitar aquellos puntos en los que la derivada cambia abruptamente.
+Se construye un polinomio diferente, en gral, para cada subintervalo.
+Se utiliza cuando es necesario que las funciones de interpolacion no solo pasen por los 
+puntos dato sino que copien fielmente la forma enmarcada por los mismos.
+
+dada una función f definida en [a, b] y un conjunto de números, 
+llamados nodos, a = x0 < x1 < x2 < ...< xn = b , 
+un polinomio interpolante cúbico spline S, para f, es una función que satisface 
+las siguientes condiciones:
+a) S es un polinomio cúbico denotado Sj en el subintervalo [xj , xj+1 ],
+ para cada j=0, 1,..., n-1.
+b) S(xj) = f(xj), para cada j=0, 1,..., n.
+c) Sj+1(xj) = Sj(xj+1), para cada j=0, 1,..., n-2.
+d) S'j+1(xj) = S'j(xj+1), para cada j=0, 1,..., n-2.
+e) S''j+1(xj) = S''j(xj+1), para cada j=0, 1,..., n-2
+
+FRONTERA LIBRE
+S''(x0) = S''(xn) = 0
+ii. FRONTERA SUJETA
+S'(x0) = f '(x0) y S'(xn) = f '(xn)
+
+Sj(x) = aj + bj (x-xj) +cj (x-xj)^2 + dj(x-xj)^3
+Calculo de los coeficientes:
+Procedimiento de calculo
+1)Los valores de aj y hj se obtienen a partr de los datos y con ellos se arma el sistema de ecuaciones cuya matriz es tridiagonal, la cual 
+surge de utilizar las condiciones de spline cubico y las de frontera libre o sujeta
+2)Resolviendo el sistema tridiagonal planteado, se obtienen los valores de cj
+3)Con los valores de aj y cj se calculan los valores de bj
+4)Con los valores de cj y hj se calculan los valores de dj
+
+Su principal ventaja es que los polinomios resultantes son de grado bajo. 
+La desventaja es que se trata de un tipo de aproximación segmentada.

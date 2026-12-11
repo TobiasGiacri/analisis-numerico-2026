@@ -1,0 +1,36 @@
+Sean X0,X1,...,Xn las aproximaciones a la solucion s, obtenidas en sucesivas
+iteraciones
+
+                  en=Xn-s
+
+Por lo tanto    e(n+1)=X(n+1)-s
+
+                      =Xn-(f(Xn)\f'(Xn))-
+
+                      =Xn-s-(f(Xn)\f'(Xn))
+
+                      =en -(f(Xn)\f'(Xn))
+
+                      =(f'(Xn)*en-f(Xn))\f'(Xn)    (1)
+
+Si expandimos f(Xn-en)
+ 
+f(Xn-en)= f(Xn)-f'(Xn)*en+[f''(c)]\2*(en**2)
+
+f(s)= f(Xn)-f'(Xn)*en+[f''(c)]\2*(en**2)
+
+0=f(Xn)-f'(Xn)*en+[f''(c)]\2*(en**2)
+
+Por lo tanto:
+
+f'(Xn)*en-f(Xn)= [f''(c)]\2*(en**2)    (2)
+
+Combinando (1) y (2) se obtiene
+
+e(n+1) = {[f''(c)]\2*(en**2)}\f'(Xn)
+
+Si denominamos c= f''(c)\(2*f'(Xn))
+
+Podemos afirmar que:
+
+|e(n+1)| = |c|*|en**2|

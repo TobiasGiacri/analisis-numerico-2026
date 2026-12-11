@@ -1,0 +1,33 @@
+Newton mi explicacion 
+
+El metodo de newton encuentra una raiz siemore y cuendo se conozxa una aproximacion inicial de dicha raiz xo.
+Se parte del desarrollo de Taylor en torno a una estimacion xo
+
+F(x)=0=f(xo) + f'(xo)(x-xo) + O(h**2)  donde h=x-xo
+
+Despejar x obtenemos una aproximacion de S devido  al ordel de truncamiento 
+
+X1= Xo -  f(x0)/f'(xo)           A dicha aproximacion la denominamos s1.
+									Esta aproximacion, es la interseccion con el eje x, de la recta tg a f(x)
+									en el punto xo 
+Y se resuelve el sigueinte esquema iterativo 
+
+Xi+1= Xi -  f(xi/f'(xi))
+
+La idea fundamental de este metodo es la evolucion analitica de rectas tangentes         (LA RAIS SE LLAMA S)
+La recta tg que pasa por (xo,f(xo)) es 
+			g(x)=f(xo) + f'(xo)(x-xo)
+	
+Se puede encontrar raices complejas si las variables se definen como complejas            
+
+condicion tb 
+
+max( f(a)/f'(a) ; f(b)/f'(b)  )<=(b-a)     que eso sea max significa que es el extremo del intervalo donde la f'(x)
+                                              sea minima. si este valor intersecta al eje x en el intervalo (a,b)
+                                               se asegura que la sucesion de valores xi caigan en ese intervalo.si no se 
+                                               cumple el metodo diverge. 
+
+una pregunta es que significa que esto no se cumpla y es una curva tipo s estirada que pasa por el eje x, 
+yo arraconco con un xo que choca con la curva, me voy con la recta tg  hasta un x1(osea choco nuevamente con el eje x)
+luego de ese x1 choco con una recta y vuelvo a chocar nuevamente con la curva, con la tg genero un x2, nuevamente voy con 
+una recta a la curva y ahi cuando hago la recta tg me voy a la verga.

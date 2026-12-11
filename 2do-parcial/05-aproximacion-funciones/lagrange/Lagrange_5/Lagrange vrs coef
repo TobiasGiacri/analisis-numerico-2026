@@ -1,0 +1,22 @@
+El metodo de Lagrange se calculas los coeficientes siempre especializados
+en un punto, porque dependen de la variable x.
+En cambio el metodo por coeficientes se resuelve un sistema de ecuaciones matricial
+y a partir de los valores de x, f(x) y p(X) RA=P donde R contiene los valores 
+que acompanan a los coeficientes, A es el vector de los coeficientes y P es el vector con
+los valores de P(X), que son iguales a los de f(x)
+
+Lagrange
+-Para puntos esquiespaciados o no
+-El polinomio aproximante es unico
+-Es un metodo facil de implementar
+-A medida que aumenta la cantidad de puntos, aumenta el grado del polinomio
+-A partir de n=4, aumenta la dificultad (mucho esfuerzo) del calculo, sea 
+-Para puntos esquiespaciados o no
+-El polinomio aproximante es unico
+-El sistema de n+1 ecuacion se resuelve por Gauss
+-Si n es grande el sistema se transforma en mal condicionado, inestable.
+No es favorable, los coeficientes pierden exactitud,
+-El algoritmo de programacion es sencillo
+
+Si los puntos no son tantos y no se requiere mucha exactitud utilizaria 
+coef determinados, es mas sencillo y menos gasto computacional.

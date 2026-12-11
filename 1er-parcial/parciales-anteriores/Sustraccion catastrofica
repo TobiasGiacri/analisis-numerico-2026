@@ -1,0 +1,9 @@
+Consiste en la sustraccion de dos numeros redondeados casi iguales. Este error se considera catastrofico ya que puede llegar a cancelar la exactitud
+de los digitos significativos principales y los reemplaza por digitos que tienen gran probabilidad de error de redondeo.
+Se produce cuando se restan dos valores muy similares entre si.
+Ejemplo
+numero A=122.9572
+numero B=123.1498
+
+A-B=-0.1926
+fl(A)-fl(B)=-0.1000

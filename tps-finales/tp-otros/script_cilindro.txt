@@ -1,0 +1,6 @@
+set xrange [0:10]
+set yrange [0:10]
+set palette rgb 33,13,10
+set title "Potencial y Campo Electrico"
+plot 'datos_cilindro.txt' with image,\
+       'datos_cilindro.txt' using 1:2:(($3 > 10) ? $4 / 16 : $4 * ($3 / 10) / 16):(($3 > 10) ? $5 / 16 : $5 * ($3 / 10) / 16) every 7:7 with vectors lc -1 filled notitle

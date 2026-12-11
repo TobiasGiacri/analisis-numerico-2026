@@ -1,0 +1,15 @@
+
+
+ Raiz
+ Limite inferior = 2.2 
+ Limite superior = 2.6
+
+ La raiz aproximada es 2.4302734375000004     
+
+ Error en y es 1.5209414757704209E-003
+ El error en x es 1.9531249999982236E-004
+
+ Numero de iteraciones es 11
+
+
+ 

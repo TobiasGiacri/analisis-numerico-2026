@@ -1,0 +1,7 @@
+Método de 1/3 de Simpson
+
+Aproximando con un polinomio de 2do. Grado, obtenemos: 
+
+((La integral de f(x)dx de x0 hasta x2))=(h\3)*(yo+4y1+y2)
+
+ Error = error local (para equiespaciados) = - (1/90)*(h^5)*f````(e) 

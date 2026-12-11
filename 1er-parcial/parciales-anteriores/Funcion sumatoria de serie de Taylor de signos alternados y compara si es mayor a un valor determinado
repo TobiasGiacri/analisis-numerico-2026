@@ -1,0 +1,34 @@
+function maxabsval (eps,n,x)   !sumatoria valores mayor a num
+
+integer i,n,sig,fact
+real aux,f,sumatoria,maxabsval,eps,x
+
+
+f=0
+sumatoria=0
+fact=1
+aux=1
+sig=-1
+
+If (eps<=1)then 
+  sumatoria= sumatoria +1
+  
+end if  
+
+Do i=1,n-1
+
+ aux=aux*x
+ fact=fact*i
+ sig=sig*(-1)
+  
+ f= sig*(aux/fact) 
+ 
+  If (eps<=abs(f)) then
+    sumatoria = sumatoria + f 
+  end if
+end do  
+
+     maxabsval=sumatoria 
+end function 
+ 
+end program 

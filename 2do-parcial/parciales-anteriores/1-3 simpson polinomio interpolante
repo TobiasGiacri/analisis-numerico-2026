@@ -1,0 +1,7 @@
+Con el metodo de 1/3 de simpson se obtiene arcos de parabola mediante
+ternas de puntos, obteniendo un polinomio que se ajusta mas a la forma real 
+a la forma real del polinomio. Con un polinomio aproximante se podria estar 
+obteniendo una forma que es totalmente ajena a la original.
+Sabiendo que la integral es el are bajo la curva, usar una funcion aproximante
+(minimos cuadrados) no sirve para este caso. En el caso de usar un polinomio 
+interpolante en el mismo intervalo, seria valido usar 1/3 o el interpolante para integrar

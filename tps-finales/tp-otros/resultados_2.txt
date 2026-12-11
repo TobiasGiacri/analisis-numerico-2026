@@ -1,0 +1,30 @@
+ Grado=:            1
+La varianza al cuadrado es:       0.087927
+El error cuadratico medio es:       0.287492
+ Grado=:            2
+La varianza al cuadrado es:       0.010184
+El error cuadratico medio es:       0.096794
+ Grado=:            3
+La varianza al cuadrado es:       0.002084
+El error cuadratico medio es:       0.043303
+ Grado=:            4
+La varianza al cuadrado es:       0.001062
+El error cuadratico medio es:       0.030566
+ Grado=:            5
+La varianza al cuadrado es:       0.000957
+El error cuadratico medio es:       0.028686
+ Grado=:            6
+La varianza al cuadrado es:       0.000979
+El error cuadratico medio es:       0.028678
+ Grado=:            7
+La varianza al cuadrado es:       0.001003
+El error cuadratico medio es:       0.028677
+ Grado=:            8
+La varianza al cuadrado es:       0.001024
+El error cuadratico medio es:       0.028618
+ Grado=:            9
+La varianza al cuadrado es:       0.001045
+El error cuadratico medio es:       0.028552
+ Grado=:           10
+La varianza al cuadrado es:       0.001044
+El error cuadratico medio es:       0.028167

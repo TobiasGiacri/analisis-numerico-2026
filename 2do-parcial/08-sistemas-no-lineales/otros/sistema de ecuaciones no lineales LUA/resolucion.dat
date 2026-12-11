@@ -1,0 +1,20 @@
+ RESOLUCION MEDIANTE QUASI NEWTON 
+
+ Iteracion:            1
+X( 1)=    0.3500000358
+X( 2)=       -Infinity
+X( 3)=    0.2649999893
+Error:     Infinity
+ .........................................
+ Iteracion:            2
+X( 1)=       -Infinity
+X( 2)=             NaN
+X( 3)=        Infinity
+Error:     Infinity
+ .........................................
+ Iteracion:            3
+X( 1)=             NaN
+X( 2)=             NaN
+X( 3)=             NaN
+Error:          NaN
+ .........................................

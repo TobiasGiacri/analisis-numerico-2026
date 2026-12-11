@@ -1,0 +1,6 @@
+*Aproxima con un pol.interpolante los n  puntos discretos EQUIESPACIADOS para luego integrarlo.
+
+*Error= INTEGRAL(a,b)[  ( (s(s-1)(s-2)...(s-n)/(N+1)! )* H^(N+1) * F'(N+1)'(e) ]dx
+
+*N-C CERRADAS: cuando los extremos de integracion coincidan con los del intervalo de trabajo
+      

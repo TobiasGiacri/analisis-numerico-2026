@@ -1,0 +1,10 @@
+inverir matriz metodos indirectos 
+
+SI A es la matriz que se deasea invertir 
+
+Se porcedera a resolver un sistema de ecuaciones para cada columna de la matriz identidad,
+guardando la solucion(sistema que tiene como vector de terminos independientes de la columna j 
+de la matriz identidad) es una matriz auxiliar 8en la columna j).
+
+Haciendo este proceso n veces se otiene finalmente en la matriz auxiliar, la matiz unversa de nxn de A.
+Se puede usar cualquier metodo indirecto 

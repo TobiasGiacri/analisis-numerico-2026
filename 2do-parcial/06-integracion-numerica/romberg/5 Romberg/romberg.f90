@@ -1,0 +1,78 @@
+PROGRAM ROMBERG
+IMPLICIT NONE
+integer g,n,i,j
+real(8) ,allocatable :: T(:) ,T1(:)
+real(8) a,b,suma
+
+a=0.                                                                    !Limites de integracion
+b=16.
+
+print*, ' Ingrese hasta que grado del polinomio '
+print*, ' interpolante quiere llegar'
+read*, g
+allocate(T(0:g-1))
+
+if (g>1) then
+   allocate(T1(0:g-2))
+end if
+
+T(0) = (b-a)*0.5 * (f(a) + f(b))
+
+do n=1,g-1
+   suma=0
+   do i = 1,((2**n)-1),2  
+      suma = suma + f(a+((((b-a)/(2**n))*i)))
+   end do
+   T(n) = 0.5*(T(n-1)+(((b-a) *suma))/(2**(n-1)))
+
+end do
+
+print*, T
+read*
+
+do j=2,g
+   do n=0,g-j
+      T1(n) = (((4**(j-1))*T(n+1) )-T(n))/((4**(j-1) - 1))
+   end do
+   T(0:g-2) = T1
+   print*, T
+   read*
+
+end do
+
+print*, ' La integral vale ' , T(0)
+read* 
+
+
+CONTAINS
+
+
+function f(x)
+real(8) f,x
+
+f= (2.718281828**(x/10)) * (cos(x)  + (sin(x)/10))                                                                    !ACA VA LA FUNCION
+
+end function
+
+
+END PROGRAM
+
+!>>TRAPECIOS
+!Es sencillo de aplicar.
+!Puede utilizarse con cualquier cantidad de puntos.
+!No integra con demasiada exactitud, a menos que la distancia entre puntos sea muy pequeña.
+
+!>>1/3 de SIMPSON
+!Es sencillo de aplicar.
+!Solo puede utilizarse con una cantidad impar de puntos.
+!El error de integración es muy pequeño.
+
+!>>3/8 de SIMPSON
+!Su fórmula es apenas un poco más complicada que la de 1/3 de Simpson. 
+!Solo puede utilizarse con una cantidad de puntos igual a 3*n+1, siendo n el número de arcos.
+!Tiene un error ligeramente mayor que 1/3 de Simpson.
+
+!>>ROMBERG
+!Se inicia con valores obtenidos por Trapecios.
+!Solo puede utilizarse con una cantidad de puntos igual a (2**n)+1, siendo n el número de trapecios.
+!El error de integración es muy pequeño.

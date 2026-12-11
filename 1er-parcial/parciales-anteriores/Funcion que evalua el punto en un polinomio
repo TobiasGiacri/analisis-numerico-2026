@@ -1,0 +1,16 @@
+FUNCTION EVAPOL (v,n,x)
+integer n,j
+real,dimension (0:n) :: v
+real aux,pol,evapol
+
+aux=1
+pol=v(0)
+
+do j=1,n
+	aux=aux*x
+	pol=pol+v(j)*aux
+end do
+
+evapol=pol
+
+END FUNCTION

@@ -1,0 +1,17 @@
+Analisis de sensibilidad:
+
+CASO 1: Perturbacion solo en b
+
+   ||DELTA X||=< Cond(A)*||DELTA b||
+      ||x||               ||b||    
+      
+CASO 2:Perturbacion solo en A
+
+ ||DELTA X||=<Cond(A)*||DELTA A||
+    ||x||               ||A|| 
+    
+CASO 3:Perturbacion en A y en b
+
+ ||DELTA X||=<        Cond(A)        *   ||DELTA A|| +||DELTA b||
+    ||x||      1-Cond(A)*||DELTA A||        ||A||         ||b||
+                           ||A|| 

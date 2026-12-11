@@ -1,0 +1,5 @@
+   2 
+  01.00000  00.70000
+  01.01000  00.69000
+  
+  # Aquí está el vector b original en la primer fila y el b perturbado en la segunda.

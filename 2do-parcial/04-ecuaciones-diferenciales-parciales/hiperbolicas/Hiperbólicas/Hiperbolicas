@@ -1,0 +1,13 @@
+EDPH
+
+Se resuelve la ecuacion de la cuerda unidimensional usando diferencias finitas
+reemplazando las derivadas por cociente de diferencias
+
+Para la discretizacion se utiliza diferencias centrales para discretizar t y x
+No hay errores mezclados
+
+Para x              t cte
+i-1; i; i+1
+
+Para t              x cte
+j-1; j; j+1

@@ -1,0 +1,16 @@
+Valor real integral
+-1.425994463
+
+trapecios
+ El valor aproximado de la integral es:
+  -1.4054415041776120
+
+1/3
+
+la integral vale   -1.4191471466826053
+
+romberg
+
+ el resultado de la integral por trapecios es=  -1.4054415041776120
+ muestro la dimension inicial==           4
+ el resultado de la integral por Romberg es=  -1.4384352281543227

@@ -1,0 +1,6 @@
+Aunque el método de los trapecios es muy sencillo de aplicar, carece de la exactitud requerida habitualmente.
+ La integración de Romberg es un método que utiliza inicialmente los valores obtenidos por el método de los 
+trapecios y posteriormente aplica el proceso conocido como ”extrapolación de Richardson” para obtener correcciones 
+a las aproximaciones anteriores.
+
+Error global = (a-b)/12 ·h2·f''( ?)  =(a-b)3/(12·n2) ·f''( ?)

@@ -1,0 +1,24 @@
+Se obtiene a partir de los tres primeros terminos de la serie de Taylor
+
+Yn+1= Yn + h*Y'n + (h**2*Y''n)\2 + (h**3*Y'''n(phi))\3!    Xn<PHI<Xn+h     PHI es un exilom (osea tipo una e pero en griego)
+                                      (error local)
+Sustituimos la segunda derivada por su aproximacion en diferencias ascendentes:
+
+Y''n = (Y'(n+1) - Y'n)\h    tiene orden de error O(h)
+
+Por lo tanto nos queda la siguiente expresion:
+
+Y(n+1) = Yn +h*Y'n + (h**2\2)*(Y'(n+1) - Y'n)\h + O(h**3)
+
+Y(n+1) = Yn +h*Y'n + (h\2)*(Y'(n+1) - Y'n) + O(h**3)
+
+Y(n+1) = Yn + h(Y'(n+1)+Y'n)\2 + O(h**3) error local
+
+Esquema iterativo 
+
+Y"(n+1)= Yn  + h*Y'(xn.yn)            (esto es co euler simple )
+
+Y(n+1)=Yn  + (h*(Y'(xn,yn)+Y'(xn+1,y"n+1)))/2              el Y" es en realidad una y con una ondita arriba 
+
+°Utiliza el promedio de las pendientes que pasan por ambos extremos del intervalo para determinar 
+el incremento de la funcion 

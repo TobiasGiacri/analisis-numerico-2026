@@ -1,0 +1,17 @@
+Metodo de Newton para sistemas de ecuaciones no lineales
+
+Consiste en encontrar el valor de las soluciones de manera iterativa partiendo de un 
+valor inicial que debe ser cercacno a la solucion( para que el metodo converja) de 
+manera tal que el resultado final cumpla con una cota de error establecida previamente.
+
+VENTAJAS
+1) Es un metodo robusto
+2) Posee convergencia cuadratica
+3) Necesita de un valor inicial cercano a la solucion
+
+DESVENTAJAS
+1) El jacobiano debe tener un discriminante distinto de cero, tanto para la solucion
+como para los puntos lo suficientemente proximos a la misma
+2) Es un metodo raramente aplicado a grandes sistemas. Si la cantidad de variables es 
+elevada, se dificulta la obtencion de un valor inicial.
+3)Realiza una elevada cantidad de operaciones.

@@ -1,0 +1,29 @@
+Analisis de sensibilidad:
+Un sistema de ec lineales es sensible, si al modificar alguno de los 
+coeficientes de la matriz o de los terminos independientes la solucion 
+varia.
+Sistema mal condicionado: surge cuando dos rectas que forma el sistema
+de ec son casi paralelas, dejando una zona de incertidumbre amplia. Cualquier
+punto de la zona puede tomarse como solucion aproximada.
+Sistema bien condicionado: existe poca sensibilidad en la solucion del sistema 
+con respecto a la incertidumbre.
+Cuando un sistema es muy sensible, esta asociado a un elevado numero de 
+condicion de la matriz A.
+Se analiza la sensibilidad de un sistema cuando se perturban los coeficientes
+de A y de b
+
+CASO 1: Perturbacion solo en b
+
+   ||DELTA X||=< Cond(A)*||DELTA b||
+      ||x||               ||b||    
+      
+CASO 2:Perturbacion solo en A
+
+ ||DELTA X||=<Cond(A)*||DELTA A||
+    ||x||               ||A|| 
+    
+CASO 3:Perturbacion en A y en b
+
+ ||DELTA X||=<        Cond(A)        *   ||DELTA A|| +||DELTA b||
+    ||x||      1-Cond(A)*||DELTA A||        ||A||         ||b||
+                           ||A|| 

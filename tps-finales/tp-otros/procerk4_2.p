@@ -1,0 +1,1 @@
+plot [-10:10][-10:10] "movimientoluna.txt" using 1:2 title "Luna" with lines lt 8 lw 2, "movimientocohete.txt" title "Cohete" with lines lt 7 lw 2, "Tierra.txt" title "Superficie Tierra" with lines lt 6 lw 2, "inicial.txt" title "Posiciones iniciales" with circles lw 2, "encuentro.txt" title "Aterrizaje" with points lt 9

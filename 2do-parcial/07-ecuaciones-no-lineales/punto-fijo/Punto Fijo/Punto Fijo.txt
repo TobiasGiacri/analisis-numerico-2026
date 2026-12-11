@@ -1,0 +1,12 @@
+CONVERGENCIA:
+en+1= gprima(En)en ¡convergencia lineal!
+[gprima]<1
+
+FORMA SISTEMATICA:
+Dada f(x)=0 (dato) debemos hallar g(x)=x.
+Consideremos 0<min < | f´(x)| <Max. Proponemos una g(x) especial
+x=g(x)= x - k f(x) (K=LAMDA)  K=1/F'MAX (en el intervalo)
+donde debería cumplirse, para un K real
+0 < gprima(x) = 1 - K fprima(x) <= L < 1
+para asegurar la CONVERGENCIA
+

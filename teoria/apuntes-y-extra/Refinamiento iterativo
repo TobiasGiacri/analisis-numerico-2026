@@ -1,0 +1,42 @@
+Refinamiento iterativo
+
+Se utiliza para mejorar los resultados obtenidos por metodos directos.
+La solucion exacta de un sistema de ecuaciones es x. Entonces se tiene:
+                    
+                    Ax-b=0
+
+Pero debido a errores de representacion en computadora, redondeo y de 
+propagacion, se llega a una solucion aproximada x* siendo r el vector residuo:
+
+                    Ax*-b=r distinto de cero
+
+Si se restan ambas expresiones:
+                    
+                    Ax*-b=r
+                   - Ax-b=0
+                   A(x-x*)=r         A(deltax)=r
+siendo delta x= x*-x o x-x*
+entonces x= deltax+x*
+
+Por ende quedan sistemas de ecuaciones de la forma: A*deltaxi=ri. 
+Esto nos permite calcular un nuevo valor de x*. Con este nuevo valor de x,
+podemos calcular un nuevo residuo y calcularlo con una cota establecida.
+Se genera el siguiente sistema iterativo donde se van generando sucesivos
+Xk donde k=1,2,...,n con sus respectivos vectores residuo rk.
+
+             !
+       se calcula x* a partir de Ax*=b
+             !----------------------------------se calcula x* como x*=x*-deltax
+             !                                               !
+       se calcula r a partir de r=Ax*-b                      !
+             !                                               !
+             !                                               ! 
+         [[r]]>Error--------SI------------------se calcula deltax a partir de A*deltax=r
+             !
+             NO
+             !
+         
+         
+         
+         
+                   

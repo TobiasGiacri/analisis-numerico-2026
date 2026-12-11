@@ -1,0 +1,95 @@
+
+Criterios de aproximación
+
+El criterio que debe usarse para determinar las constantes en la función aproximante
+ f(x) =~ a0 g0(x)+ a1 g1(x)  +…+ an gn(x)
+
+Se debe decidir como aproximar a f(X) algunos criterios
+
+Aproximación interpolante: las constantes de tal manera que en los puntos xi , i= 1, 2,…,n llamados nodos,
+ la función coincide con el polinomio
+F(xi)=p(xi) i =1, 2, … n.
+
+
+Aproximación por Taylor
+Esta aproximación encuentra un polinomio de grado n que ”aproxima bien” a f(x) alrededor del punto x0.
+Que ”aproxima bien” significa que pn(x) coincide con f(x) en el punto x0 y esto también se cumple para sus k
+ derivadas.
+P(x0)=f (x0)
+Pn(k )(x0)=f (k )( x0)  para k=1,2,3,...
+Polinomios Aproximantes (interpolante)
+Para calcular los polinomios interpolantes vistos anteriormente, se ha utilizado el siguiente criterio:
+f (xi)=pn(xi) para i=1, 2,3,... ,n
+Es decir, dados n+1 puntos, debemos hacer coincidir los valores del polinomio aproximante pn(x) con la función 
+aproximada f(x), en cada punto xi .
+
+Unicidad del Polinomio Interpolante
+Dados n+1 puntos de la función f(x), el polinomio interpolante que pasa por todos ellos es único:
+Demostracion por el absurdo:
+1) Supongamos que existan dos polinomios interpolantes pn(x) y qn(x) que pasan por los n+1 puntos de f(x).
+2) Entonces creamos un polinomio dn(x) = pn(x) – qn(x)
+3) Dado que dn(x) proviene de la diferencia de dos polinomios de grado n, el grado del mismo será menor o igual
+ a n.
+4) Las raíces de dn(x) coinciden con las abscisas de los puntos dato, en cuyo caso, dn(x) debería tener n+1 raíces.
+Por lo tanto, es imposible que siendo dn(x) un polinomio
+de grado n, el mismo posea n+1 raíces.
+A menos que se trate del polinomio nulo, en cuyo caso se cumplirá que pn(x) = qn(x).
+
+Método de Lagrange
+Sea el polinomio :
+A(x)= (x-x0)·(x-x1)?(x-xn)=?i =0n(x-xi)
+Por lo tanto todos los xi serán ceros de dicho polinomio.
+Además podemos definir otro polinomio Ak, en el cuál
+todos los xi serán ceros de dicho polinomio, menos xk :
+Ak (x ) =?i =0 i?k n (x-xi )
+Por lo tanto podemos definir los coeficientes Lk(x)
+del polinomio de LAGRANGE como:
+Lk (x) =Ak (x)/Ak (xk )
+Donde los coeficientes Lk(x) del polinomio de LAGRANGE sólo dependen de los nodos y toman los siguientes valores :
+ Lk (xi) = {0 i?k, 1 i=k
+Por lo tanto el polinomio de LAGRANGE nos queda como : formula…
+
+Newton con Diferencias Ascendentes
+Esta expresión nos permite obtener el polinomio interpolante de Newton, con diferencias ascendentes. La misma puede utilizarse únicamente si los puntos dato son equiespaciados.
+
+Newton con Diferencias Descendentes
+Esta expresión nos permite obtener el polinomio interpolante de Newton, con diferencias descendentes. La misma puede utilizarse únicamente si los puntos dato son equiespaciados
+
+Newton con Diferencias Divididas
+Esta expresión nos permite obtener el polinomio interpolante de Newton, con diferencias divididas.
+La misma puede utilizarse con puntos dato equiespaciados o no.
+
+Interpolación por Splines Cúbicos
+dada una función f definida en [a, b] y un conjunto de números, llamados nodos, a = x0 < x1 < x2 < … < xn = b , 
+un polinomio interpolante cúbico spline S, para f, es una función que satisface las siguientes condiciones:
+a) S es un polinomio cúbico denotado Sj en el subintervalo [xj , xj+1 ], para cada j=0, 1,..., n-1.
+b) S(xj) = f(xj), para cada j=0, 1,..., n.
+c) Sj+1(xj) = Sj(xj+1), para cada j=0, 1,..., n-2.
+d) S'j+1(xj) = S'j(xj+1), para cada j=0, 1,..., n-2.
+e) S''j+1(xj) = S''j(xj+1), para cada j=0, 1,..., n-2
+
+FRONTERA LIBRE
+S''(x0) = S''(xn) = 0
+ii. FRONTERA SUJETA
+S'(x0) = f '(x0) y S'(xn) = f '(xn)
+
+Sj(x) = aj + bj (x-xj) +cj (x-xj)^2 +(x-xj)^3
+Su principal ventaja es que los polinomios resultantes son de grado bajo. La desventaja es que se trata de un tipo de aproximación segmentada.
+
+Método de Mínimos Cuadrados
+Se utiliza un polinomio de grado n como función aproximante.
+Para determinar los coeficientes del polinomio, se establece como criterio de aproximación,
+ que la diferencia entre los valores de la función y los del polinomio evaluado en cada uno de los 
+puntos dato debe ser mínima.
+El grado del polinomio se elige y no está determinado por la cantidad de puntos dato.
+
+Una vez calculados los coeficientes del polinomio de aproximación de orden n, podemos calcular su varianza
+ al cuadrado.
+Este valor no sólo mide cuánto se aproxima el polinomio a los datos, sino que tiene en cuenta el esfuerzo 
+computacional involucrado.
+
+Aplicaciones de Mínimos Cuadrados
+Sirven para aproximar grandes conjuntos de puntos, pudiendo elegir el grado del polinomio aproximante.
+Esto permite obtener un modelo matemático simplificado del fenómeno representado por los datos.
+Como el criterio de aproximación del método se basa en minimizar el error entre los datos y el aproximante, 
+es posible que dicho polinomio, no coincida exactamente con ninguno de los puntos dato.

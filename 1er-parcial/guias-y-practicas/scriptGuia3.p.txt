@@ -1,0 +1,10 @@
+set autoscale 
+unset label
+set xtic auto 
+set ytic auto 
+set grid
+set title "Aproximación por Splines cúbicos"
+set xlabel "valores de x"
+set ylabel "valores de y"
+plot "C:\Users\bruno trinitario\Desktop\Proyectos geany\guia3\funcion.dat" using 1:2 title 'curva' with lines lw 2,\
+ "C:\Users\bruno trinitario\Desktop\Proyectos geany\guia3\funcion.dat" using 1:2 title 'puntos' with points ls 2 lw 3 pt 7

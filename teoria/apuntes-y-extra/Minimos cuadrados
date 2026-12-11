@@ -1,0 +1,10 @@
+En este metodo se utiliza un polinomio de grado n como funcion aproximante.
+Para determinar los coeficientes del polinomio se establece como criterio de aproximacion que la diferencia entre los valores de la funcion
+y los del polinomio evaluado en cada uno de los puntos debe ser minima.
+El grado del polinomio se elige y no esta determinado por la cantidad de puntos dato
+El valor medio cuadratico RMS mide el ajuste del polinomo, y la varianza mide el esfuerzo computacional (mientras menor sea, mejor, pero 
+que no sea interpolante).
+Sirven para aproximar grandes conjuntos de puntos pudiendo elegir el grado el polinomio aproximante.
+Esto permite obtener un modelo matematico simplificado del fenomeno representado por los datos.
+Como el criterio de aproximacion del metodo se basa en minimizar el error entre los datos y el aproximante, es posible que dicho polinomio no 
+coincida exactamente con ninguno de los puntos dato.

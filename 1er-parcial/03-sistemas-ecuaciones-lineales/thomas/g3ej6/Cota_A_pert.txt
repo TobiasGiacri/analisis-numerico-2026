@@ -1,0 +1,7 @@
+ 3 
+  06.00000  06.00000  03.00001
+  10.00000  08.00000  04.00003
+  06.00000  04.00000  02.00002
+  
+  # Aquí estará la matriz perturbada, sin su vector de términos independientes.
+  # La matriz original debió ser cargada en el archivo Sistema_de_Ecuaciones.txt

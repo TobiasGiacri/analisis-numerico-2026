@@ -1,0 +1,19 @@
+COMO HACER CORRECTAMENTE Y DE LA FORMA MAS COMODA UN PROYECTO EN GEANY (FORTRAN)
+ACLARACIÓN: No es la forma más rápida pero si la más efectiva
+
+1.Crear una carpeta en la carpeta donde guardo los programas
+2.Crear un nuevo proyecto en geany y asignarle la dirección de la carpeta del punto 1
+3.Guardar el archivo (o archivos de cualquier tipo:f.90,script.p,etc) luego de escribir las líneas o cuando sea
+4.En la carpeta donde se guardó todo el proyecto, abrir el archivo .geany
+5.Con respecto al gnuplot en call system, copiar la direccion del instructivo (C:\gnuplot\bin\gnuplot.exe), y revisar las comillas simples, cambiarlas por unas dobles, y fijarse que el .p tenga el mismo nombre por lo tanto la misma dirección.
+6.Listo padre
+
+
+-------------------------------------------------------------------------------------------
+CONSEJOS
+El problema es que el salto de línea para escribir la fila siguiente de tu matriz deberías escribir WRITE(1,*) en lugar de WRITE(*,*); 
+ya que 1 indica la unidad de salida que se corresponde con tu archivo y * por defecto es pantalla. 
+
+
+
+

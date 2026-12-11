@@ -1,0 +1,49 @@
+Metodo de Nexton Rampshon
+
+El método de Newton utiliza iterativamente la evaluacion de las rectas tangentes que
+pasan por las aproximaciones consecutivas de la raiz.
+
+Esquema iterativo:     Xi+1= Xi-f(Xi)/f'(Xi)
+
+El método requiere una buena estimación inicial. De otro modo, la solución iterativa 
+puede divergir o converger a una solución irrelevante.
+La tasa de convergencia iterativa del método es alta, cuando funciona (es cuadrática).
+
+El método de Newton puede encontrar raíces complejas si las variables se definen 
+como complejas.
+Partimos del desarrollo de Taylor tomando los dos primeros terminos
+f(x)=0=f(x0)+f'(x0)(x-x0)+O(h^2) con h=x-x0
+Despejamos x y obtenemos una aproximacion a s debido al error de truncamiento
+Es la interseccion con el eje x, de la recta tangente a f(x) en el punto x0
+
+Se resuelve el siguiente esquema iterativo:
+               xn+1 = xn - [ f(xn ) / fprima(xn ) ]
+
+CONDICIONES SUFICIENTES PARA LA CONVERGENCIA.
+1 ) Existencia de la raíz en [a,b]
+          f(a)*f(b) < 0
+2) Unicidad de la raíz
+          f'(x)<>0 para todo x perteneciente a [a,b]
+3) Concavidad
+          f''(x)>0 o f''(x)<0 para todo x perteneciente a [a,b]
+4 ) Intersección de la tangente a f(x) dentro de [a,b]
+Se debe asegurar que la tangente a la curva en el extremo del intervalo
+[a,b] en el cual f '(x) sea mínima e intersecte al eje x dentro del intervalo. 
+Con esto se asegura que la sucesión de  valores xi se encuentren dentro de [a,b].
+Siendo c aquel de los extremos donde resulte menor f'(x) se cumple que:
+                                   |f(c)|  <=(b-a)     
+                                  |f'(c)|               
+
+CONVERGENCIA cuadratica
+El esquema iterativo de Newton uede ser visto como un caso especial de Punto Fijo
+xn+1=xn-(f(xn)/f'(xn))=g(xn)
+para asegurar convergencia g'(x)<1
+g'(x)=(f(x).f''(x))/(f'(x))^2
+Desarrollamos g(xn) en serie alrededor de la raiz s
+g(xn)=g(s)+g'(s)(xn-s)+g''(&)(xn-s)^2/2!
+
+e(n+1)=(g''($).en^2) / 2
+ 
+Si la raiz tiene multiplicidad mayor a uno, la velocidad de convergencia disminuye (lineal)
+Convergencia cuadratica es mas veloz que la lineal porque practicamente se dobla el numero
+de cifras exactas en cada iteracion

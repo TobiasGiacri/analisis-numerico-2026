@@ -1,0 +1,8 @@
+   4 
+  00.50000  00.25000  00.00000  00.00000  00.00000
+  00.35000  00.80000  00.40000  00.00000  00.00000
+  00.00000  00.25000  01.00000  00.50000  00.00000
+  00.00000  00.00000  01.00000 -02.50000  00.00000
+  
+  # No importa si sólo tenemos la matriz y no el vector b. Si esto es así lo ponemos como todos ceros.
+  # El código espera un vector de términos independientes siempre.

@@ -1,0 +1,108 @@
+Ingrese el n�mero de trapecios, OSEA EL NUMERO DE INTERVALOS
+2
+ Indique que dato posee 1- para intervalo a-b 2- para h
+1
+ Ingrese el valor de a y b
+40
+93
+ El valor aproximado de la integral es:
+   572.54851652259356   
+
+
+
+
+
+Ingrese el n�mero de trapecios, OSEA EL NUMERO DE INTERVALOS
+4
+ Indique que dato posee 1- para intervalo a-b 2- para h
+1
+ Ingrese el valor de a y b
+40
+93
+ El valor aproximado de la integral es:
+   
+
+   4 trapecios = 573.74971607583848  
+
+
+
+
+
+
+
+
+Ingrese el n�mero de trapecios, OSEA EL NUMERO DE INTERVALOS
+8
+ Indique que dato posee 1- para intervalo a-b 2- para h
+1
+ Ingrese el valor de a y b
+40
+93
+ El valor aproximado de la integral es:
+  8 trapecios = 574.04952168404247
+
+
+
+
+
+
+Ingrese el n�mero de trapecios, OSEA EL NUMERO DE INTERVALOS
+16
+ Indique que dato posee 1- para intervalo a-b 2- para h
+1
+ Ingrese el valor de a y b
+40
+93
+
+Defino la funcion como f = (97000.d0 * x) / (5.d0 * x**2 + 570000.d0)
+los valores de integracion 
+
+ El valor aproximado de la integral (en metros) es:
+ 2 trapecios = 572.54851652259356   
+ 4 trapecios = 573.74971607583848  
+ 8 trapecios = 574.04952168404247
+ 16 trapecios = 574.12444234360487     
+
+
+
+
+
+ ROMBERG
+ ./ejecutable 
+  Ingrese hasta que grado del polinomio 
+  interpolante quiere llegar
+5
+  -1.9981279257052315E-006  0.82983101835775952        1.0301315334454872        1.0783700939962571        1.0903018906411113     
+a
+   1.1064420238529880        1.0968983718080632        1.0944496141798470        1.0942791561893961        1.0903018906411113     
+a
+   1.0962621283384015        1.0942863636712992        1.0942677923233659        1.0942791561893961        1.0903018906411113     
+a
+   1.0942550023273769        1.0942674975400652        1.0942677923233659        1.0942791561893961        1.0903018906411113     
+a
+   1.0942675465408993        1.0942674975400652        1.0942677923233659        1.0942791561893961        1.0903018906411113     
+a
+  La integral vale    1.0942675465408993     
+a
+
+󰕈 tobias  …/para-rendir/Integracion/Romberg   09:30  
+ gfortran -o ejecutable *.f90
+
+󰕈 tobias  …/para-rendir/Integracion/Romberg   main !   15:55  
+ ./ejecutable 
+  Ingrese hasta que grado del polinomio 
+  interpolante quiere llegar
+5
+   567.71144883276077        572.54851652259356        573.74971607583848        574.04952168404259        574.12444234360487     
+
+   574.16087241920457        574.15011592692008        574.14945688677733        574.14941589679222        574.12444234360487     
+
+   574.14939882743442        574.14941295076790        574.14941316412660        574.14941589679222        574.12444234360487     
+
+   574.14941317494777        574.14941316751322        574.14941316412660        574.14941589679222        574.12444234360487     
+
+   574.14941316748400        574.14941316751322        574.14941316412660        574.14941589679222        574.12444234360487     
+
+  La integral vale    574.14941316748400    
+
+

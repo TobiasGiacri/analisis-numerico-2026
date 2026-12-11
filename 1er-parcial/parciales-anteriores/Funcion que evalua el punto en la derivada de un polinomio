@@ -1,0 +1,15 @@
+FUNCTION DVPOL(v,n,x)
+integer n,j
+real, dimension (0:n) ::v
+real,dimension (0:n-1) ::v1
+real dvpol,pol,x
+
+do j=0,n-1
+	v1(j)=v(j+1)*(j+1)
+end do
+
+pol=evapol(v1,n-1,x)
+
+dvpol=pol
+
+END FUNCTION

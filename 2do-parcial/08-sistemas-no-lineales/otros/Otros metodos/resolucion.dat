@@ -1,0 +1,49 @@
+ RESOLUCION MEDIANTE PUNTO FIJO SISTEMATICO 
+
+ ---------------------------------------
+Iteracion:    1
+Valor de x:            1.5767523
+Error o distancia a y:            0.3721383
+Error en x:            0.5767523
+ ---------------------------------------
+Iteracion:    2
+Valor de x:            2.2053024
+Error o distancia a y:            0.0628516
+Error en x:            0.6285501
+ ---------------------------------------
+Iteracion:    3
+Valor de x:            2.3114601
+Error o distancia a y:            0.0221535
+Error en x:            0.1061577
+ ---------------------------------------
+Iteracion:    4
+Valor de x:            2.2740423
+Error o distancia a y:            0.0087507
+Error en x:            0.0374178
+ ---------------------------------------
+Iteracion:    5
+Valor de x:            2.2888223
+Error o distancia a y:            0.0033368
+Error en x:            0.0147800
+ ---------------------------------------
+Iteracion:    6
+Valor de x:            2.2831863
+Error o distancia a y:            0.0012910
+Error en x:            0.0056360
+ ---------------------------------------
+Iteracion:    7
+Valor de x:            2.2853669
+Error o distancia a y:            0.0004968
+Error en x:            0.0021805
+ ---------------------------------------
+Iteracion:    8
+Valor de x:            2.2845278
+Error o distancia a y:            0.0001916
+Error en x:            0.0008391
+ ---------------------------------------
+Iteracion:    9
+Valor de x:            2.2848514
+Error o distancia a y:            0.0000738
+Error en x:            0.0003236
+ ---------------------------------------
+La raiz encontrada es:            2.2848514

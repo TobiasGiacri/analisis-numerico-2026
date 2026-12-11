@@ -1,0 +1,42 @@
+ EJERCICIO A)-
+los valores iniciales son:    0.00000   0.00000
+nro de iteraciones:  1
+las raices son         0.8000000119        0.8799999952
+el error es 0.88000000
+
+nro de iteraciones:  2
+las raices son         0.9414399862        0.9560959935
+el error es 0.14143997
+
+nro de iteraciones:  3
+las raices son         0.9800428748        0.9840631485
+el error es 0.03860289
+
+nro de iteraciones:  4
+las raices son         0.9928864241        0.9941940904
+el error es 0.01284355
+
+nro de iteraciones:  5
+las raices son         0.9974245429        0.9978815317
+el error es 0.00453812
+
+nro de iteraciones:  6
+las raices son         0.9990622997        0.9992265105
+el error es 0.00163776
+
+nro de iteraciones:  7
+las raices son         0.9996579289        0.9997175336
+el error es 0.00059563
+
+nro de iteraciones:  8
+las raices son         0.9998751283        0.9998968244
+el error es 0.00021720
+
+nro de iteraciones:  9
+las raices son         0.9999544024        0.9999623299
+el error es 0.00007927
+
+nro de iteraciones: 10
+las raices son         0.9999833703        0.9999862313
+el error es 0.00002897
+

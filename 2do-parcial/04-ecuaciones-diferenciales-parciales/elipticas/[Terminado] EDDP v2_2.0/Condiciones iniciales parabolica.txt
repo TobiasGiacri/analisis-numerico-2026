@@ -1,0 +1,30 @@
+   0.00000
+ 200.00000
+   1.00000
+  10.00000
+   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000   1.00000
+
+
+En este archivo ARRIBA DE ESTE TEXTO tienen que ir los límites del dominio, el tamaño h de los intervalos, la contante p (r=p*deltat/deltax**2) y las condiciones iniciales escritas con el siguiente formato:
+4 cifras enteras (PUNTO) 5 cifras decimales.
+Ej.: 1536.52369
+Si la parte entera tiene menos de 4 cifras, se completa con espacios
+Y si la parte decimal tiene menos de 5 cifras se completa con ceros
+Ej.: --15.36500
+Los distintos valores se ponen uno a continuación del otro SIN ESPACIOS INTERMEDIOS aparte de los mencionados arriba
+Ejemplo:
+   5.00000
+  15.26350   3.45362   5.00000 123.52648 156.18652   2.26843
+1628.953253136.15613 526.32698 865.65413  12.59630  15.15613
+  45.62300  12.36890 589.250003152.62778
+ 537.32510   3.59355   0.51300 155.15000
+
+Notar que al principio de la fila 2 y al final de la 3 hay dos elementos que tienen 4 cifras enteras y NO LLEVAN espacio intermedio
+Igualmente, fortran los reconoce como datos distintos.
+Esto es muy importante así que lealo con atención. Los datos deben estar ordenados de la siguiente manera:
+el intervalo h en un renglon
+la constante p en otro
+y debajo los valores iniciales TODOS EN EL MISMO RENGLÓN
+Finalmente, lo más importante es que la cantidad de valores iniciales debe ser m+1 siendo m=(b-a)/h (REDONDEADO AL ENTERO MAS CERCANO)
+
+Espero que este instructivo le haya servido y evite que se mande cagadas. Sígalo al pie de la letra, no sea idiota y todo saldrá bien

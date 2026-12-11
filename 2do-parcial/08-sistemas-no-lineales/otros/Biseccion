@@ -1,0 +1,30 @@
+Metodo de biseccion
+
+Se basa en la aplicacion del teorema del teorema de Bolzano que establece que:
+" Dada una funcion f real y continua en un intervalo cerrado [a;b] con f(a) y f(b) 
+de signos contrarios. Entonces existe al menos un c del intervalo abierto (a;b) en el
+que se cumpke que f(c)=0"
+Su idea principal es encerrar la raiz en un intervalo cada vez mas pequeno tanto como
+se desee mediante la biseccion de dicho intervalo.
+Antes de comenzar a iterar se tiene a disposicion el error prospectivo, me permite
+calcular cuantas iteraciones se necesitan para una tolerancia determinada.
+                      n>= log((b-a)/Error)
+                                log 2
+VENTAJAS:
+1)Es un metodo robusto, resiste bien el error de redondeo
+2) El metodo encuentra una raiz REAL de una ecuacion si se sabe que la raiz existe 
+en un intervalo dado, antes de aplicar el metodo se debe encontrar un intervalo que 
+contenga la raiz.
+3) Encuentra la raiz aun cuando la funcion no sea analitica.
+4) Como se tiene el error prospectivo se puede decidir a prior la cantidad de iteraciones
+para un error deseado.
+5) Es un metodo facil de implementar e intuitivo.
+
+DESVENTAJAS:
+1)No es un metodo rapido, tarda en converger.
+2) Cuando hay raices multiples el metodo puede o no ser valido ya que la f puede no 
+cambiar de signo en puntos situdo a cualquier lado de sus raices, ya que se basa en el
+T de Bolzano: se debe cumplir que f(a)*f(b)<0. En caso contrario puede ocurrir que no
+haya raiz real o que tenga multiplicidad par.
+3)Puede atrapar una singularidad como si fuera una raiz, debido a que el metodo no 
+reconocer la diferencia entre una raiz y su singularidad. 

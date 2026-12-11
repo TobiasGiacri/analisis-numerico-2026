@@ -1,0 +1,51 @@
+
+
+
+	Elijo Gauss Seidel porque, a pesar de tener convergencia más lenta que Jacobi (GS: lineal // J: cuadtrática), resulta mucho más efectivo.
+	Realiza menor número de iteraciones ya que aprovecha los valores calculados previamente en la iteración actual, los mismos tienen menor error
+que los de la anterior porque es un método autocorrectivo.
+	Al calcular la incógnita i en la iter k+1 usa los valores recién calculados de las incógnitas X(1), X(2), .. , X(i-1) en lugar de los 
+de la iter k.
+
+
+!!!!!!!!!!!! Jacobi !!!!!!!!!!!!
+
+Parte de Ax=b lo transforma A en D+C donde D es diagonal de A
+X=-D-1.C.X+D-1.b
+El proceso iterativo queda:
+X(k+1)=-D-1.C.X(k)+D-1.b = G(x^k)
+Se logra un sistema iterativo de la forma x^(k+1)=G(x^k), donde las componentes de x en la iteración k se 
+calcula a partir de las componentes de la iteración anterior
+
+!!!!!!!!!! Gauss-seidel !!!!!!!!!!!
+
+Es como jacobi pero en vez de calcular los Xi^(k+1) con los Xi^(k) se calculan usando los que estén en la 
+misma iteración (que tiene mejor aproximación si es que hay convergencia)
+La convergencia en gauss-seidel se da cuando la matriz A es estrictamente diagonalmente dominante y cada 
+ecuación se resuelve para su variable estrictamente dominante
+
+** Convergencia de los métodos indirectos: 
+		---> como todo proceso iterativo, los métodos indirectos, están sujetos a una probable divergencia. 
+		---> ha sido demostrado que los métodos de gauss-seidel en general convergen si 
+	converge siempre que lo hace el método de jacobi.
+		---> para análisis de la convergencia aplicaremos el teorema de la dominancia.
+
+** Teorema de la dominancia: si un sistema lineal A.x=b tiene una matriz de coeficientes estrictamente dominante
+ y cada ecuación se resuelve para su variable estrictamente dominante, entonces la iteraciones de gauss-seidel
+ convergirá a la solución exacta x para cualquier valor de X0
+
+
+** Métodos de relajación:
+
+Se crearon para acelerar la convergencia de Gauss Seidel. 
+A partir del esquema de Gauss Seidel podemos reescribir la expresion como: 
+se puede modificar el procedimiento de gauss-seidel a la forma: xi^(K+1)= xi^(k) + (w. ri^(K))/ aii 
+ r vector residuo
+
+para 0< w <1 los procedimientos se llaman metodos de sub-relajación y se pueden emplear para obtener 
+la convergencia de algunos sistemas que no son convergentes por gauss-seidel
+
+Para 1< w <2  los procedimientos se llaman metodos de sobre-relajación y se pueden emplear para acelerar 
+la convergencia de sistemas que son convergentes por gauss-seidel
+
+Se puede demostrar que si el valor de w es mayor a 2 el metodo diverge

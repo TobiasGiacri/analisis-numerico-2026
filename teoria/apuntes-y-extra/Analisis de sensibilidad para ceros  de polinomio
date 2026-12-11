@@ -1,0 +1,11 @@
+Analisis de sensibilidad para ceros de polinomio
+Los coeficientes que conforman los polinomios son valores inexactos
+porque provienen de datos empiricos y porque son el resultado de extensos
+y complicados calculos que introducen errores de representacion, redondeo o 
+propias del algoritmo utilizado.
+
+Las raices mas sensibles son aquellas de mayor modulo y donde la derivada es menor.
+No se puede inferir en cual coeficiente, el error o perturbacion mas afecta
+la sensibilidad ddel polinomio.
+Cuando se estudia la sensibilidad de polinomios es posible estimar
+cuanto se modifica el valor de una raiz en particular.

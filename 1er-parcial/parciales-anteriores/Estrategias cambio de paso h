@@ -1,0 +1,39 @@
+-Estrategias de ajuste del paso h: La exactitud de los métodos numéricos de resolución de ecuaciones diferenciales depende fuertemente del h elegido.
+ Existen estrategias para ajustar el paso y mantener el error de la solución debajo de cierta tolerancia establecida. 
+
+-Estimación del Error: es posible estimarlo por la diferencia del valor calculado con un paso h y con 2 pasos h/2
+
+-Estrategia de ajuste 1: se achica o se agranda h según sea necesario. 
+
+    →→→→→→ →→→→→→→→↓←←←←←←←←←←←←←←←←←←←←
+   ↑                 calcular Y(sub n+1)                         ↑
+   ↑                              con un paso h                        ↑
+   ↑                                       ↓                                                      ↑
+   ↑                             calcular Y*(sub n+1)                 ↑
+   ↑                          con dos pasos h/2                    hacer h=2h
+   ↑                                    ↓                                                        ↑ 
+hacer h=h/2      |Y(sub n+1)-Y*(sub n+1)|>tol           ↑
+   ↑                                    ↓                                                        ↑
+   ↑                                    no                               ↑
+   ↑                                   ↓                                                         ↑
+   ↑ ←←←si←←←←←|Y(sub n+1)-Y*(sub n+1)|>tol/2 →si→→↑
+                                        ↓
+                      no
+                                        ↓
+
+
+-Estrategia de ajuste 2: A parit de un estimación de error obtenida por medio de un método como Runge-Kutta-Fehlberg podemos ajustar el valor de h, en cada paso:
+
+h(nuevo) = h (actual) . |tolerancia problema / εRKF | ** α
+
+α se ajuta en base a la relación entre el valor y la tolerancia establecida, el paso cambia en cada iteración
+
+                                      ↓
+                     tol>=error→→→→→→si→→→→→→→hacer α=0.2                       
+                                      ↓                                                        ↓
+                 hacer α=0.22                         ↓
+                                     ↓                                                         ↓
+                                      ←←←←←←←←←←←←←←←←←←←←←←
+                                     ↓                                                         
+                  h=h*|tolerancia problema / εRKF | ** α
+                                     ↓

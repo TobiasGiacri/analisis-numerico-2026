@@ -1,0 +1,22 @@
+SUBROUTINE Gauss(Matriz,Vec,mat_amp)
+REAL,DIMENSION(:,:),INTENT(IN)::Matriz
+REAL,DIMENSION(:),INTENT(IN)::Vec
+REAL,ALLOCATABLE,DIMENSION(:,:)::mat_amp
+INTEGER t,fila,orden
+
+orden=SIZE(Matriz,DIM=1)
+
+call creaMatrizAmpliada(Matriz,Vec,mat_amp)
+
+DO t=1,orden
+ DO fila=t+1,orden
+  mat_amp(fila,t+1:)=mat_amp(fila,t+1:)-mat_amp(t,t+1:)*mat_amp(fila,t)/mat_amp(t,t)
+  mat_amp(fila,t)=0.0
+ END DO
+END DO
+
+CALL imprimeMat(mat_amp)
+
+DEALLOCATE(mat_amp)
+
+END SUBROUTINE

@@ -1,0 +1,26 @@
+    subroutine GaussJordan(Matriz,Vec,mat_amp)
+      Real,dimension(:,:)::Matriz
+      real,dimension(:)::Vec
+      real,allocatable,dimension(:,:)::mat_amp
+      integer t,fila,orden
+      
+      orden=size(Matriz,DIM=1)
+      
+      call creaMatrizAmpliada(Matriz,Vec,mat_amp)
+      DO t=1,orden
+        Do fila=1,t-1
+          mat_amp(fila,t+1:)=mat_amp(t,t+1:)-mat_amp(fila,t)/mat_amp(t,t)
+          mat_amp(fila,t)=0.0
+        End do
+        
+        Do fila=t+1,orden
+          mat_amp(fila,t+1:)=mat_amp(fila,t+1:)-mat_amp(t,t+1:)*mat_amp(fila,t)/mat_amp(t,t)
+          mat_amp(fila,t)=0.0
+        End do  
+      END DO  
+      
+      call  imprimeMat(mat_amp)
+      
+      DEALLOCATE(mat_amp)
+    end subroutine    
+     

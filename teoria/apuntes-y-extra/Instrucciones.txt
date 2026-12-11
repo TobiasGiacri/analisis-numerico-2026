@@ -1,0 +1,10 @@
+*Se realiza integracion cuando la integral:
+    1) no tiene antiderivada explicita ó,
+    2) la antiderivada tiene valores dificiles de obtener
+    3) la funcion esta expresada en forma discreta.
+
+*El metodo se llama CUADRATURA NUMERICA y usa la formula:
+                   SUM(i=0,n)[Hi * f(Xi)]
+ 
+
+

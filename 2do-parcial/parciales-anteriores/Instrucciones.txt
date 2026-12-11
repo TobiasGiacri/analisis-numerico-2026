@@ -1,0 +1,20 @@
+*Se realiza integracion cuando la integral:
+    1) no tiene antiderivada explicita ó,
+    2) la antiderivada tiene valores dificiles de obtener
+    3) la funcion esta expresada en forma discreta.
+
+*El metodo se llama CUADRATURA NUMERICA y usa la formula:
+                   SUM(i=0,n)[Hi * f(Xi)]
+ 
+Los metodos de Newton Cotes son un conjunto de formulas de integracion 
+numerica, donde mediante polinomio interpolantes se evalua la funcion en 
+puntos equidistantes, para obtener asi el valor de la integral. Las formulas
+cerradas de Newton Cotes incluyen en el calculo de la integral a los puntos
+de los extremos del intervalo. Mientras mayor sea el grado del polinomio
+mayor es la exactitud del resultado de la integral numerica. De esta forma para
+n=1 (polinomio interpolante de grado uno) se obtiene el metodo de Trapecios, 
+para n=2 el metodo de 1/3 simpson y n=3 el metodo de 3/8 Simpson (siendo 
+este ultimo practicamente igual al error a 1/3 simpson). No existe mayores 
+grados de polinomio ya que los metodos no seran eficientes con respecto
+a la cantidad de recursos usada y la exactitud lograda.
+

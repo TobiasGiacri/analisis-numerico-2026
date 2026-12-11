@@ -1,0 +1,12 @@
+Método de Trapecios
+
+Dados dos puntos es posible aproximar por un polinomio interpolante de Newton de grado 1.
+Aproximando con un polinomio de 1er. Grado
+
+((La integral de f(x)dx de x0 a x1))= h\2*(y1+y2)
+
+Error= -h**3\12*f''(e1)     X0=<e1<=X1
+
+b-a=h*n 
+
+e1 es el punto en el cual la derivada segunda tiene un maximo 

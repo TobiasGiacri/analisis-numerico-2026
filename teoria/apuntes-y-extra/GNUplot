@@ -1,0 +1,11 @@
+GNUPLOT
+	* Abro la terminal y escribo gnuplot
+	* Escribo plot[0:3] y eso significa el intervalo en la variable dependiente (en este caso va a ir de 0 a 3 en x)
+	* Escribo la funcion que quiero graficar y la pego asi nomas. Ej: 2+(5*x)+(6*(x**2))
+	* fragmento de código "gnuplot> plot[0:3]2+(5*x)+(6*(x**2))"
+	* Si quiero graficar varios los separo con una coma, por ejemplo: gnuplot> plot[0:5]sin(x),cos(x)
+	* Si necesito ayuda escribo como comando help y dsp pruebo con exit a ver si me pregunta que quiero buscar
+	
+	EJEMPLOS
+	
+	# plot[0:5] atan((2.7183**x)-(2*x)), sqrt(4-(x**2))

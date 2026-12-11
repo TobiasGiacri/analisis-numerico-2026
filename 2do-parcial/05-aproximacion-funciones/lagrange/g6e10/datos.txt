@@ -1,0 +1,4 @@
+set xrange [      -1.000000:       1.000000]
+set nokey
+plot \
+(       5.000000+     119.801756*x** 6) with lines

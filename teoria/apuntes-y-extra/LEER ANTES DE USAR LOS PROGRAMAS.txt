@@ -1,0 +1,11 @@
+Los programas estaban pensados para ser usados en linux.
+Así como están ahora, van a a andar igual en windows, pero para poder
+ver los gráficos hay que hacer un arreglo:
+
+Reemplazar esto:
+
+        call system("gnuplot -persist '*********.p'") donde ********* varía según el código
+
+Por:
+
+        call system(" C:\gnuplot\bin\gnuplot.exe -persist ***********.p ")  

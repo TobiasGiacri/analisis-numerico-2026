@@ -1,0 +1,12 @@
+SUPONGA QUE TIENE UN CONJUNTO DE 17 PUNTOS LOS CUALES PROVIENEN DE LA EVALUACION EXACTA
+DE UN POLINOMIO CUADRATICO. EXPLIQUE CUAL ES LA DIFERENCIA ENTRE EL VALOR DE LA INTEGRAL
+DE 1/3 DE SIMPSON COMPUESTO PARA ESE CONJUNTO DE DATOS EL VALOR DE LA INTEGRAL DEL 
+POLINOMIO APROXIMANTE OBTENIDO A PARTIR DE DICHOS DATOS.
+
+Con el metodo de 1/3 simpson de obtienen arcos de parabola mediante ternas de puntos, 
+obteniendo un polinomio que se ajusta mas a la forma real del polinomio. Con un 
+polinomio aproximante se podria estar obteniendo una forma que es totalmente ajean a la
+original.
+Sabiendo que la integral es el area bajo la curva, usar una funcion aproximante como
+minimos cuadrados no sirve para este caso. En el caso de usar un polinomio interpolante 
+en el mismo intervalo, seeria valido usar 1/3 o el interpolante para integrar.

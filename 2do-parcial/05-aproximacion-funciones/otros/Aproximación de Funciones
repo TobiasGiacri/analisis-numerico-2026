@@ -1,0 +1,215 @@
+¿Con qué aproximo? 
+	
+		* Si tengo puntos experimentales ya tengo un error intrinseco entonces seria inutil usar un metodo de interpolacion,
+	 es decir que no tenga error en esos puntos. Entonces uso minimos cuadrados que resulta util cuando tengo muchos puntos y
+	 me permite elegir el grado del polinomio. Obtengo un modelo matematico simplificado del fenomeno estudiado. #1
+	   
+		* Si necesito que ademas de coincidir con los puntos que tengo me copie fielmente la forma de la curva uso splines cubicos
+	 que segmenta la curva y calcula a partir de multiples polinomios, haciendo particiones cuando los cambios de la derivada son
+	 muy abruptos. Como el criterio de aproximación del método se basa en minimizar el error entre los datos y el aproximante,
+	 es posible que dicho polinomio, no coincida exactamente con ninguno de los puntos dato.
+	 
+		* Si necesito que coincida exactamente con los puntos dados y no me interesa la forma de la función entre ellos ni fuera
+	 del intervalo, utilizo metodos de interpolacion.
+	
+	¿Qué método de interpolación?
+	
+		*equiespaciados:
+			diferencias finitas ----> ascendente, descendente, divididas
+			
+		*no equiespaciados: Lagrange, divididas o Taylor
+		
+			==> si tengo n puntos siendo n un numero grande, al resolver por Taylor obtengo un SEL de orden n que se convierte en
+				mal condicionado por lo que no es favorable.
+
+
+################ Criterios de aproximación ##################
+
+El criterio que debe usarse para determinar las constantes en la función aproximante
+ f(x) =~ a0 g0(x)+ a1 g1(x)  ++ an gn(x)
+
+Se debe decidir como aproximar a f(X) algunos criterios
+
+*** Aproximación interpolante
+
+Las constantes de tal manera que en los puntos xi , i= 1, 2,,n llamados nodos,
+ la función coincide con el polinomio
+ F(xi)=p(xi) i =1, 2,  n.
+
+================================= TAYLOR O COEFICIENTES INDETERMINADOS =================================
+
+Esta aproximación encuentra un polinomio de grado n que aproxima bien a f(x) alrededor del punto x0.
+Que aproxima bien significa que pn(x) coincide con f(x) en el punto x0 y esto también se cumple para sus k
+ derivadas.
+P(x0)=f (x0)
+Pn(k )(x0)=f (k )( x0)  para k=1,2,3,...
+
+----------------------------------------------------------------------------------------------------------------------------
+1) Se tiene la tabla de los puntos i / x / f(x) / p(x)
+2) Hago p(x)=f(x) en cada punto, es decir se hace coincidir los valores del polinomio
+aproximante con la funcion.
+3) Para calcular los coeficientes del polinomio hago:
+4) Evaluo en cada punto dato en el polinomio interpolante y se obtiene un sistema de 
+ecuaciones de la siguiente forma:
+
+an.x1^n+...+a2.x1^2+a1.x1+ao= f(x1)
+.
+.
+.
+an.xn^n+...+a2.xn^2+a1.xn+ao= f(xn)
+
+5) Se plantea el siguiente sistema matricial:
+
+| x1^n   ...    x1^2   x1    1 ||an| = |f(x1)|
+|   .                          ||..|   |...  |
+|   .                          ||a2|   |...  |
+|   .                          ||a1|   |     | 
+| xn^n   ...    xn^2   xn    1 ||a0|   |f(xn)|
+
+6) Se resuelve el sistema y se obtienen los coeficientes.
+ 
+Pn(x)= a0 + a1.x+...+an.x^n grado n con n+1 puntos
+------------------------------------------------------------------------------------------------------------------------------
+
+* Polinomios Aproximantes (interpolante)
+
+Para calcular los polinomios interpolantes vistos anteriormente, se ha utilizado el siguiente criterio:
+f (xi)=pn(xi) para i=1, 2,3,... ,n
+Es decir, dados n+1 puntos, debemos hacer coincidir los valores del polinomio aproximante pn(x) con la función 
+aproximada f(x), en cada punto xi .
+
+---> Unicidad del Polinomio Interpolante
+
+Dados n+1 puntos de la función f(x), el polinomio interpolante que pasa por todos ellos es único:
+Demostracion por el absurdo:
+1) Supongamos que existan dos polinomios interpolantes pn(x) y qn(x) que pasan por los n+1 puntos de f(x).
+2) Entonces creamos un polinomio dn(x) = pn(x)  qn(x)
+3) Dado que dn(x) proviene de la diferencia de dos polinomios de grado n, el grado del mismo será menor o igual
+ a n.
+4) Las raíces de dn(x) coinciden con las abscisas de los puntos dato, en cuyo caso, dn(x) debería tener n+1 raíces.
+Por lo tanto, es imposible que siendo dn(x) un polinomio
+de grado n, el mismo posea n+1 raíces.
+A menos que se trate del polinomio nulo, en cuyo caso se cumplirá que pn(x) = qn(x).
+
+
+================================= LAGRANGE ================================= 
+
+Sea el polinomio :
+A(x)= (x-x0)·(x-x1)?(x-xn)=?i =0n(x-xi)
+Por lo tanto todos los xi serán ceros de dicho polinomio.
+Además podemos definir otro polinomio Ak, en el cuál
+todos los xi serán ceros de dicho polinomio, menos xk :
+Ak (x ) =?i =0 i?k n (x-xi )
+Por lo tanto podemos definir los coeficientes Lk(x)
+del polinomio de LAGRANGE como:
+Lk (x) =Ak (x)/Ak (xk )
+Donde los coeficientes Lk(x) del polinomio de LAGRANGE sólo dependen de los nodos y toman los siguientes valores :
+ Lk (xi) = {0 i?k, 1 i=k
+Por lo tanto el polinomio de LAGRANGE nos queda como : formula
+
+--------------------------------------------------------------------------------------------------------------------
+
+1) Se tiene la tabla de los puntos i / x / f(x) / p(x)
+2) Hago p(x)=f(x) en cada punto, es decir se hace coincidir los valores del polinomio
+aproximante con la funcion.
+3) Para calcular los coeficientes del polinomio hago:
+
+Pn(x)= p(x).(x-x1)(x-x3)...(x-xn)+ ... + p(Xn).(x-x1)...(x-xn-1)
+         (x1-x2)(x1-x3)...(x1-xn)      (xn-x1)(xn-x2)...(xn-xn-1)
+Se resuelven las distributivas y se tienen los coeficientes.
+
+Pn(x)= a0 + a1.x+...+an.x^n grado n con n+1 puntos
+
+--------------------------------------------------------------------------------------------------------------------
+
+================================= NEWTON ================================= 
+
+-------------------------- DIFERENCIAS FINITAS -------------------------- 
+
+	Permite obtener polinomios de Newton con diferencias ascendentes o descendentes. 
+	Se calculan las restas entre los valores de la función en los puntos datos. Si se eligen los de 
+ arriba son dif. ascendentes y si se eligen los valores de abajo son descendentes.
+	Solo sirve para puntos equiespaciados.
+
+Consiste en reemplazar las derivadas parciales por su aproximacion como diferencias finitas.
+
+Asi se convierte la ecuacion diferencial en una ecuacion en diferencias
+
+1)Se subdivide la region de interes R en una grilla
+Se eligen dos numeros enteros n y m y se subdivide la region con paso h y k 
+
+h=(b-a)\n     k=(d-c)\m
+
+Las intersecciones de las rectas horizontales y verticales forman los nodos con coordenadas(Xi;Yi)
+donde se cumple : Xi=a+bi ;i=1,2,...,n
+		  Yj=c=dj ;j=1,2,...,m
+
+2)Escribir la ecuacion en diferencias correspondiente a cada nodo, en la cual los valores de funcion son 
+desconocidos
+
+Para cada nodo en el interior de la malla (Xi;Yj) usamos los primeros 4 terminos de la serie de Taylor en la
+variable x alrededor de Xi para generar la formula de diferencia finita.
+
+Se obtiene la expresion de la formula de la diferencia finita
+
+3)Se resuelve el sistema de ecuaciones lineales resultantes para obtener valores de la funcion solucion en 
+cada nodo
+
+Es una aproximacion al valor exacto
+
+El sistema se plantea considerando condiciones de borde, iniciales y las incognitas del interior de la malla
+
+* Newton con Diferencias Divididas
+
+Esta expresión nos permite obtener el polinomio interpolante de Newton, con diferencias divididas.
+La misma puede utilizarse con puntos dato equiespaciados o no.
+
+*Interpolación por Splines Cúbicos
+
+dada una función f definida en [a, b] y un conjunto de números, llamados nodos, a = x0 < x1 < x2 <  < xn = b , 
+un polinomio interpolante cúbico spline S, para f, es una función que satisface las siguientes condiciones:
+a) S es un polinomio cúbico denotado Sj en el subintervalo [xj , xj+1 ], para cada j=0, 1,..., n-1.
+b) S(xj) = f(xj), para cada j=0, 1,..., n.
+c) Sj+1(xj) = Sj(xj+1), para cada j=0, 1,..., n-2.
+d) S'j+1(xj) = S'j(xj+1), para cada j=0, 1,..., n-2.
+e) S''j+1(xj) = S''j(xj+1), para cada j=0, 1,..., n-2
+
+FRONTERA LIBRE
+S''(x0) = S''(xn) = 0
+ii. FRONTERA SUJETA
+S'(x0) = f '(x0) y S'(xn) = f '(xn)
+
+Sj(x) = aj + bj (x-xj) +cj (x-xj)^2 +(x-xj)^3
+Su principal ventaja es que los polinomios resultantes son de grado bajo. La desventaja es que se trata de un tipo de aproximación segmentada.
+
+* Método de Mínimos Cuadrados
+
+Se utiliza un polinomio de grado n como función aproximante.
+Para determinar los coeficientes del polinomio, se establece como criterio de aproximación, que la diferencia entre los valores de la función 
+y los del polinomio evaluado en cada uno de los puntos dato debe ser mínima.
+El grado del polinomio se elige y no está determinado por la cantidad de puntos dato.
+
+Una vez calculados los coeficientes del polinomio de aproximación de orden n, podemos calcular su varianza al cuadrado.
+Este valor no sólo mide cuánto se aproxima el polinomio a los datos, sino que tiene en cuenta el esfuerzo 
+computacional involucrado.
+
+Aplicaciones:
+Sirven para aproximar grandes conjuntos de puntos, pudiendo elegir el grado del polinomio aproximante.
+Esto permite obtener un modelo matemático simplificado del fenómeno representado por los datos.
+Como el criterio de aproximación del método se basa en minimizar el error entre los datos y el aproximante, 
+es posible que dicho polinomio, no coincida exactamente con ninguno de los puntos dato.
+
+EXPLIQUE COMO HARIA PARA DETERMINAR EL GRADO OPTIMO DE UNA APROXIMACION MINIMO CUADRATICA,
+QUE SUCEDE CUANDO EL GRADO DE LA APROXIMACION SE ACERCA A LA CANTIDAD DE PUNTOS
+
+En caso de aproximar una funcion por minimos cuadrados, el grado del polinomio 
+aproximante es independiente de la cantidad de puntos datos que se obtienen.
+Para encontrar le polinomio de grado optimo se analiza la varianza, cuando sea minima
+entonces este sera el grado optimo.
+Otro criterio es que en cierto punto la varianza comonezara a aumentar permanentemente, 
+siendo el polinimio optimo el anterior al polinomio que comuenza con la tendencia de 
+aumento. 
+Con respecto a la segunda pregunta, viendo que el denominador de la varianza es (M-n-1)
+se ve que el grado del polinomio no puede ser igual que la cantidad de puntos menos uno,
+ya que generaria una indeterminacion. Si pasars esto ultimo no se obtendria un polinomio
+aproximante sino interpolante.

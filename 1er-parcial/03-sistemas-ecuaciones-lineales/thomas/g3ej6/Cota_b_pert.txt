@@ -1,0 +1,5 @@
+   3 
+  30.00002  42.00006  22.00004
+  30.00000  42.00000  22.00000
+  
+  # Aquí está el vector b original en la primer fila y el b perturbado en la segunda.

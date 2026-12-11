@@ -1,0 +1,27 @@
+Consiste en reemplazar las derivadas parciales por su aproximacion como diferencias finitas
+
+Asi se convierte la ecuacion diferencial en una ecuacion en diferencias
+
+1)Se subdivide la region de interes R en una grilla
+Se eligen dos numeros enteros n y m y se subdivide la region con paso h y k 
+
+h=(b-a)\n     k=(d-c)\m
+
+Las intersecciones de las rectas horizontales y verticales forman los nodos con coordenadas(Xi;Yi)
+donde se cumple : Xi=a+bi ;i=1,2,...,n
+		  Yj=c=dj ;j=1,2,...,m
+
+2)Escribir la ecuacion en diferencias correspondiente a cada nodo, en la cual los valores de funcion son 
+desconocidos
+
+Para cada nodo en el interior de la malla (Xi;Yj) usamos los primeros 4 terminos de la serie de Taylor en la
+variable x alrededor de Xi para generar la formula de diferencia finita.
+
+Se obtiene la expresion de la formula de la diferencia finita
+
+3)Se resuelve el sistema de ecuaciones lineales resultantes para obtener valores de la funcion solucion en 
+cada nodo
+
+Es una aproximacion al valor exacto
+
+El sistema se plantea considerando condiciones de borde, iniciales y las incognitas del interior de la malla

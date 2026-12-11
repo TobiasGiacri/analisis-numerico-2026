@@ -1,0 +1,5 @@
+La suma insignificante ocurre cuando se suman dos valores de magnitudes muy diferentes, dando como resultado el valor de magnitud mayor
+Ejemplo:
+numero A =9.536747exp-7
+numero B=1600
+A+B=1600.0000009536747

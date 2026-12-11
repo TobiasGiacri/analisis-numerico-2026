@@ -1,0 +1,14 @@
+Function norma_euc(r,vec)
+
+real vec(n), suma, norma_euc
+
+integer n, i
+
+suma=0
+ DO i=1,n
+    suma= suma+vec(1)**2
+ END DO
+
+norma_euc=suma**0,5
+
+end function

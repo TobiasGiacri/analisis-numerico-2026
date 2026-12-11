@@ -1,0 +1,25 @@
+1) Se modifican los datos de largo, deltax, c, p y k
+alfa= k/cp
+2)En las condiciones iniciales:
+
+La opcion que no es se anula con !
+
+Si es una funcion:
+
+Se modifica en la parte que dice DO j=0,orden
+U(0,j)= escribimos la funcion de CI
+
+Si es un valor constante:
+
+se ingresan
+u(0,1)=
+u(0,2)=
+  :
+u(0,orden)=
+
+3) Para las condiciones de borde:
+u(i,0)=  y u(i,orden)=
+
+4) Compilamos y elegimos la opcion 1 de radio si no se conoce deltat
+
+5) Vemos los resultados en el archivo

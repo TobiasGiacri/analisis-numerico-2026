@@ -1,0 +1,11 @@
+Ambos son metodos iterativos (indirectos) que se utilizan para resolver un sitema de ecuaciones lineales. 
+El metodo de Jacobi aplica un sistema iterativo al siguiente esquema:
+Xk+1=Z+B*Xk  en donde X es el vector solucion, Z=(D)-1*b y B=(D)-1*C siendo A(matriz de los coeficientes)=C+D con D matriz que contiene
+los elementos de la diagonal A.
+Es decir que el metodo de Jacobi utiliza el resultado de la iteracion anterior para calcular la siguiente aproximacion. 
+Es un método iterativo para resolver sistemas de ecuaciones lineales más simple y se aplica sólo a sistemas cuadrados,es decir, 
+a sistemas con tantas incógnitas como ecuaciones.
+El metodo de Gauss Seidel es muy semejante al método de Jacobi. Mientras que en el de Jacobi se utiliza el valor de las incógnitas
+para determinar una nueva aproximación, en el de Gauss-Seidel se va utilizando los valores de las incógnitas recien calculados en 
+la misma iteración, y no en la siguiente aplicando el siguiente esquema iterativo: formula. Por lo tanto en Gauss Seidel se realizarian
+menos iteraciones

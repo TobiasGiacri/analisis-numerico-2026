@@ -1,0 +1,21 @@
+Método de Mínimos Cuadrados
+
+Se utiliza un polinomio de grado n como función aproximante.
+Para determinar los coeficientes del polinomio, se establece como criterio de 
+aproximación, que la diferencia entre los valores de la función y los del polinomio
+evaluado en cada uno de los puntos dato debe ser mínima.
+El grado del polinomio se elige y no está determinado por la cantidad de puntos dato.
+
+Una vez calculados los coeficientes del polinomio de aproximación de orden n, 
+podemos calcular su varianza al cuadrado.
+Este valor no sólo mide cuánto se aproxima el polinomio a los datos, sino que tiene
+en cuenta el esfuerzo computacional involucrado.
+
+Aplicaciones de Mínimos Cuadrados
+Sirven para aproximar grandes conjuntos de puntos, pudiendo elegir el grado del 
+polinomio aproximante.
+Esto permite obtener un modelo matemático simplificado del fenómeno representado por 
+los datos.
+Como el criterio de aproximación del método se basa en minimizar el error entre los 
+datos y el aproximante, es posible que dicho polinomio, no coincida exactamente con
+ninguno de los puntos dato

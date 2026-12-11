@@ -1,0 +1,32 @@
+!MATRIZ A
+A(1,1)=4.5556;  A(1,2)=0.0345 ;  A(1,3)=12.0009 ;  A(1,4)=-1.9987 ;  
+A(2,1)=0.567 ;  A(2,2)=1.3456 ;  A(2,3)=1234.9  ;  A(2,4)=34.5    ; 
+A(3,1)=4.46  ;  A(3,2)=0.1    ;  A(3,3)=12      ;  A(3,4)=-2.     ;  
+A(4,1)=38.01 ;  A(4,2)=-3.67  ;  A(4,3)=2.10    ;  A(4,4)=-3.  
+
+ En la columna            1  cambio la fila            1  por la            4
+ En la columna            2  cambio la fila            2  por la            2
+ En la columna            3  cambio la fila            3  por la            3
+ En la columna            4  cambio la fila            4  por la            4
+ En la columna            1  cambio la fila            1  por la            4
+ En la columna            2  cambio la fila            2  por la            2
+ En la columna            3  cambio la fila            3  por la            3
+ En la columna            4  cambio la fila            4  por la            4
+ En la columna            1  cambio la fila            1  por la            4
+ En la columna            2  cambio la fila            2  por la            2
+ En la columna            3  cambio la fila            3  por la            3
+ En la columna            4  cambio la fila            4  por la            4
+ En la columna            1  cambio la fila            1  por la            4
+ En la columna            2  cambio la fila            2  por la            2
+ En la columna            3  cambio la fila            3  por la            3
+ En la columna            4  cambio la fila            4  por la            4
+ La inversa es:
+   -2.1825    0.0004    2.1319    0.0377
+  -18.5468    0.0007   18.4626    0.0565
+    0.1568    0.0007   -0.1419   -0.0021
+   -4.8535    0.0050    4.3256    0.0741
+ La matriz residuo es:
+   -0.0000   -0.0000    0.0000    0.0000
+    0.0000   -0.0000   -0.0000    0.0000
+    0.0000   -0.0000   -0.0000   -0.0000
+   -0.0000   -0.0000    0.0000    0.0000

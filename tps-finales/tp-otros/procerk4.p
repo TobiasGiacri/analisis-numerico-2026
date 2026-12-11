@@ -1,0 +1,1 @@
+plot [-500000:500000][-500000:500000] "movimientoluna.txt" using 1:2 title "Luna" with lines lt 8 lw 2, "movimientocohete.txt" title "cohete" with lines lt 7 lw 2, "inicial.txt" title "Posiciones iniciales" with circles lt 4 lw 2

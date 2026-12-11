@@ -1,0 +1,115 @@
+========================================= SISTEMAS DE ECUACIONES NO LINEALES =========================================
+
+                    -------------------------------- Sensibilidad --------------------------------
+                    
+    Los coeficientes que conforman los polinomios son valores inexactos, porque provienen de datos empíricos y porque
+ son el resultado de extensos y complicados cálculos que introducen errores de representacion, redondedo o propios del
+ algoritmo utilizado.
+
+    El error en las raíces es función directa del error máximo y del módulo del cero e inversamente proporcional al 
+ valor de la derivada del polinomio evaluada en ese punto.
+
+    No se puede inferir en cual coeficiente, el error o perturbación más afecta la sensibilidad del polinimio.
+
+    Cuando se estudia la sensibilidad de polinomios es posible estimar cuando varía el valor de una raiz en particular.
+
+    La diferencia entre el cero verdadero y el cero perturbado de un polinomio es dependiente de la diferencia entre
+ los coeficientes verdaderos y perturbados del polinomio mónico.
+ 
+                     -------------------------------- Deflación --------------------------------
+                    
+    La deflacion permite calcular todas las raices de un polinomio de grado n.
+
+    Se basa en la factorizacion del polinomio como el producto de sus factores irreducibles. Para raices reales son
+ factores lineales y para raices complejas son cuadraticos.
+
+    Se calcula alguna raiz por un metodo y luego se disminuye el grado del polinomio mediante la division del mismo
+ por (x-Si) mediante el metodo de ruffini, obteniendo un polinomio de grado n-1. Para luego obtener las raices
+ restantes de P(n-1) y termina cuando el grado llega a dos.
+ 
+                        ···########################## PUNTO FIJO ##########################··· 
+
+Utiliza la version sistematica del punto fijo para construir una relacion que garantice
+existencia y unicidad de la raiz.
+Se parte del sistema:        
+                                      F(x)=0
+y lo reescribimos como: 
+                                  x=x-LAMDA*F(x)=0     LAMDA matriz no singular
+
+Podemos denominar:              FI(x)=x-LAMDA*F(x)     si F(x) tiene derivada cont en 
+                                                       todo el dominio q se trabaje
+                                FI'(x)=I-LAMDA*F'(x)      I matriz identidad
+Se puede definir el siguiente esquema iterativo:
+
+                          Xk+1=FI(Xk) para k=1,2,...
+
+El cual converge rapidamente si la norma de FI'(x) es pequena para todo punto del dominio
+
+Se elige la matriz LAMDA de forma que dado un conjunto de valores iniciales Xo
+                        
+                             FI'(Xo)= I-LAMDA*F'(Xo)=0
+
+Si la matriz jacobiana F'(x) es no singular:
+                             
+                                  LAMDA= [F'(Xo)]^-1
+
+Si en el proceso de calculo de LAMDA resultara qye F'(Xo) es ingular se debe elegir un
+nuevo valor oara Xo de forma tal que se verifique que el determinante de LAMBDA <>0
+
+                     ***************** EJEMPLO *****************
+ f(x,y) y g(x,y)
+Se parte de F(x)=0
+y se lo reescribe como:   FI(x)=x-LAMDAA.F(x)=0
+                          FI(x)=x-LAMDAA.F(x)
+                          FI(x)=x-[F'(Xo)]^-1.F(x)
+
+Se escribe: F(x)= |f(x,y)|
+                  |g(x,y)|
+
+Se calcula el jacobiano:
+                         F'(x)= |f'(x,y)/x   f'(x,y)/y|
+                                |g'(x,y)/x   g'(x,y)/y|
+
+Se eligen los valores iniciales del intervalo de trabajo de manera que la matriz 
+jaconiana sea inversible, es decir, el determinante sea distinto de cero.
+
+Se escribe F'(Xo)
+
+Se calcula el determinante. Se calcula la matriz adjunta y luego la traspuesta.
+
+Se calcula la inversa haciendo traspuesta/det
+
+Se reescribe FI(X)= |X|-[F'(Xo)]^-1*F(X)
+                    |Y|
+
+                        ·····########################## NEWTON ##########################·····
+
+Consiste en encontrar el valor de las soluciones de manera iterativa partiendo de un 
+valor inicial que debe ser cercacno a la solucion( para que el metodo converja) de 
+manera tal que el resultado final cumpla con una cota de error establecida previamente.
+
+VENTAJAS
+1) Es un metodo robusto
+2) Posee convergencia cuadratica
+3) Necesita de un valor inicial cercano a la solucion
+
+DESVENTAJAS
+1) El jacobiano debe tener un discriminante distinto de cero, tanto para la solucion
+como para los puntos lo suficientemente proximos a la misma
+2) Es un metodo raramente aplicado a grandes sistemas. Si la cantidad de variables es 
+elevada, se dificulta la obtencion de un valor inicial.
+3)Realiza una elevada cantidad de operaciones.
+
+                        ··########################## QUASI NEWTON ##########################··
+
+Aproxima las derivadas parciales por cocientes.
+
+VENTAJAS:
+1) Realiza menor cantidad de operaciones
+2) No necesita resolver un sistema de ecuaciones lineakes en cada iteracion
+3) Obtiene los incrementos de las variabkes oor medio de simples cocientes.
+
+DESVENTAJAS:
+1) Converge mas lentamente que Newton, por mas que realice menores evaluaciones de 
+funciones no tien convergencia cuadratica
+2) Necesita de un punto de partida muy cercano a la solucion.

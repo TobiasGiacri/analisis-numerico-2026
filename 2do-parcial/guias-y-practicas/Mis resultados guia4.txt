@@ -1,0 +1,37 @@
+Ejercicio 1
+a)
+x1=0,6771484375 a 0,6773437500
+x2=1,906738 a 1,906884
+los calcule con error 0,0001 para que tengan 3 digitos exactos
+
+b)
+x1=0,6189453 a 0,6191406
+x2=1,5121093750 a 1,5123046875
+
+Ejercicio 2
+a)
+x=0,5671439550
+b)
+x=1,5574061645 f(x)=-0,0000004555
+c)
+x=0.6180339260 f(x)=0.0000003671
+
+Ejercicio 3:
+La raiz más cercana a 0 es -0.2******
+El g(x) que converge a ese punto es (sen^(-1)((x+1)/(x-1)))/(3)
+Se cumple que en el intervalo cercano a la raíz (-0,25;-0,15), -1<g'(x)<0
+
+valor inicial -0.25 cantidad maxima de iteraciones 100  tol 0.0001
+ iteraciones      raiz            error
+   11         -0.2271415748   0.0000964137
+
+Con punto fijo sistematico:
+maxDeriv = -3.6592673267358
+f = ((x+1)/(x-1))-sin(3*x)
+
+df = (x+1+(-x+1)*sin(3*x))/(x-1)
+
+Tolerancia: 0.0001
+    0  -0.2276898623   0.0021009585
+    1  -0.2271157150   0.0000018120
+

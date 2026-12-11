@@ -1,0 +1,45 @@
+raiz 1 :
+ RESOLUCION MEDIANTE EL METODO DE NEWTONRAPSHON 
+
+ ---------------------------------------
+
+Iteracion:    1
+Valor de x:            1.3528499
+Error o distancia a y:            0.0025440
+Error en x :            0.0528499
+ ---------------------------------------
+
+Iteracion:    2
+Valor de x:            1.3515050
+Error o distancia a y:            0.0000016
+Error en x :            0.0013449
+ ---------------------------------------
+
+La raiz encontrada es:            1.3515050
+
+
+
+raiz 2 : 
+ RESOLUCION MEDIANTE EL METODO DE NEWTONRAPSHON 
+
+ ---------------------------------------
+
+Iteracion:    1
+Valor de x:            4.4512725
+Error o distancia a y:            0.2934368
+Error en x :            0.4512725
+ ---------------------------------------
+
+Iteracion:    2
+Valor de x:            4.3880964
+Error o distancia a y:            0.0035946
+Error en x :            0.0631761
+ ---------------------------------------
+
+Iteracion:    3
+Valor de x:            4.3873026
+Error o distancia a y:            0.0000006
+Error en x :            0.0007939
+ ---------------------------------------
+
+La raiz encontrada es:            4.3873026

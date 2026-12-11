@@ -1,0 +1,9 @@
+1) En el archivo se cargan los puntos, sepando x e y
+
+2) En el programa se modifican la cantidad de puntos
+
+3) Cuando compilas t sale el grafico t la ventana con los coeficientes:
+
+segun el punto que se quiera calcular se elige la traza correspondiente y se arma el polinomio
+
+Verificamos el valor obtenido con el grafico

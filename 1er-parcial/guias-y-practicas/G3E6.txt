@@ -1,0 +1,3 @@
+a. El numero de condicion es:    11.779816351969552
+b.  El numero de condicion es:    38704.726009671518
+c.

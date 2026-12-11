@@ -1,0 +1,9 @@
+Deflacion
+Para calcular todas las raices de un polinomio de grado n
+Se basa en la factorizacion del polinomio como el producto de sus factores
+irreducibles. (son factores lineales para raices reales y factores cuadraticos 
+para raices complejas)
+Calcula alguna raiz por el metodo de Newton y luego disminuye el grado del polinomio
+mediante la division del mismo por (x-s1) (metodo de Ruffini) obteniendo un 
+polinomio de grado n-1
+Para luego obtener las raices restantes de P(n-1) y termina cuando el grado llega a dos

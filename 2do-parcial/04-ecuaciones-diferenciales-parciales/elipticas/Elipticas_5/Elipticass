@@ -1,0 +1,11 @@
+EDDP Elpiticas
+-Se deben almacenar matrices muy grandes, luego de resolver el sistema.
+Las matrices resultantes son ralas (poseen muchos elementos iguales a cero)
+y de banda (no tridiagonales). No conviene utilizar metodos directos (los 
+elementos fuera de las bandas no cambian pero los interiores si)
+Mejor usar metodos indirectos porque las matrices resultantes son EDD. 
+Gauss Seidel. La ventaja de usar estos metodos es que hay una reduccion
+del espacio de memoria y si el sistema es grande hay gran reduccion del tiempo
+de ejecucion aunque dependen de valores iniciales y de la posicion deseada.
+-Posee condiciones de borde
+-Se aplica a problemas estacionarios(no depende de t)

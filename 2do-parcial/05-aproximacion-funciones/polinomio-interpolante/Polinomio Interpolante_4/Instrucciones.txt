@@ -1,0 +1,11 @@
+*Para calcular los polinomios interpolantes se ha usado el criterio: n+1 puntos;
+ hacemos coincidir los valores de la función aproximante (pn(x)) y aproximada (f(x)) en dichos valores de x.
+     f(xi) = pn(xi) i = 0,1,2,....n i n i
+
+*Para encontrar pn(x) debemos calcular los coeficientes del polinomio :
+     pn(x) = a0+a1x+a2(x^2)+......+an(x^n)
+El grado del polinomio interpolante siempre es menor o igual a 'n'cuando tenemos (n+1) puntos
+
+*Si n es grande este sistema de ecuaciones se transforma en mal condicionado!!!! usaremos LAGRANGE
+
+(12-19) Huapaya

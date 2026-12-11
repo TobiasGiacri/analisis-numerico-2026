@@ -1,0 +1,6 @@
+A medida que aumenta el orden del m[etodo aumenta la complejidad matematica ya que se consideran mas terminos de la serie dde Taylor.
+El meodo de RK4to orden utiliza hasta el cuarto termino del desarrollo de la serie de Taylor(hasta la derivada cuarta) y es el mas utilizado. Posee un error local de orden
+O(h**5) y un error global de orden O(h**4). EL incremento de Y se escribe como un promedio ponderado de cuatro estimaciones de deltay. 
+En cambio, el metodo de RKF  realiza 6 evaluaciones funcionales por paso para calcular el nuevo valor, y ademas incluye una formula para
+obtener la estimacion del error en cada paso. Aunque este metodo sea mas exacto que el de 4to orden, conlleva un esfuerzo computacional
+mas grande al aplicarlo. error local de ordel O(h**7)

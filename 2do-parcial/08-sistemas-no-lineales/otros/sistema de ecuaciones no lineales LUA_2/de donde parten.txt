@@ -1,0 +1,10 @@
+NO lineales
+
+SE parte de F(x)=0  
+
+x=x+ LandaF(x)    landa matriz no singular 
+
+O(x)=x + Landa*F(x) se deduce el sistema x= O(x) 
+
+Se elige una raiz  O'(xo)=x + Landa*F'(xo)         Landa=- (F'(x))-1
+                                (no singular)

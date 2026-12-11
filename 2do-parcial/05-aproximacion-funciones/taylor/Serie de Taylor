@@ -1,0 +1,9 @@
+Metodo de la serie de Taylor
+Es la base de muchos metodos numericos de resolucion de EDO-PVI
+Desarrollamos la solucion y(x) en serie de Taylor alrededor de x=x0
+y(x)=y(x0)+y'(x0)(x-x0)+y''(x0)(x-x0)^2/2+....
+definimos h=(x-x0)
+
+-El error disminuye al reducir h
+-La serie de Taylor puede truncarse cuando los terminos no poseen cifras significativas con respecto a la precision establecida, 
+pues no contribuyen al valor final.

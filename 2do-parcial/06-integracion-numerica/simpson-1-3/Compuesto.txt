@@ -1,0 +1,11 @@
+Método de 3/8 de Simpson Compuesto
+
+Se subdivide el intervalo [a;b] en un numero multiplo de 3 de subintervalos.
+
+Es un metodo restrictivo que no permite utilizar cualquier cantidad de puntos.
+
+Luego se suman las areas encontradas en cada subintervalo y se obtiene:
+
+((La integral de f(x)dx de x0 hasta x3))=(3h\8)*(yo+3y1+3y2+2y3+3y4+3y5+...+2y(n-2)+3y(n-1)+yn)
+
+Error global=-( (b-a)/80 )*(h^4)*f'''''(e) 

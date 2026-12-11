@@ -1,0 +1,14 @@
+Metodo de Quasi Newton para sistemas de ecuaciones no lineales
+
+Aproxima las derivadas parciales por cocientes.
+
+VENTAJAS:
+1) Realiza menor cantidad de operaciones
+2) No necesita resolver un sistema de ecuaciones lineakes en cada iteracion
+3) Obtiene los incrementos de las variables por medio de simples cocientes.
+
+DESVENTAJAS:
+1) Converge mas lentamente que Newton, por mas que realice menores evaluaciones de 
+funciones no tiene convergencia cuadratica
+2) Necesita de un punto de partida muy cercano a la solucion. Si el punto esta 
+alejado de la solucion puede diverger.

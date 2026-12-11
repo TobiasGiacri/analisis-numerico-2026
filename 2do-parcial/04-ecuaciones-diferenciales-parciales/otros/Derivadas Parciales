@@ -1,0 +1,29 @@
+============== Ecuaciones Diferenciales a Derivadas Parciales (EDDP) =================
+
+ELIPTICAS	derivada segunda con respeto a X + segunda con respecto a Y igual a 0 (laplace) 
+
+                                   [ d**2 T/(dx**2) + d**2 T/(dy**2) ] = 0
+
+
+
+PARABOLICAS	*derivada segunda con respecto a x igual a CxP/k por derivada primera con resp a t
+                    
+                              d**2 T/(dx**2) = [(c*p)/k]*(dT/dt)      alfa=k/(c*p)
+
+		*difusion ----> derivada 1ra cn resp a t igual a alfa x derivada 2da cn respecto a x
+		            
+		                               (dT/dt)= alfa * d**2 T/(dx**2)
+		
+		-Poseen condiciones iniciales y de borde
+
+		-Dependen del tiempo
+
+		-Se aplican para resolver problemas transitorios
+
+HIPERBOLICAS	derivada segunda con resp a t igual a Txg/w por derivada segunda con respecto a x
+		
+		*ecuacion de la cuerda 
+
+PARABOLICA	derivada 1ra con resp a t igual derivada 2da con resp a x + derivada 2da con resp a y + derivada 2da con resp a z
+      
+                            (dT/dt)= [d**2 T/(dx**2)]+[d**2 T/(dy**2)]+[d**2 T/(dz**2)]

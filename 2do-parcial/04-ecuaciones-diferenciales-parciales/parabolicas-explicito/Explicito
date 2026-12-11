@@ -1,0 +1,23 @@
+============== Método Explícito =================
+
+	Requiere de pocos calculos, es un metodo sencillo.
+
+	La aproximación numérica a la solucion de EDDP consiste en reemplazar las derivadas 
+parciales por aproximaciones en diferencias finitas.
+
+	Se utilizan ordenes de error mezclados:
+
+		Derivada de t:Errores lineales provenientes de discretizar en forma ascendente
+j+1; j
+
+		Derivada de x: Errores cuadrados(menores) provenientes de discretizar en forma centrada
+i-1; i; i-1
+
+r=(k.deltat)/cp(deltax)^2
+
+Valores de r:
+                r<1/2  se tiene una mejora en la exactitud
+                r=1/6  se minimiza el error de truncamiento
+                r>1/2 inestable, se produce gran crecimiento de errores a medida q pasa
+                      el tiempo
+                r=1/2 se simplifica el algoritmo

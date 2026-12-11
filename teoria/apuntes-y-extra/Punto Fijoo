@@ -1,0 +1,15 @@
+Consiste en llevar una funcion f(x)=0 a la forma x=g(x) despejando una 
+de las x de la ecuacion para encontrar la interseccion de dos funciones
+y=x e y=g(x)
+Esquema iterativo: xi+1=g(xi) dado un x0
+No siempre la funcion g(x) hallada asegura convergencia hacia la raiz.
+Pueden existir mas de un ordenamiento posible: 
+-o<g'(x)<1 converge
+-g'(x)>1 diverge
+--1<g'(x)<0 converge
+-g'(x)<1 diverge
+ 
+1) Tiene convergencia lineal, es un poco mas rapida que la biseccion
+2) Es dificil encontrar g(x) que converja, diverge: se aleja de la solucion
+No todas las funciones cumplen con requerimientos de convergencia
+3) Es un metodo sensible al valor inicial.

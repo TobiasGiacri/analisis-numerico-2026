@@ -1,0 +1,16 @@
+La naturaleza oscilatoria de los polinomios de grado alto le hace perder efectividad a la interpolación
+
+Divide el intervalo de aproximación y construye un polinomio diferente para cada subintervalo.
+
+Dada una función f definida en [a,b] y un conjunto de puntos (nodos),un polinomio interpolante
+cúbico spline ,S , para f es una función que satisface las siguientes condiciones:
+ a) S es un polinomio cúbico, denotado Sj , en el subintervalo [xj,xj+1] , para cada j=0,1,.....,n-1;
+ b) S(xj)=f(xj) para cada j=0,1,....,n;
+ c) Sj+1(xj+1)=Sj(xj+1) para cada j=0,1,....,n-2
+ d) S’j+1(xj+1)=S’j(xj+1) para cada j=0,1,....,n-2
+ e) S”j+1(xj+1)=S”j(xj+1) para cada j=0,1,....,n-2
+ f) Se satisface una del siguiente conjunto de condiciones de frontera:
+         i. FRONTERA LIBRE
+              S''(x0) = S''(xn) = 0
+        ii. FRONTERA SUJETA
+              S'(x0) = f '(x0) y S'(xn) = f '(xn)

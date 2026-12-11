@@ -1,0 +1,34 @@
+
+Metodo de Newton para sistemas de ecuaciones no lineales
+Dado el siguiente sistema de ecuaciones no lineales
+f1(x,y)=0
+f2(x,y)=0
+Supongamos que el sistema posee una solucion (s,t) y que el determinante
+de la matriz jacobiana resulta no nulo para (x,y)=(s,t)
+jacobiano=
+Desarrollamos las funciones en serie de taylor alrededor del punto (x0,y0)
+y nos quedamos con los dos primeros terminos.
+0=f1(s,t)=f1(x0,y0)+f1x(x0,y0)(s-x0)+f1y(x0,y0)(t-y0)+..
+...
+Cada funcion es evaluada en la raiz aproximada (x0,y0) por lo tanto se transformo
+un sistema de ec no lineales, en un sistema de ecuaciones lineales:
+f1x(x0,y0)h+f1y(x0,y0)k=-f1(x0,y0)
+...
+siendo h=(s-x0) y k=(t-y0)
+Los valores de k y h son la solucion del sistema de ec lineales y pueden 
+estimarse mediante metodos directos o indirectos.
+Nos conduce el siguiente sistema iterativo:
+x(k+1)=x(k)-[J(x(k))]^(-1).F(x(k))
+
+
+VENTAJAS
+1) Es un metodo robusto
+2) Posee convergencia cuadratica
+3) Necesita de un valor inicial cercano a la solucion
+
+DESVENTAJAS
+1) El jacobiano debe tener un discriminante distinto de cero, tanto para la solucion
+como para los puntos lo suficientemente proximos a la misma
+2) Es un metodo raramente aplicado a grandes sistemas. Si la cantidad de variables es 
+elevada, se dificulta la obtencion de un valor inicial.
+3)Realiza una elevada cantidad de operaciones.

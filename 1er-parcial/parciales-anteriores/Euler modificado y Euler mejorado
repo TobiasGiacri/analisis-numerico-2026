@@ -1,0 +1,15 @@
+El método MEJORADO emplea el método de Euler simple para predecir un valor de ´y´ en el punto medio del intervalo: Yn+1/2=Yn+h/2*f(Xn,Yn)
+Entonces esta predicción del valor de ´y´ se utiliza en la aproximación de la pendiente en el punto medio: Y'n+1/2=f(Xn+1/2,Yn+1/2)
+la cual es una aproximación válida de la pendiente promedio en el intervalo completo. 
+Esta pendiente se usa para extrapolar linealmente el valor de la función en el siguiente punto mediante el método de Euler: 
+Yn+1/2=Yn+h/2*f(Xn,Yn)
+Yn+1=Yn+h*f(Xn+h/2,Yn+1/2)
+
+En cambio el metodo de Euler MODIFICADO  se obtiene a partir de los tres primeros terminos de la serie de Taylor, en donde la segunda derivada se sustituye
+por su aproximacion en diferencias utilizando la derivada primera de la forma:
+Y''n=(Y'n+1-Y'n)/2. Esta forma de escribir a la derivada segunda como promedio genera una mejora en la exactitud del metodo, quedando 
+el siguiente sistema iterativo:
+Y"(n+1) = yn + h*y'(xn,yn)           euler simple
+Yn+1=Yn   +   h*(Y'(Xn+1,Y"n+1) +  Y'(xn,yn))/2       (    Y" vine de euler simplre )
+Xn+1==Xn
+Este metodo posee un error local de orden O(h**3)

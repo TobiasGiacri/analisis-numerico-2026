@@ -1,0 +1,19 @@
+EULER SIMPLE
+  Iteraciones: 147
+  h final: 6.25
+
+EULER MODIFICADO
+  Iteraciones: 37
+  h final: 25
+  
+EULER MEJORADO
+  Iteraciones: 37
+  h final: 25
+
+RK4
+  Iteraciones: 9
+  h final: 100
+
+RKF
+  Iteraciones: 5
+  h final: 196.207

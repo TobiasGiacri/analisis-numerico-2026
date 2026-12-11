@@ -1,0 +1,11 @@
+SUBROUTINE intercambiar(M,i,j)
+REAL(8),INTENT(INOUT)::M(N,N)
+INTEGER, INTENT(IN)::i,j
+REAL(8)::aux(N)
+aux(:)=M(i,:)
+M(i,:)=M(:,j)
+M(:,j)=aux(:)
+END  SUBROUTINE 
+
+
+

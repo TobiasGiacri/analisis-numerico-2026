@@ -1,0 +1,14 @@
+Dado que los metodos indirectos trabajan con un vector de terminos independientes 
+no se puede aplicar la resolucion simultanea de sistemas y simplemente 
+llamar b=ID, tal como se hace con los metodos directos. No puede resolver 
+todo el sistema simultaneamente
+Si A es la matriz que se desea invertir:
+Se ingresan tanto versores como el orden de la matriz y se procedera a 
+resolver un sistema de ecuaciones para cada columna de la matriz identidad,
+guardando la solucion del sistema (sistema que tiene como vector de terminos 
+independientes la columna j de la matriz identidad )  en una matriz auxiliar
+(en la columna j). Es decir, calcula las columnas de la matriz inversa
+por iteraciones.
+Haciendo este proceso n veces se obtiene finalmente la matriz auxiliar, 
+la matriz inversa nxn  de A. Se podria usar cualquier metodo
+indirecto: Jacobi, Gauss Seidel o SOR.

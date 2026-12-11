@@ -1,0 +1,4 @@
+program ej4
+implicit none
+
+end program 

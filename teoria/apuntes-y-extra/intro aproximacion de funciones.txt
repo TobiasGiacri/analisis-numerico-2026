@@ -1,0 +1,7 @@
+Aproximar una funcion f(x) consiste en encontrar una funcion Pn(x) que puede reemplazarla en un determinado
+ contexto
+Dada una funcion discreta,es decir, puntos dato se desea obtener una funcion continua que aproxime a la primera
+de acuerdo a un cierto criterio de aproximacion.
+Se aproxima una funcion porque:
+- No se conoce a la funcion en todos los puntos
+- Se conoce f(x) pero es muy dificil o costoso evaluarla

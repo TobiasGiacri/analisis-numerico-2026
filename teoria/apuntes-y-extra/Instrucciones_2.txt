@@ -1,0 +1,30 @@
+Eliminación de gauss (triangulación)
+Lleva el sistema A.x=b a un sistema equivalente Tx=c donde t sea triangular superior.
+Para esta transformación se usan operaciones que no alteran la solución del mismo como: 
+multiplicar una ecuación por una constante distinta de cero. Intercambia ecuaciones. Suma una ecuación a otra.
+Aplica sustitución regresiva
+
+ Diagonalización de Gauss-Jordan
+Lleva el sistema A.x=b a un sistema equivalente D.x=c donde d es una matriz diagonal.
+ Luego resuelve el sistema diagonal resultante. 
+Si los elementos de la diagonal son 1 nos queda I.x =c => solución x=c.
+ 
+Método de Thomas
+El método de thomas es la adaptación de la eliminación gaussiana a sistemas de ecuaciones lineales 
+cuya matriz A es tridiagonal
+
+ Métodos de Factorización
+Se llama factorización LU(o factorización triangular) de A si puede escribirse como producto LU 
+donde el factor de la izquierda L es triangular inferior y el factor de la derecha U es triangular superior.
+U1 y L1 son matrices triangulares si poseen 1 en la diagonal principal
+ 
+Reducción de Crout
+A=L.U1
+
+Si A.x=b entonces L.U1.x=b; si llamamos c=U1.x entonces nos queda L.c=b
+Este sistema es un sistema triangular inferior Ly B son conocidos. En el calculo de c se realiza sustitución
+ progresiva.
+A partir de U1.x=c encontramos la solución x. resolvemos un sistema triangular superior. 
+en este caso realizamos sustitución regresivas
+
+

@@ -1,0 +1,24 @@
+1) Se tiene la tabla de los puntos i / x / f(x) / p(x)
+2) Hago p(x)=f(x) en cada punto, es decir se hace coincidir los valores del polinomio
+aproximante con la funcion.
+3) Para calcular los coeficientes del polinomio hago:
+4) Evaluo en cada punto dato en el polinomio interpolante y se obtiene un sistema de 
+ecuaciones de la siguiente forma:
+
+an.x1^n+...+a2.x1^2+a1.x1+ao= f(x1)
+.
+.
+.
+an.xn^n+...+a2.xn^2+a1.xn+ao= f(xn)
+
+5) Se plantea el siguiente sistema matricial:
+
+| x1^n   ...    x1^2   x1    1 ||an| = |f(x1)|
+|   .                          ||..|   |...  |
+|   .                          ||a2|   |...  |
+|   .                          ||a1|   |     | 
+| xn^n   ...    xn^2   xn    1 ||a0|   |f(xn)|
+
+6) Se resuelve el sistema y se obtienen los coeficientes.
+ 
+Pn(x)= a0 + a1.x+...+an.x^n grado n con n+1 puntos

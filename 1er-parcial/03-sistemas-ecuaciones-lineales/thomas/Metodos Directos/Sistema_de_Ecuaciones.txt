@@ -1,0 +1,9 @@
+   2 
+  07.00000  10.00000  01.00000
+  05.00000  07.00000  00.70000
+  
+  # No importa si sólo tenemos la matriz y no el vector b. Si esto es así lo ponemos como todos ceros.
+  # El código espera un vector de términos independientes siempre.
+
+  
+  

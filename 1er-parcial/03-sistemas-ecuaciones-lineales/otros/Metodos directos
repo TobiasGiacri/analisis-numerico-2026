@@ -1,0 +1,9 @@
+Encuentran la solucion unica de un sistema de ecuaciones lineales de manera exacta
+en un numero finito de pasos.
+Se supone que los calculos se realizan sin error de redondeo.
+
+se clasifican en: 1) de resolucion: Gauss, Gauss-Jordan y Thomas
+                  2) de factorizacion: Crout
+
+Estos metodos llevan el sistema Ax=b a sistemas equivalentes( tienen misma solucion) 
+mas faciles de resolver.

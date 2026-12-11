@@ -1,0 +1,15 @@
+reset
+set autoscale
+unset log 
+unset label 
+set style data lines
+set term wxt background rgb "gray75"
+set grid
+set xtic auto 
+set ytic auto 
+set title "Ejercicio Nº17"
+set xlabel "X"
+set ylabel "Y"
+set key left
+plot "datos.dat" using 1:2 title "Poblacion Presas" lt 7 dt 1 lw 2,\
+     "datos.dat" using 1:3 title "Poblacion Predadores" lt 2 dt 1 lw 2,\

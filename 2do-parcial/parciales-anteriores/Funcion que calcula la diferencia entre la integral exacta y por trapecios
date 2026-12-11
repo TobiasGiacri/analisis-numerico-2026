@@ -1,0 +1,20 @@
+Function difint (v,n,x,v2,k,h)  !!!diferencia entre int exacta y trapecios 
+
+integer n,j,k               !n cant coef, k cant puntos, h paso trap
+real, dimension (0:n):: v
+real v1(0:n+1), v2(k)
+real difint,pol1,pol2,x,h
+
+!  integral polinomio
+v1(0)=0
+Do j=1,n
+    v1(j)=v(j-1)/j
+end do 
+
+pol1= eva_pol (v1,n+1,x)
+
+pol2= trapecion (v2,h)    !sacar para compilar
+
+difint= pol1 - pol2 
+
+end function 

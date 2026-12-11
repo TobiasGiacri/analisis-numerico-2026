@@ -1,0 +1,307 @@
+program parabolicas
+implicit none
+
+real(8), allocatable:: u(:,:),b(:)
+integer opcion,n
+
+write(*,*) '1.explicito'
+write(*,*) '2.Crank-Nicholson'
+read(*,*) opcion
+
+select case(opcion)
+
+case (1)
+   call explicito
+case (2)
+open(unit=2,file='datos2.dat')
+write(*,*) 'valor de nodos' !Para explicitos si son 100 nodos, en implicitos es 101
+read(*,*) n
+allocate (u(n,n),b(n))
+   call crank(u,b,n)!r)
+end select
+
+
+contains
+
+function inicial(x)  !funcion inicial para valores del medio (no bordes)
+
+real(8) inicial,x
+
+   inicial=(4*x)-4*(x**2)
+ 
+end function inicial
+
+
+subroutine explicito
+
+real(8), allocatable:: v(:),vant(:)
+real(8), parameter:: ro=7800, cp=1, k=1,l=100  !CAMBIAR LARGO DE LA PLACA
+real(8) deltax,deltat,r,c,tiempomax,x,concentracion
+integer i,n,nodo,op
+
+open(unit=2,file='r1.dat',status='replace')
+write(*,*) 'decime el r que sea menor a 0.5'
+read(*,*) r
+write(*,*)'valor de nodos'
+read(*,*) n
+
+allocate(v(n+2),vant(n+2))
+
+deltax=l/n
+c=10.
+deltat=deltax*deltax*r/(c*1)
+!deltat=0.206
+write(*,*) 'deltat',deltat
+
+write(*,*) 'el deltax es',deltax
+write(*,*) 'tiempo maximo'
+read(*,*) tiempomax
+
+write(*,*) 'queres un nodo en especial'
+read(*,*) op
+
+if (op==1) then
+   write(*,*) 'que nodo'
+   read(*,*) nodo
+   write(*,*) 'que concetracion'
+   read(*,*) concentracion
+end if
+x=0
+v(2)=1.0                                              ! condicion de borde en x=0
+v(n+2)=0                                              ! condicion de borde en x=l
+do i=3,n+1
+     x=x+deltax
+     v(i)=inicial(x)
+end do
+v(1)=0 !tiempo
+
+x=0
+ !write(*,'(F7.2)',advance='no') v
+ nodo=2
+do while (v(1)<tiempomax)
+vant=v
+do i=3,n+1
+   v(i)=r*(vant(i+1)+vant(i-1))+(1-2*r)*vant(i)
+end do
+   v(1)=v(1)+deltat
+   if (op>=2) then
+     do i=1,n+2
+     write(*,'(F10.4)',advance='no') v(i)
+     write(2,'(F7.2)',advance='no') v(i)
+     end do
+   end if
+   read(*,*)
+   ! v(2)=v(3)                                       ACTIVAR SI ES VARIABLE LA CONDICION EN EL BORDE
+   if ((v(nodo)>concentracion).and.(op==1)) then
+       op=0
+        write(*,*) 'en la posicion 40',vant(nodo)
+        write(*,*) v(1)
+   end if
+end do
+
+end subroutine explicito
+
+subroutine crank (u,b,n)
+
+real(8), parameter:: l=100
+real(8) deltax,deltat,r,t,u(n,n),b(n),tmax,cota,x,suma,c,fronterader,fronteraizq,concentracion
+integer n,j,i,maxiter,iter,o,nodo,op,q,k
+real(8), allocatable :: vant(:),v(:),m(:)
+u=0
+
+
+allocate(vant(n),v(n),m(n))
+
+fronterader=0.0                               !CONDICIONES DE BORDE INICIALES        
+fronteraizq=0.0
+!deltax=l/(n-1)
+c=1.0
+deltax=0.2
+deltat=0.02
+r=c*deltat/(deltax**2)
+!deltat=deltax*deltax*r/c
+!deltat=134.4
+tmax=10
+maxiter=10
+cota=0.0001
+
+write(*,*) 'deltax es igual a'
+write(*,'(F8.3)') deltax
+write(*,*) 'deltat es igual a'
+write(*,'(F8.3)') deltat
+write(*,*) 'r es igual a'
+write(*,'(F8.3)') r
+
+u=0
+do i=1,n
+    u(i,i)=2+2*r
+  do j=1,n 
+   if (j==i+1) then
+    u(i,j)=-r
+   end if
+   if (j==i-1) then
+    u(i,j)=-r
+   end if
+  end do
+end do
+u(1,:)=0
+u(1,1)=1
+u(n,:)=0
+u(n,n)=1
+
+x=0
+
+
+do i=2,n-1
+  x=x+deltax
+  v(i)=inicial(x)
+end do
+
+v(n)=fronterader
+v(1)=fronteraizq
+
+vant=v
+nodo=1
+k=0
+t=0
+b=0
+q=0
+b(1)=fronteraizq
+b(n)=fronterader
+write(*,*) 'queres buscar algun nodo en especial'
+read(*,*) op
+write(*,*) 't : ' ,t
+if (op==1) then
+   write(*,*) 'que nodo'
+   read(*,*) nodo
+   write(*,*) 'que concentracion'
+   read(*,*) concentracion
+end if
+do while (t<tmax-deltat)
+t=t+deltat
+
+o=0 
+suma=0                    
+do i=2,n-1
+  b(i)=r*vant(i-1)+(2-2*r)*vant(i)+r*vant(i+1)
+end do
+
+call algoritmogs(vant,cota,maxiter,u,b,iter,n)
+
+!b(1)=vant(2)    !ACTIVAR PARA BORDE VARIABLE  
+
+
+if (op>=2) then
+call escrvec(vant,t)
+read(*,*)
+end if
+
+
+
+if ((vant(nodo)>concentracion).and.(op==1)) then
+  op=0
+  write(*,*) 'en la posicion 40',vant(nodo)
+  write(*,*) t
+end if
+end do
+
+end subroutine crank
+    
+ FUNCTION EDD(u) 
+  integer j,EDD,cont,i
+  real(8), DIMENSION(n,n) :: u
+  real(8) suma
+  
+ cont=0
+ Do  i=1,n
+  suma=0
+   Do j=1,i-1
+     suma=suma+u(i,j)
+   end do 
+   Do j=i+1,n
+     suma=suma+u(i,j)
+   end do 
+   If (abs(suma).LT.abs(u(i,i))) then
+    cont=cont+1
+   end if
+ end do  
+ if (cont==n)then 
+  EDD=1
+ else 
+  EDD=0
+ endif
+ end function EDD
+ 
+ FUNCTION normavec(b)
+ 
+ integer i
+ real(8) maxi,normavec
+ real(8), DIMENSION(n) :: b
+ 
+ maxi=-1
+ Do i=1,n 
+   If (abs(b(i)).gt.maxi) then
+     maxi=abs(b(i))
+   end if
+ end do
+ normavec=maxi
+ 
+ END FUNCTION normavec
+
+ 
+SUBROUTINE algoritmogs(m,cota,maxiter,u,b,iter,n)
+ 
+ real(8) cota,suma,normares
+ integer(4) i,j,maxiter,n
+ integer(4),INTENT(OUT):: iter
+ real(8), DIMENSION(n,n) :: u
+ real(8), DIMENSION(n) :: b,m,residuo !xant
+ 
+ iter=0
+ normares=1000
+ 
+ Do while ((iter.LT.maxiter).AND.(cota.LE.normares))
+   iter=iter+1
+     !xant=X lo usamos para calcular normadif, en este caso usamos normares asi q no sirve
+     DO i=1,n
+       suma=0
+       Do j=1,i-1
+         suma=suma+u(i,j)*m(j)
+       end do
+       Do j=i+1,n
+         suma=suma+u(i,j)*m(j)
+       end do
+       m(i)=(b(i)-suma)/u(i,i)
+     end do
+     !call escrvec(orden,x)
+     residuo=((matmul(u,m))-b)
+     !call escrvec(orden,residuo)
+     normares=normavec(residuo)
+   end do 
+If ((normares.LE.cota).AND.(iter.LE.maxiter)) then
+  m=m
+else if ((normares.GT.cota).AND.(EDD(u)==1)) then
+    print *,'No se alcanzo la precision deseada y la matriz es EDD,elegir otro maxiter'
+else 
+    print*,'Puede que el sistema no converja'
+    !print *,'Pero la solución hasta este momento es: '
+    !call escrvec(orden,X)
+!call escrvec(orden,X)   !si me pide que le diga la ultima iter
+end if
+END SUBROUTINE algoritmogs
+subroutine escrvec(m,t)
+integer j
+
+real(8) m(n),t
+
+write(*,*) 'tiempo ---->'
+write(*,'(F8.3)') t
+do j=1,n
+write(*,*)'m(J)' 
+ write(*, '(f7.5)', advance='no') m(j)
+write(2, '(f7.5)', advance='no') m(j)
+
+end do
+
+end subroutine escrvec
+end program parabolicas

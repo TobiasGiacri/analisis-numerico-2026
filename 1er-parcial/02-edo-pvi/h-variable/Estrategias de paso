@@ -1,0 +1,56 @@
+
+Estrategias de paso h:
+
+La exactitud de los metodos depende del h elegido. 
+Existen diferentes estrategias para ajustar automaticamente el paso h,
+para mantener el error de la solucion por debajo de una cierta tolerancia 
+establecida.
+
+Estrategia N1
+Se utiliza en metodos que no tienen una formula especifica para estimar
+el error.
+Se puede estimar por medio de la diferencia del valor calculado con un        
+paso de avance h y del obtenido al avanzar dos pasos h/2.
+
+         -------------------------------------------------------
+         !                            !                        !
+         !             se calcula Yn+1 con un paso h           ! 
+         !                            !                        !
+         !           se calula Y*n+1 con 2 pasos h/2           !
+     hacer h=h/2                      !                        !
+         !                            !                        !                          
+         -----------SI--------[Yn+1-Y*n+1]> tol                !
+                                      !                        ! 
+                                     NO                   hacer h=2h
+                                      !                        !
+                              [Yn+1-Y*n+1]< tol/2-------------SI
+                                      !
+                                     NO
+ VENTAJAS: Los valores de h obtenidos son siempre multiplos del h original
+           No se necesita un metodo que calcule explicitamente el error en cada paso
+ DESVENTAJA: Posee una implementacion no tan sencilla          
+           
+                        
+Estrategia N2
+A partir de una estimacion del error obtenido por medio de un metodo como RKF 
+se puede ajustar el valor de h en cada paso:
+ 
+ h nuevo= h actual [(tol problema/Error RKF)]^alfa
+ 
+ alfa se ajusta en base a la relacion entre los valores estimados del error 
+ y la tolerancia establecida.
+ 
+             tol>= Error RKF ----------SI-------!
+                     !                          ! 
+                     NO                         !
+                     !                          !
+              hacer alfa=0.22             hacer alfa=0.2
+                     !                          !
+                     !--------------------------!
+        h = h* [(tol problema/Error RKF)]^alfa             
+        
+ VENTAJA: Su implementacion es muy sencilla
+ 
+ DESVENTAJA: El valor de h que se obtiene generalmente no es multiplo
+  del h original       
+                        

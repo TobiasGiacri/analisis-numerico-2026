@@ -1,0 +1,16 @@
+Function int_pol (v,n,x)  !!! integral
+
+integer n,j
+real, dimension (0:n):: v
+real, dimension (0:n+1):: v1
+real int_pol,pol,x
+
+v1(0)=0
+Do j=1,n+1
+    v1(j)=v(j-1)/j
+end do 
+
+pol= eva_pol (v1,n+1,x) !!!eva_pol es la funcion que evalua al polinomio en un punto, en donde v contiene los coef del pol y n+1 es su dimension
+int_pol= pol
+
+end function

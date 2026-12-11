@@ -1,0 +1,7 @@
+set style data lines
+set key autotitle columnhead
+set xlabel "Etiqueta del eje X"
+set ylabel "Etiqueta del eje Y"
+set title "Gráfico de dos archivos distintos"
+plot "prueba1.dat" using 1:2 with lines lw 2 title "Datos 1",\
+"prueba2.dat" using 1:2 with lines lw 2 title "Datos 2"

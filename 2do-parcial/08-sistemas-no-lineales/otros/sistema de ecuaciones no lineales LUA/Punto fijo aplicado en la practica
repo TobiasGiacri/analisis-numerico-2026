@@ -1,0 +1,25 @@
+EJEMPLO:
+ f(x,y) y g(x,y)
+Se parte de F(x)=0
+y se lo reescribe como:   FI(x)=x-LAMDAA.F(x)=0
+                          FI(x)=x-LAMDAA.F(x)
+                          FI(x)=x-[F'(Xo)]^-1.F(x)
+
+Se escribe: F(x)= |f(x,y)|
+                  |g(x,y)|
+
+Se calcula el jacobiano:
+                         F'(x)= |f'(x,y)/x   f'(x,y)/y|
+                                |g'(x,y)/x   g'(x,y)/y|
+
+Se eligen los valores iniciales del intervalo de trabajo de manera que la matriz 
+jaconiana sea inversible, es decir, el determinante sea distinto de cero.
+
+Se escribe F'(Xo)
+
+Se calcula el determinante. Se calcula la matriz adjunta y luego la traspuesta.
+
+Se calcula la inversa haciendo traspuesta/det
+
+Se reescribe FI(X)= |X|-[F'(Xo)]^-1*F(X)
+                    |Y|

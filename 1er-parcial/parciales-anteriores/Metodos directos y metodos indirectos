@@ -1,0 +1,8 @@
+Para resolver un sistema de n ecuaciones lineales los metodos directos realizan operaciones del orden de O((n**3)/3). Todos ellos finalizan
+luego de una secuencia finita de pasos. ESte proceso no puede ser interrumpido y acumulan error por redondeo.
+En cambio, los metodos indirectos realizan una cantidad de opreaciones del orden de O(n**2) (menor que en los metodos directos). Utilizando
+estos metodos la solucion se obtiene a partir del refinamiento de los valores que se van obteniendo, es decir que son autocorrectivos.
+Ademas, son menos sensibles a los errores por redondeo. Su principal caracteristica es que calcula progresivamente aproximaciones a la 
+solucion en cada iteracion y este proceso se repite hasta que se satisfaga cierta condicion con respecto a la exactitud del resulado.
+Generalmente se utilizan cuando no se conoce el metodo para obtener una solucion exacta o cuando su obtencion requiere de muchos calculos
+o cuando se requiere una respuesta aproximada en un numero de iteraciones pequenio.

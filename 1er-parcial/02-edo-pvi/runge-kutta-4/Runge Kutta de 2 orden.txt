@@ -1,0 +1,43 @@
+Partimos de una EDO de orden 1
+
+Escribimos al incremento de y como un promedio ponderado de 2 estimaciones de DELTA Y a las que
+ denominamos k1 y k2
+
+Y(n+1) = Yn + a*k1 + b*k2
+
+k1= h*f(Xn;Yn)
+
+K2= h*f(Xn+ALFA*h;Yn +Beta*k1)
+
+El problema consiste en encontrar a,b,ALFA, BETA tomando la expansion de Taylor
+
+Y(n+1)= Yn + h*f(Xn;Yn)+(h**2*f'(Xn;Yn))\2+...
+
+Sabemos que:
+
+f' = derivada de f respecto de x= fx + fy* la derivada de y respecto de x= fx+fy*f
+
+Entonces:
+
+Y(n+1)= Yn + h*fn + (h**2\2)*(fx+fyf)n 
+
+Si sustituimos las definiciones de k1 y k2 obtenemos:
+
+Y(n+1)= Yn + a*f(Xn;Yn)+ b*h*f(Xn+ALFA*h;Yn+BETA*h*f(Xn;Yn))
+
+Expandiendo el ultimo termino de la serie de Taylor y conservando soo los terminos de la 1era derivada se obtiene:
+
+f(Xn+ALFA*h;Yn+BETA*h*f(Xn;Yn))= (f+ALFA*h*fx+BETA*h*fyf)n
+
+Sustituyendo y agrupando convenientemente:
+Y(n+1)= Yn + a*h*fn+ b*h*(f+ALFA*h*fx+BETA*h*fyf)n
+
+Y(n+1)= Yn +(a+b)*h*fn + h**2*(ALFA*b*fx+BETA*b*fyf)n
+
+Igualando la expresion anterior con (1) se obtiene un sistema de 3 ecuaciones con 4 incognitas:
+Se elige arbitrariamente 1 d elos valores y se clculan los restantes:
+
+a+b=1
+ALFA+b=0,5
+BETA+b=0,5
+

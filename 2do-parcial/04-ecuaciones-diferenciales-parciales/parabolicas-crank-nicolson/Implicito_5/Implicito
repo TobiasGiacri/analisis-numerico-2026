@@ -1,0 +1,25 @@
+Metodo implicito
+
+Busca tener diferencias centrales con el mismo orden de error tanto en la derivada de t
+como en la de x.
+Se aplica diferencias centradas a la derivada de orden 1 en t=j+1/2. Luego para 
+obtener la diferencia central de orden 2 en el tiempo (deltat/2) hacemos un promedio
+entre las diferencias centrales de la derivada de orden 2 en t=j y t=j+1.
+
+r=(k.deltat)/(c.p.(deltax)^2)
+
+El algoritmo se simplifica cuando r=1
+
+VENTAJA: 
+-Este metodo es estable para cualquier valor de r, aun para grandes valores.
+Al reemplazar las derivadas por diferencias de ordenes de error iguales,
+el metodo es estable para cualquier valor de r, por lo que hay mayor libertad
+para elegir deltax y deltat.
+-Es mas exacto que el explicito.
+
+DESVENTAJA: 
+-Los valores proximos en el tiempo no solo dependen de los anteriores, si no
+que dependen de los adyacentes para ese tiempo proximo. Esto genera que se debe
+resolver un sistema de ecuaciones lineales para cada valor de t, por lo que genera
+un mayor costo computacional y es mas complicado de implementar.
+-Puede ser costoso si hay muchos nodos.

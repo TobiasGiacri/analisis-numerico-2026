@@ -1,0 +1,47 @@
+PROGRAM
+IMPLICIT NONE
+integer n
+real(8) x
+write(*,*)'ingrese la cantidad de terminos de la serie de Taylor'
+read(*,*) n
+write(*,*)'ingrese el valor de x'
+read(*,*) x
+
+FUNCTION sumatoria (n,x)
+real(8) suma
+suma=1+x
+do i=1,n
+	c=factorial(i)	
+	suma=suma+(x**i)/c
+end do
+sumatoria(n,x)=suma
+END FUNCTION sumatoria
+
+!programa que tiene una funcion factorial(i) que calcula el factorial de un numero
+###########################################################################
+!programa que no tiene esa funcion 
+
+Function taylor (n,x)  ! sum n terminos de serie taylor intercalado signos
+
+integer i,n,sig,fact
+real aux,f,taylor,x
+
+f=1
+aux=1
+fact=1
+sig=1
+
+Do i=1,n-1
+
+ aux=aux*x
+ fact=fact*i
+ sig=sig*(-1)
+ 
+ 
+ f= f + sig*(aux/fact)
+ 
+   
+end do 
+   Taylor = f
+  
+end function

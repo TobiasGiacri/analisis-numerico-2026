@@ -1,0 +1,16 @@
+Son metodos que calculan progresivamente aproximaciones a la solucion de un problema
+mediante iteracones.
+
+Es un proceso que se repite hasta que se satisfaga una exactitud resultado de cierta
+condicion. No finalizan luego de una secuencia finitas de pasos, se puede interrumpir el 
+proceso.
+
+Se utilizan cuando: -no se conoce un metodo para obtener la solucion exacta o implica
+                    mucho esfuerzo computacional
+                    -la respuesta aproximada es suficiente con iteraciones bajas
+
+VENTAJAS:
+1) Menor cantidad de operaciones para resolver sistemas grandes.
+2) Son auto-correctivos, la resolucion se obtiene a partir del refinamiento de los valores
+iniciales propuestos.
+3) Mucho menos sensibles a los errores acumulativos por redondeo.

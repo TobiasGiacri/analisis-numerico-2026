@@ -1,0 +1,9 @@
+   4
+  10.10000  06.99000  08.01000  06.99000  32.01000
+  06.99000  05.01000  05.99000  05.01000  23.02000
+  08.01000  05.99000  10.01000  08.99000  32.99000
+  06.99000  05.01000  08.99000  10.01000  30.99000
+  
+  # No importa si sólo tenemos la matriz y no el vector b. Si esto es así lo ponemos como todos ceros.
+  # El código espera un vector de términos independientes siempre.
+  

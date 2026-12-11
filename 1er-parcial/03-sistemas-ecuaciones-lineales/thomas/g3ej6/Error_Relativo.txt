@@ -1,0 +1,6 @@
+   3 
+  01.00000  03.00000  02.00000
+  01.00000  04.00000  00.00000
+  
+ # En la primer fila va el vector solución original, en la segunda estará la solución del sistema de ecuaciones perturbado.
+  

@@ -1,0 +1,7 @@
+SOR  Se crearon para acelerarar la convergencia de Gauss Seidel
+Partiendo de la expresion de Gauss Seidel y afectando el residuo w, se obtiene
+una mejora en la velocidad de convergencia
+w>2 diverge
+0<w<1 subrelajacion se emplea para sistemas q no son convergente por 
+Gauss seidel 
+1<w<2 sobrerelajacion se emplea para acelerar la convergencia por Gauss Seidel

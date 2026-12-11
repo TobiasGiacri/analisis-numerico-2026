@@ -1,0 +1,45 @@
+ !MATRIZ A
+A(1,1)=1.279 ;   A(1,2)=2.905    ;  A(1,3)=-12.813 ;  A(1,4)=2.492   ; A(1,5)=-1.029
+A(2,1)=2.036 ;   A(2,2)=1.172    ;  A(2,3)=-2.313  ;  A(2,4)=0.301   ; A(2,5)=-9.671
+A(3,1)=-8.258;   A(3,2)=1.257    ;  A(3,3)=5.302   ;  A(3,4)=1.018   ; A(3,5)=0.041 
+A(4,1)=0.958 ;   A(4,2)=-12.031  ;  A(4,3)=-3.597  ;  A(4,4)=2.539   ; A(4,5)=0.603
+A(5,1)=3.597 ;   A(5,2)=1.258    ;  A(5,3)=-1.619  ;  A(5,4)=8.692   ; A(4,5)=-1.102
+
+
+ En la columna            1  cambio la fila            1  por la            3
+ En la columna            2  cambio la fila            2  por la            4
+ En la columna            3  cambio la fila            3  por la            3
+ En la columna            4  cambio la fila            4  por la            4
+ En la columna            5  cambio la fila            5  por la            5
+ En la columna            1  cambio la fila            1  por la            3
+ En la columna            2  cambio la fila            2  por la            4
+ En la columna            3  cambio la fila            3  por la            3
+ En la columna            4  cambio la fila            4  por la            4
+ En la columna            5  cambio la fila            5  por la            5
+ En la columna            1  cambio la fila            1  por la            3
+ En la columna            2  cambio la fila            2  por la            4
+ En la columna            3  cambio la fila            3  por la            3
+ En la columna            4  cambio la fila            4  por la            4
+ En la columna            5  cambio la fila            5  por la            5
+ En la columna            1  cambio la fila            1  por la            3
+ En la columna            2  cambio la fila            2  por la            4
+ En la columna            3  cambio la fila            3  por la            3
+ En la columna            4  cambio la fila            4  por la            4
+ En la columna            5  cambio la fila            5  por la            5
+ En la columna            1  cambio la fila            1  por la            3
+ En la columna            2  cambio la fila            2  por la            4
+ En la columna            3  cambio la fila            3  por la            3
+ En la columna            4  cambio la fila            4  por la            4
+ En la columna            5  cambio la fila            5  por la            5
+ La inversa es:
+   -0.1124    0.6034    0.0141    0.0331    0.0000
+   -0.0129    0.3021    0.0667   -0.0498    0.0000
+   -0.1323    0.5008    0.1062    0.0279    0.0000
+   -0.2064    1.9132    0.4612    0.1847    0.0000
+    0.0000   -0.0000   -0.0000   -0.0000    0.0000
+ La matriz residuo es:
+   -0.0000    0.0000    0.0000    0.0000    0.0000
+    0.0000   -0.0000   -0.0000    0.0000    0.0000
+   -0.0000    0.0000    0.0000   -0.0000    0.0000
+   -0.0000   -0.0000    0.0000    0.0000    0.0000
+    0.0000    0.0000    0.0000    0.0000    0.0000

@@ -1,0 +1,14 @@
+Los coeficientes que conforman los polinomios son valores inexactos, porque provienen
+de datos empiricos y proque son el resultado de extensos y complicados calculos que
+introducen errores de representacion, redondedo o propios del algoritmo utilizado.
+
+El error en las raices es funcion directa del error maximo y del modulo del cero e 
+inversamente proporcional al valor de la derivada del polinomio evaluada en ese punto.
+
+No se puede onferir en cual coeficiente, el error o perturbacion mas afecta la 
+sensibilidad dek polinimio.
+Cuando se estudia la sensibilidad de polinomios es posile estimar cuando se modifica el
+valor de una raiz en particular.
+La diferencia entre el cero verdadero y el cero perturbado de un polinomio es
+dependiente de la diferencia entre los coeficientes verdadedos y perturbados el 
+polinomio monico.

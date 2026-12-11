@@ -1,0 +1,17 @@
+El método de bisección encuentra una raíz real de una ecuación si se sabe que la raíz existe en un intervalo dado.
+
+El método propone la bisección del intervalo donde existe una raiz real hasta encerrarla con una precisión deseada.
+
+Robusto: resiste bien el error de redondeo.
+
+Puede atrapar una singularidad como si fuera una raíz.
+
+El método de bisección puede encontrar una raíz aun cuando la función no sea analítica.
+
+Antes de aplicar el método se debe encontrar un intervalo que contenga la raiz 
+
+ERRORES:
+Error retrospectivo:
+Errori = (b-a)/2 (a y b son los valores modificados por el algoritmo en el paso i)
+Error prospectivo: (puede decidir, a priori, la cantidad de iteraciones para un error deseado)
+Error = (b-a)/2^n ( a y b son los datos originales y n es número de iteraciones)

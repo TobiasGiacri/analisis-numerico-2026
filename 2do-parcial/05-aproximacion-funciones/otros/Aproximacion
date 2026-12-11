@@ -1,0 +1,36 @@
+	¿Con qué aproximo? 
+	
+	* si tengo puntos experimentales ya tengo un error intrinseco entonces seria inutil usar un metodo de interpolacion, es decir que no tenga error en esos puntos. 
+	  Entonces uso minimos cuadrados que resulta util cuando tengo muchos puntos y me permite elegir el grado del polinomio. Obtengo un modelo matematico simplificado
+	   del fenomeno estudiado. #1
+	   
+	* si necesito que ademas de coincidir con los puntos que tengo me copie fielmente la forma de la curva uso splines cubicos que segmenta la curva y calcula a partir
+	 de multiples polinomios, haciendo particiones cuando los cambios de la derivada son muy abruptos. Como el criterio de aproximación del método se basa en minimizar
+	 el error entre los datos y el aproximante, es posible que dicho polinomio, no coincida exactamente con ninguno de los puntos dato.
+	 
+	* si necesito que coincida exactamente con los puntos dados y no me interesa la forma de la funcion entre ellos ni fuera del intervalo, utilizo metodos de interpolacion.
+	
+	¿Que metodo de interpolacion?
+	
+		*equiespaciados:
+			diferencias finitas ----> ascendente, descendente, divididas
+			
+		*no equiespaciados: Lagrange y divididas
+		
+		
+		
+	#1
+		EXPLIQUE COMO HARIA PARA DETERMINAR EL GRADO OPTIMO DE UNA APROXIMACION MINIMO CUADRATICA,
+QUE SUCEDE CUANDO EL GRADO DE LA APROXIMACION SE ACERCA A LA CANTIDAD DE PUNTOS
+
+En caso de aproximar una funcion por minimos cuadrados, el grado del polinomio 
+aproximante es independiente de la cantidad de puntos datos que se obtienen.
+Para encontrar le polinomio de grado optimo se analiza la varianza, cuando sea minima
+entonces este sera el grado optimo.
+Otro criterio es que en cierto punto la varianza comonezara a aumentar permanentemente, 
+siendo el polinimio optimo el anterior al polinomio que comuenza con la tendencia de 
+aumento. 
+Con respecto a la segunda pregunta, viendo que el denominador de la varianza es (M-n-1)
+se ve que el grado del polinomio no puede ser igual que la cantidad de puntos menos uno,
+ya que generaria una indeterminacion. Si pasars esto ultimo no se obtendria un polinomio
+aproximante sino interpolante.

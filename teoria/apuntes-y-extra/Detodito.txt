@@ -1,0 +1,539 @@
+Dado un número exacto x y un número aproximado X el cual difiere ligeramente de x llamamos error absoluto a: ?(X) = |x-X| = ?X
+
+El error relativo de un número aproximado X, es la relación entre el error absoluto ?(X) del número y el valor absoluto del número “exacto” x , para x ? 0.
+?(X)= |x-X| / |x| = ?X
+
+Los digitos significativos son de gran importancia cuando se estudia la exactitud. El digito mas significativo de un numero real x no nulo, es el digito no nulo mas a la izquierda de su expansión decimal. El ultimo desplegado se llama digito menos significativo.
+
+Representación en punto flotante decimal normalizada, es la forma en que se guarda en la memoria de una maquina los números.
+
+(-1)^signo * (1.mantisa)2 * 2^(exponente-127)
+Signo   exponente      mantisa
+         0 01111100 01000000000000000000000
+       31             23                                                  0  
+0*2^0 + 0*2^1 + 1*2^2 + 1*2^3 + 1*2^4 + 1*2^5 + 1*2^6 exponente
+0*2^-1 + 1*2^-2 mantisa
+
+Numero de condición : c=|x.f’(x)/f(x)|
+
+Ecuaciones diferenciales ordinarias(edo) son ecuaciones diferenciales para las cuales todas las variables son funciones de una sola variable independiente. Los problemas de valores iniciales (edo-pvi) o simplemente pvi. Es uno de los modelos mas usados para representar ecuaciones deferenciales ordinarias. En estos problemas se conoce la solución en un punto constituyendo esta información las condiciones iniciales o valores iniciales. 
+Y’  =f(x,y) : datos
+Y(xo)=yo  : condición inicial
+Con estos métodos no se llega a una expresión funcional tipoy = g(x), es decir una solución analítica en [a,b], si una tabla de valores funcionales.
+
+Método de la serie de Taylor es un método estrictamente numérico, pero usando, en unión de esquemas numericos,
+ es de aplicabilidad general.
+
+
+Método de Euler 
+Se elige h suficientemente pequeño como para truncar la Serie de Taylor en la primera derivada.
+Para evaluar y(x0) usamos la condición inicial
+Para evaluar y’(x0) usamos f(x0,y0)
+Para valores posteriores es necesario implementar este método de forma iterativa a fin de calcular la aproximación a la solución.
+Los valore s yn se obtienen mediante la siguiente formula:
+yn+1=yn + h.y’n + O(h^2)
+Se usa la pendiente y’n para determinar el incremento de la función.
+Es un metodo sencillo.
+ Es necesario utilizar un valor pequeño de h para lograr cierta exactitud. Error local O(h2).
+ El error global se incrementa a medida que nos alejamos del valor inicial.
+
+Los métodos basados en la formula de Taylor usan una técnica que consiste en dividir por 2 el paso h (h = h/2) y comparar ambas soluciones obtenidas
+
+Método de Euler Modificado
+Para mejorar la precisión se toma un promedio de pendientes sobre el intervalo:
+yn+1= yn + h (y 'n+y 'n+1) / 2
+se predice el valor de yn+1 con euler simple para poder calcular y’n+1 y tener una mejor estimación de yn+1  
+Se obtiene una mejora en la exactitud con respecto de Euler Simple, considerando en el calculo, el promedio de dos derivadas, en lugar de considerar una sola.
+(formula euler modificado)
+La derivada en el extremo derecho del intervalo se calcula en funcion del valor estimado de yn+1. Este valor se estima por medio del metodo de Euler Simple.
+
+Error Local
+? Es el error que se produce en cada paso. Por lo tanto se considera que el valor previo es un valor exacto.
+ Error Global
+ Es el error acumulado en n pasos. En este caso se trata de la diferencia entre el valor calculado luego de n pasos y el valor exacto.
+
+Método de Runge-Kutta (4to.orden)
+A medida que se aumenta el orden del metodo, la deduccion del mismo aumenta en complejidad, por lo que simplemente presentaremos la formula final de calculo de los coeficientes y del proximo valor.
+
+Estabilidad en runge-kutta de cuarto orden : los métodos de runge-kutta están sujetos a dos tipos de errores : el error de truncamiento y el de inestabilidad. El error de truncamiento se debe a la discrepancia entre el desarrollo de la serie de Taylor y la solución exacta.
+El tamaño del error decrece al aumentar el orden del método, por otro lado, la inestabilidad es un efecto acumulado del error local, de forma que el error de la solución crece sin limite al avanzar los intervalos de tiempo.
+
+Método de Runge-Kutta (6to.orden)
+El metodo de Runge-Kutta de orden 6to. Tambien conocido como metodo de Runge-Kutta-Fehlberg, incorpora una formula para la estimacion del error en cada paso.
+
+Estrategia de ajuste (I)
+1.Se calcula el valor yn+1 utilizando un paso de avance h.
+2.Se calcula el valor y*n+1 utilizando dos pasos de avance h/2.
+3.Si el valor absoluto de la diferencia entre ambos valores es mayor a la tolerancia establecida, entonces se establece h/2 como nuevo valor de h y se vuelve al paso 1.
+4.Si el valor absoluto de la diferencia entre ambos valores es menor a la mitad de la tolerancia establecida, entonces se establece 2*h como nuevo valor de h y se vuelve al paso 1.
+Estrategia de ajuste (II)
+A partir de una estimación del error obtenida por medio de un método como por ejemplo Runge-Kutta-Fehlberg, podemos ajustar el valor de h, en cada paso.
+H nuevo = h actual * |tolproblema/ERKF|a
+El valor de a  se ajusta en base a la relación entre el valor estimado del error y la tolerancia establecida.
+Epro <= Erkf => a= 0.2 se incremente el valor de h, si no a = 0.22 se disminuye el valor de h
+
+Comparación entre métodos
+Cantidad de operaciones para resolver un Sistema de n Ecuaciones Lineales con n >> 1.
+Métodos Directos : Cantidad de Operaciones = n3 / 3.
+Métodos Indirectos : Cantidad de Operaciones = n2.
+Métodos Indirectos adaptados a matrices muy ralas : Cantidad de Operaciones = n
+
+Ventajas de los Métodos indirectos
+Necesitan una menor cantidad de operaciones que los métodos directos para resolver un sistema con muchas ecuaciones.
+La solución se obtiene a partir del refinamiento de los valores iniciales propuestos, por lo tanto, son auto-correctivos.
+Son mucho menos sensibles a los errores acumulativos por redondeo, que los métodos directos.
+
+Métodos directos: un método directo encuentra la solución única de un sistema de ecuaciones lineales exactamente en un numero finitos de pasos. Lo métodos directos son apropiados para unos cientos de ecuaciones lineales simultaneas, para sistemas mas grandes puede usarcé los métodos indirectos
+Eliminación gauss gauss-jordan thomas
+Factorización crout, doolitle
+
+
+Eliminación de gauss (triangulación)
+Lleva el sistema A.x=b a un sistema equivalente Tx=c donde t sea triangular superior.
+Para esta transformación se usan operaciones que no alteran la solución del mismo como: multiplicar una ecuación por una constante distinta de cero. Intercambia ecuaciones. Suma una ecuación a otra.
+Aplica sustitución regresiva
+
+ Diagonalización de Gauss-Jordan
+Lleva el sistema A.x=b a un sistema equivalente D.x=c donde d es una matriz diagonal. Luego resuelve el sistema diagonal resultante. 
+Si los elementos de la diagonal son 1 nos queda I.x =c => solución x=c.
+ Método de Thomas
+El método de thomas es la adaptación de la eliminación gaussiana a sistemas de ecuaciones lineales cuya matriz A es tridiagonal
+
+ Métodos de Factorización
+Se llama factorización LU(o factorización triangular) de A si puede escribirse como producto LU donde el factor de la izquierda L es triangular inferior y el factor de la derecha U es triangular superior.
+U1 y L1 son matrices triangulares si poseen 1 en la diagonal principal
+ Reducción de Crout
+A=L.U1
+
+Si A.x=b entonces L.U1.x=b; si llamamos c=U1.x entonces nos queda L.c=b
+Este sistema es un sistema triangular inferior Ly B son conocidos. En el calculo de c se realiza sustitución progresiva.
+A partir de U1.x=c encontramos la solución x. resolvemos un sistema triangular superior. en este caso realizamos sustitución regresivas
+
+Factorización de Doolitle
+A=L1.U
+
+Métodos indirectos: se aconsejan para sistemas ralos y grandes
+También son llamados iterativos por que estiman la solución a través de una sucesión de vectores.
+Se propone un vector inicial.
+Jacobi y gauss-seidel
+
+Jacobi
+Parte de Ax=b lo transforma A en D+C donde D es diagonal de A
+X=-D-1.C.X+D-1.b
+El proceso iterativo queda:
+X(k+1)=-D-1.C.X(k)+D-1.b = G(x^k)
+Se logra un sistema iterativo de la forma x^(k+1)=G(x^k), donde las componentes de x en la iteración k se calcula a partir de las componentes de la iteración anterior
+Gauss-seidel
+Es como jacobi pero en vez de calcular los Xi^(k+1) con los Xi^(k) se calculan usando los que estén en la misma iteración (que tiene mejor aproximación si es que hay convergencia)
+La convergencia en gauss-seidel se da cuando la matriz A es estrictamente diagonalmente dominante y cada ecuación se resuelve para su variable estrictamente dominante
+
+Convergencia de los métodos indirectos: *como todo proceso iterativo, los métodos indirectos, están sujetos a una probable divergencia. *ha sido demostrado que los métodos de gauss-seidel en general convergen si converge siempre que lo hace el método de jacobi. *para análisis de la convergencia aplicaremos el teorema de la dominancia.
+
+Teorema de la dominancia: si un sistema lineal A.x=b tiene una matriz de coeficientes estrictamente dominante y cada ecuación se resuelve para su variable estrictamente dominante, entonces la iteraciones de gauss-seidel convergirá a la solución exacta x para cualquier valor de X0
+
+
+Método de relajación: se puede modificar el procedimiento de gauss-seidel a la forma: xi(K)= xi(K-1) + w. ri(K)/ aii  r vector residuo
+para 0< w <1 los procedimientos se llaman metodos de sub-relajación y se pueden emplear para obtener la convergencia de algunos sistemas que no son convergentes por gauss-seidel
+Para 1< w <2  los procedimientos se llaman metodos de sobre-relajación y se pueden emplear para acelerar la convergencia de sistemas que no son convergentes por gauss-seidel
+
+Mejoramiento iterativo de la solución usando el vector residuo método directo.
+Si se puede encontrar la solución exacta entonces tendríamos   a x – b =0
+Pero como debido a errores de representación en computadora, errores de redondeo y de propagación encontramos x0 tal que: a x0 – b = r =/ 0 r vector residuo
+Es posible definir un factor de corrección dx= x- x0 tal que: a (x0 – x) = r
+Y como x =x0 + dx podemos generar el siguiente proceso iterativo generando sucesivos vectores xk (k=1,2,…) corregidod como su correspondiente vector residual rk :
+1)Ax= b => calcular solución aproximada x0 => calcular vector reciduo r0 = a x0 - b
+2) resolver el sistema adx = r0 => calcular x1 = x0 + dx0 => calcular vector reciduo r1 = ax1 – b => si ||r1||<e termina sino seguir.
+El proceso se detiene cuando, dada cierta cota de error e se cumple : ||rk||M<e
+
+Vector residual
+Si x es solución exacta, entonces tendríamos:  A.x-b=0; pero debido a errores de representación en computadora, errores de redondeo y de propagación encontramos Xo tal que: A.Xo-b=r distinto de cero r vector reciduo me ayuda a mejorar la solución iterativamente.
+
+
+Tácticas de pivoteo
+? Las tácticas de pivoteo se emplean para evitar la amplificación de los errores producido por trabajar con aritmética finita.
+? Por lo tanto se busca que los elementos de mayor valor absoluto, se encuentren en los pivotes.
+? Las estrategias de pivoteo más utilizadas son el pivoteo parcial por filas, o por columnas y el pivoteo total.
+Pivoteo parcial: en el pivoteo parcial se selecciona, en la columna que será llevada a la forma [1,0,0,…,0]^t el elemento de mayor valor absoluto, una vez encontrado se intercambian filas.
+Piboteo total: si se ubica como pivote al elemento de mayor valor absoluto en la matris, se usa el pivoteo total, además de intercambiar filas intercambia columnas y por lo el orden de las incognitas (lleva los elementos de mayor valor absoluto a la diagonal principal)
+
+Propiedades de las Normas Vectoriales
+1) ?x?=0 ? x?Rn
+2) ?x?=0 ? x es el vector nulo
+3) ??·x?=|?|·?x? ? ??R y x?Rn
+4) ?x?y?=?x???y? ? { x , y }?Rn
+
+Propiedades de las Normas Matriciales
+1) ?A?=0 ? A?R nxn
+2) ?A?=0 ? A es la matriz nula
+3) ?a·A?=|a|·?A? ? a?R y A?R nxn
+4) ?A?B?=?A???B? ? { A ,B}?R nxn
+5) ?A·B?=?A?·?B? ? { A ,B}?R nxn
+
+La norma sirve para indicarnos la medida de la magnitud de los componentes de esta estructura
+
+Bien condicionada  cond(A) cerca de 1
+
+Mal condicionamiento: * la propiedad de mal condicionamiento de un sistema de ecuaciones lineales se refiere a que su solución es extremadamente sensible a pequeños cambios en sus coeficientes, esto es, la matriz A y/o el vector b
+*el mal condicionamiento de un sistema explica el motivo de la alta sensibilidad de los sistemas a los errores de redondeo. Este problema persiste aunque usemos técnicas de pivoteo
+
+Si A es una matriz no singular (det =/ 0) y se cumple ||A||<1/||A^-1|| se puede asegurar que la perturbación en cualquiera de los coeficientes no producirá que A se convierta en no inversible.
+
+El método de Bisección está basado en la aplicación del Teorema de Bolzano que establece que: Dada una función f real y contínua en un intervalo cerrado [a,b] con f(a) y f(b) de signos contrarios. Entonces existe al menos un punto c del intervalo abierto (a, b) en el que se cumple que f(c) = 0.
+El método de bisección consiste en encerrar la raíz en un intervalo cada vez ms pequeño tanto como se desee mediante la bisección de dicho intervalo.
+Se debe cumplir que f(a).f(b)<0
+Luego se toma el punto medio del intervalo m=(a+b)/2 => f(m)
+Si f(a).f(b)<0
+Then b=m
+Else a=m
+Error prospectivo=(b-a)/2^n
+.el metodo de biseccion encuentra una raiz real de una ecuacion si se sabe que la raiz existe en un intervalo dado.
+.puede encontrar raíces aunque la función no sea analítica
+.el problema es que puede atrapar una singularidad como si fuera una raíz, para que esto no pase esto debe controlarse que |f(a)-f(b)|=>0
+.antes de usarlo se debe encontrar el intervalo que contenga a la raíz
+.al tener error prospectivo, puede decirse a priori la cantidad de iteraciones para un error deseado
+. es un método robusto(resiste bien el error por redondeo)
+
+Método de Punto Fijo
+El método de Punto Fijo consiste en llevar a una función f(x) = 0 a la forma x = g(x),si f(s)=0 => s=g(s)
+ despejando una de las x de la ecuación, para aplicar el siguiente esquema iterativo.
+Xi+1 = g(xi)
+Este esquema iterativo convergerá hacia la solución deseada si la función g(x) hallada, cumple ciertas condiciones de convergencia, ya que en un caso práctico, existirá más de un reordenamiento posible.
+
+Convergente 0 < g'(x) < 1
+Divergente g'(x) > 1
+Convergente -1 < g'(x) < 0
+Divergente g'(x) < -1
+
+Condición de Convergencia
+Una condición suficiente que garantiza la convergencia es que si g(x) y g'(x) son continuas en un intervalo alrededor de una raíz de la ecuación  x = g(x) y si se cumple que :  |g' (x)| = L < 1
+Este método tiene una convergencia lineal, es un método simple
+
+Punto Fijo Sistema
+Como no siempre es fácil obtener un reordenamiento adecuado que nos proporcione una g(x) con valores convergentes hacia la raíz buscada, se suele utilizar un método sistemático para hallar g(x), en lugar de despejar arbitrariamente una variable de la función f(x).
+El métod
+o de Punto Fijo Sistemático se basa en forzar el cumplimiento de la condición suficiente de convergencia para g(x), para ello proponemos la siguiente función g(x) .
+g(x) = x-?·f (x)
+? = 1/ f ' (x)máx
+
+Método de Newton-raphson
+Se parte del desarrollo de Taylor en torno a una estimación X0:
+f(x)=f(x0) + f’(x0)(x-x0) + O(h^2)
+se toma la recta tangente que pasa por (x0,f(xo)) para generar el numero x1.
+La recta tangente es: g(x)= f(x0) + f’(x0)(x-x0)
+Pero la raíz de g(x)=0 es x1y satisface:
+f(x0) + f’(x0)(x1-x0)=0 => x1 = -  f(x0) / f’(x0)  + x0
+entonces se tiene:
+ xn+1 = - f(xn) / f’(xn)  + xn   n=1,2,3,…
+
+teorema de newton: sea una función f definida y dos veces continuamente derivable en un intervalo [a,b] y suponiendo que se cumplen las condiciones para la convergencia, el algoritmo de newton converge hacia una única solución de f(x)=0 para cualquier valor inicial X0 perteneciente a [a,b] 
+para polinomios el método queda: 
+xi+1 = - pn(xi) / pn’(xi)  + xi   i=1,2,3,…
+.el metodo requiere una Buena estimacion inicial, sino puede converger
+.la tasa de convergencia es cuadrática 
+.puede encontrar raíces complejas si las variables se definen como complejas
+. es un método rápido
+ 
+Condiciones de Convergencia 
+1. Existencia de la Raíz
+Dado un cierto intervalo de trabajo [a,b], dentro del mismo debe cumplirse que f(a)*f(b)<0.
+2. Unicidad de la Raíz
+Dentro del intervalo de trabajo [a,b], la derivada de f(x) debe ser diferente de cero.
+3. Concavidad.
+La gráfica de la función f(x) dentro del intervalo de trabajo [a,b], debe ser cóncava, hacia arriba o hacia abajo. Para ello debe verificarse que:
+f ' ' (x)=0  ó  f ' ' (x)=0 ?x? [a, b]
+
+4. Intersección de la Tangente a f(x), dentro de [a,b]
+Se debe asegurar que la tangente a la curva en el extremo del intervalo [a,b] en el cual f'(x) sea mínima, intercepte al eje x dentro del intervalo [a,b].
+De esta manera aseguramos que la sucesión de valores de xi se encuentren dentro del intervalo [a,b].
+|f (c)| / |f ' (c)| = (b-a)
+
+Error en los ceros de un polinomio
+Z:cero verdadero
+Z*:cero del polinomio perturbado
+P*: polinomio perturbado
+Delta: error máximo
+La expresion del error es directamente proporcional al error máximo delta y al modulo del cero e inversamente proporcional al valor de la derivada del polinomio evaluada en ese punto. Esto significa que los ceros mas sensibles son los de mayor modulo y aquellos donde la derivada es menor
+
+Método de Punto Fijo sistematico
+En el caso multidimensional, utilizaremos la versión sistemática del método de Punto Fijo, por lo tanto construiremos un esquema iterativo similar al visto en el caso de una sola variable.
+F(X)=0
+Partimos del sistema:
+X=X+ ? ·F(X)=0
+Y lo reescribimos como:
+Siendo ? una matriz no singular.
+?  = -[F ' (X0)] a la -1
+Si en el proceso de cálculo de ? resultara que F'(X0) es singular, deberá elegirse un nuevo valor para X0, de forma tal que se verifique que el determinante de ? es distinto de cero.
+Xk+1 = xk + – F(xk) 
+
+Teorema de Punto Fijo	
+Sea O un dominio cerrado en Rn y dada una función F que satisfaga las siguientes condiciones.
+F está definida y es continua en todo O.
+Para cada punto X que pertenece a O, el punto F(X) también cae dentro de O.
+Existe una constante L<1 tal que dados dos puntos X, Y que pertenezcan a O, se verifica la siguiente desigualdad.
+\\F(X)-F(Y )\\ < = L·\\X-Y\\
+
+Entonces se verifican las siguientes
+proposiciones:
+*La ecuación vectorial X=F(X) posee exactamente una solución S en O.
+*Para cualquier elección del punto inicial X0 que pertenece a O, la    sucesión definida por el algoritmo de aproximaciones sucesivas converge hacia la solución S.
+*Para k=1,2,... se cumple la siguiente desigualdad.
+\\Xk-S\\ <= (L / 1-L)·\\Xk-Xk-1\\
+En consecuencia, tenemos que:
+\\Xk-S\\ <= (L a la k / 1-L)·\\X1-X0\\
+Donde L puede ser aproximada por:
+L aproximadamente igual \\X a la (k+1)- X a la (k )\\(subindice M) / \\x a la (k) -X a la (k-1)\\(subindice M)
+
+Método de Newton sitemas
+Si tomamos un sistema de ecuaciones no lineales y desarrollamos las funciones en Serie de Taylor, y nos quedamos con el primer término, obtenemos: formulas..
+Como se puede apreciar, cada función es evaluada en la raíz aproximada (x0, y0, z0, …), por lo tanto, hemos transformado un sistema de n ecuaciones no lineales, en un sistema de ecuaciones lineales.
+ [J (X)]·(X0-S)˜F(X)
+Lo cual nos conduce al siguiente esquema iterativo
+X(k+1)=X(k )-[J (X(k ))]-1·F( X(k ))
+
+Ventajas del Método de Newton
+Se trata de un método robusto.
+Posee convergencia cuadrática.
+Necesita de un valor inicial cercano a la solución.
+Realiza una elevada cantidad de evaluaciones de funciones.
+Si la cantidad de variables es elevada, se dificulta la obtención de un valor inicial.
+
+Método de Newton Modificado
+Si el sistema a resolver es muy grande, se suelen hacer ciertas aproximaciones. Así surgen variantes conocidas como métodos de Newton Modificado ó Cuasi-Newton. formulas…
+Método de Newton Modificado
+Realiza menor cantidad de operaciones.
+No necesita resolver un sistema de ecuaciones lineales en cada iteración.
+Obtiene los incrementos de las variables por medio de simples cocientes.
+Converge más lentamente que Newton.
+Necesita de un punto de partida muy cercano a la solución.
+
+Método de las Diferencias Finitas
+El mismo consiste en reemplazar las derivadas por diferencias finitas, convirtiendo a la ecuación diferencial en una ecuación en diferencias
+Procedimiento
+Dividir la región de interés R en una grilla.
+Escribir la ecuación en diferencias correspondientes a cada punto en las intersecciones (nodos) de la grilla en la que se subdivide la región de interés R en la cual los valores de función solución son desconocidas.
+Resolver el sistema de ecuaciones lineales resultantes, para obtener valores de la función solución en cada nodo (obviamente son aproximaciones al valor exacto).
+Delta al revez^2 u(x,y)= ?2u(x ,t )/ ? x2+?2u(x ,t )/ ? t2=0 
+Delta al revez^2 u(x,y)=[u i+1,j  +  ui-1,j  + ui,j+1 + ui,j-1 -4 ui,j ]
+
+
+
+Ecuaciones Diferenciales Parabólicas
+Ecuación de Difusión
+?u(x , t )/? t -a·?2u(x ,t )/ ? x2 =0  ( Unidimensional) a=k/c.ro
+Permite modelar problemas de difusión de calor en medios homogéneos, variación de concentraciones, etc.
+Especificar la distribución de calor para el tiempo cero. (Condiciones Iniciales)
+Especificar las condiciones en los extremos de la barra. (Condiciones de Frontera)
+Se reemplazan las derivadas por diferencias finitas y queda:
+Si a=1/2
+Ui^j+1=1/2 (ui+1^j + ui-1^j)
+
+Ecuaciones Diferenciales Hiperbólicas
+Ecuación de Onda
+a·?2u( x ,t )/ ? x2 = ?2u( x ,t )/ ?t 2      a=t.g/w  
+Permite modelar problemas como el de una cuerda que vibra estando sujeta en sus extremos, líneas de transmisión de energía eléctrica, etc.
+Ui^j+1=(ui+1^j + ui-1^j)-ui^j+1 pata t>1
+Ui^1=4/2(ui+1^0 + ui-1^0)+g(x)delta t t=1
+
+Ecuaciones Diferenciales Elípticas
+Para resolver la ecuación de Laplace en una región del plano xy, subdividimos la región con líneas equiespaciadas, paralelas a x e y.
+Para tener en cuenta
+Las matrices resultantes son matrices de banda (no tridiagonales). No es conveniente utilizar métodos directos ya que los elementos fuera de las bandas se convertirán en elementos distintos de cero.
+Es preferible utilizar métodos indirectos. Gauss-Seidel podría ser una buena elección, ya que las matrices resultantes son diagonalmente dominantes.
+Si es necesario resolver grandes sistemas, se produce una significativa reducción del tiempo de ejecución, aunque depende fuertemente de la elección de un buen vector de valores iniciales y de la precisión deseada.
+Estimación de las condiciones iniciales
+Tener en cuenta que las temperaturas en cada punto son un promedio de las temperaturas de los puntos que lo rodean. Puesto que dentro del dominio no se genera energía, ningún punto puede tener mayor temperatura que la mas alta, ni menor que la mínima de su entorno.
+Una técnica para encontrar los valores iniciales necesarios para la utilización de métodos indirectos de resolución de sistemas lineales, consiste en resolver el problema con una malla tosca, consiguiendo una rápida solución y utilizar los valores obtenidos como valores iniciales de una malla más fina.	
+
+Diferencias entre Elípticas y Parabólicas
+Poseen condiciones de borde.
+No dependen del tiempo.
+Se aplican para resolver problemas estacionarios, tales como:
+Conducción de calor en sólidos.
+Difusión de Partículas.
+Vibración de una membrana.
+
+Poseen condiciones iniciales y de borde.
+Dependen del tiempo.
+Se aplican para resolver problemas, tales como:
+Conducción transitoria del calor.
+Difusión transitoria de neutrones.
+Comportamiento de Fluídos.
+
+EDDP Elípticas y Parabólicas
+Las Ecuaciones Diferenciales en Derivadas Parciales Elípticas pueden considerarse como la contraparte de estado estacionario de las Ecuaciones Diferenciales en Derivadas Parciales Parabólicas.
+En ocasiones, para resolver una Ecuación Diferencial en Derivadas Parciales Parabólica, se utilizan métodos numéricos de una Ecuación
+Diferencial en Derivadas Parciales Elíptica como parte del esquema de solución.
+
+Método Explícito(+ paraboloco)
+Se tiene un error mezclado por tomar diferencia centrada de orden 2 y diferencia ascendente de orden 1
+Sin embargo se la deferencia ascendente se puede considerar como una diferencia central si tomamos en correspondencia al punto central en el intervalo de tiempo.
+La Ecuación del flujo de Calor ( Unidimensional ) modela las variaciones de temperatura a lo largo de una barra de longitud L .
+k·?2u/? x2 = c·?·?u/?t
+
+r = k·?t / c·?·(?x)2
+
+Si r < 1/2, tendremos una mejora en la exactitud.
+Se puede demostrar que eligiendo el r = 1/6 tiene una ventaja especial que minimiza el error de truncamiento.
+Esta exactitud está limitada por los errores
+dependientes del tamaño de ?x.
+Si r > 1/2, el método puede tornarse inestable.
+
+Crank-nicolson
+El método c-n es estable para cualquier valor de r y además para pequeños valores es mas exacto.
+Se ve que ui^j+1 no solo depende de los valores obtenidos en el paso anterior, por eso se lo llama método implícito.
+k·?2u/? x2 = c·?·?u/?t
+r = k·?t / c·?·(?x)2
+si r=1
+4ui^j+1 –ui+1^j+1 – ui-1^j+1 = ui+1^j + ui-1^j
+
+Criterios de aproximación
+El criterio que debe usarse para determinar las constantes en la función aproximante f(x) =~ a0 g0(x)+ a1 g1(x)  +…+ an gn(x)
+Se debe decidir como aproximar a f(X) algunos criterios
+Aproximación interpolante: las constantes de tal manera que en los puntos xi , i= 1, 2,…,n llamados nodos, la función coincide con el polinomio
+F(xi)=p(xi) i =1, 2, … n.
+Aproximación por spline cubico
+Un polinomio interpolante cubico spline,s, para aproximar f es una función que satisface las siguientes condiciones:
+a) S es un polinomio cúbico denotado Sj en el subintervalo [xj , xj+1 ], para cada j=0, 1,..., n-1.
+b) S(xj) = f(xj), para cada j=0, 1,..., n.
+c) Sj+1(xj) = Sj(xj+1), para cada j=0, 1,..., n-2.
+d) S'j+1(xj) = S'j(xj+1), para cada j=0, 1,..., n-2.
+e) S''j+1(xj) = S''j(xj+1), para cada j=0, 1,..., n-2
+aproximación por cuadrados minimos
+para estimar los coeficientes tenemos que minimizar la integral del calculo de la diferencia entre f(x) y su aproximación p(x) sobre un intervalo[a,b]. 
+caso continuo : minimizar la siguiente expresión
+int w(x)(f(x)-sum akgk(x))^2 dx
+caso discreto: minimizar la siguiente expresión
+sum i=0 a n w(xi)[yi-p(xi)]^2
+aproximacion por error minimo
+se llama aproximacion minimax. Se trata de reducir al minimo la magnitud máxima de la diferencia entre funcione aproximada y aproximante en el intervalo [a,b].
+min[max a<x<b|f(x)-p(x)|]
+
+
+
+Aproximación por Taylor
+Esta aproximación encuentra un polinomio de grado n que ”aproxima bien” a f(x) alrededor del punto x0.
+Que ”aproxima bien” significa que pn(x) coincide con f(x) en el punto x0 y esto también se cumple para sus 
+k derivadas.
+P(x0)=f (x0)
+Pn(k )(x0)=f (k )( x0)  para k=1,2,3,...
+Polinomios Aproximantes (interpolante)
+Para calcular los polinomios interpolantes vistos anteriormente, se ha utilizado el siguiente criterio:
+f (xi)=pn(xi) para i=1, 2,3,... ,n
+Es decir, dados n+1 puntos, debemos hacer coincidir los valores del polinomio aproximante pn(x) con la función aproximada f(x), en cada punto xi .
+
+Unicidad del Polinomio Interpolante
+Dados n+1 puntos de la función f(x), el polinomio interpolante que pasa por todos ellos es único:
+Demostracion por el absurdo:
+1) Supongamos que existan dos polinomios interpolantes pn(x) y qn(x) que pasan por los n+1 puntos de f(x).
+2) Entonces creamos un polinomio dn(x) = pn(x) – qn(x)
+3) Dado que dn(x) proviene de la diferencia de dos polinomios de grado n, el grado del mismo será menor o igual a n.
+4) Las raíces de dn(x) coinciden con las abscisas de los puntos dato, en cuyo caso, dn(x) debería tener n+1 raíces.
+Por lo tanto, es imposible que siendo dn(x) un polinomio
+de grado n, el mismo posea n+1 raíces.
+A menos que se trate del polinomio nulo, en cuyo caso se cumplirá que pn(x) = qn(x).
+
+Método de Lagrange
+Sea el polinomio :
+A(x)= (x-x0)·(x-x1)?(x-xn)=?i =0n(x-xi)
+Por lo tanto todos los xi serán ceros de dicho polinomio.
+Además podemos definir otro polinomio Ak, en el cuál
+todos los xi serán ceros de dicho polinomio, menos xk :
+Ak (x ) =?i =0 i?k n (x-xi )
+Por lo tanto podemos definir los coeficientes Lk(x)
+del polinomio de LAGRANGE como:
+Lk (x) =Ak (x)/Ak (xk )
+Donde los coeficientes Lk(x) del polinomio de LAGRANGE sólo dependen de los nodos y toman los siguientes valores :
+ Lk (xi) = {0 i?k, 1 i=k
+Por lo tanto el polinomio de LAGRANGE nos queda como : formula…
+
+Newton con Diferencias Ascendentes
+Esta expresión nos permite obtener el polinomio interpolante de Newton, con diferencias ascendentes. La misma puede utilizarse únicamente si los puntos dato son equiespaciados.
+
+Newton con Diferencias Descendentes
+Esta expresión nos permite obtener el polinomio interpolante de Newton, con diferencias descendentes. La misma puede utilizarse únicamente si los puntos dato son equiespaciados
+
+Newton con Diferencias Divididas
+Esta expresión nos permite obtener el polinomio interpolante de Newton, con diferencias divididas.
+La misma puede utilizarse con puntos dato equiespaciados o no.
+
+Interpolación por Splines Cúbicos
+dada una función f definida en [a, b] y un conjunto de números, llamados nodos, a = x0 < x1 < x2 < … < xn = b , un polinomio interpolante cúbico spline S, para f, es una función que satisface las siguientes condiciones:
+a) S es un polinomio cúbico denotado Sj en el subintervalo [xj , xj+1 ], para cada j=0, 1,..., n-1.
+b) S(xj) = f(xj), para cada j=0, 1,..., n.
+c) Sj+1(xj) = Sj(xj+1), para cada j=0, 1,..., n-2.
+d) S'j+1(xj) = S'j(xj+1), para cada j=0, 1,..., n-2.
+e) S''j+1(xj) = S''j(xj+1), para cada j=0, 1,..., n-2
+
+FRONTERA LIBRE
+S''(x0) = S''(xn) = 0
+ii. FRONTERA SUJETA
+S'(x0) = f '(x0) y S'(xn) = f '(xn)
+
+Sj(x) = aj + bj (x-xj) +cj (x-xj)^2 +(x-xj)^3
+Su principal ventaja es que los polinomios resultantes son de grado bajo. La desventaja es que se trata de un tipo de aproximación segmentada.
+
+Método de Mínimos Cuadrados
+Se utiliza un polinomio de grado n como función aproximante.
+Para determinar los coeficientes del polinomio, se establece como criterio de aproximación, que la diferencia entre los valores de la función y los del polinomio evaluado en cada uno de los puntos dato debe ser mínima.
+El grado del polinomio se elige y no está determinado por la cantidad de puntos dato.
+
+Una vez calculados los coeficientes del polinomio de aproximación de orden n, podemos calcular su varianza al cuadrado.
+Este valor no sólo mide cuánto se aproxima el polinomio a los datos, sino que tiene en cuenta el esfuerzo computacional involucrado.
+
+Aplicaciones de Mínimos Cuadrados
+Sirven para aproximar grandes conjuntos de puntos, pudiendo elegir el grado del polinomio aproximante.
+Esto permite obtener un modelo matemático simplificado del fenómeno representado por los datos.
+Como el criterio de aproximación del método se basa en minimizar el error entre los datos y el aproximante, es posible que dicho polinomio, no coincida exactamente con ninguno de los puntos dato.
+
+Integración numérica 
+Se quiere resolver I(f)= int a b f(x)dx
+La integral numericas se aconseja cuando la integral no tiene antiderivada explicita o cuya antiderivada tiene valores que no son facilmente obtenibles
+
+El método básico para resolver el problema se llama cuadratura numerica 
+I(f)= int a b f(x)dx=  i=o sumatoria n Hif(xi) + error
+
+Metodo de newton cortes consiste en aproximar la funcion con un polinomio interpolante y luego dicho polinomio:
+I(f)= int a b f(x)dx = int a b pn(x)dx + int a b E(x)dx
+
+Método de Trapecios
+Dados dos puntos es posible aproximar por un polinomio interpolante de Newton de grado 1.
+Aproximando con un polinomio de 1er. Grado
+Formula…
+Método de Trapecios Compuestos
+Si subdividimos el intervalo [a, b] en sub-intervalos, equiespaciados o no, la integral aproximada, será igual a la suma de las áreas de los trapecios correspondientes a cada uno de los sub-intervalos.
+si extendemos esta expresión para calcular la integral aproximada dentro del intervalo [a, b] y considerando n puntos equiespaciados, tenemos: formula…
+Método de 1/3 de Simpson
+Aproximando con un polinomio de 2do. Grado, obtenemos: formula
+Método de 1/3 de Simpson Compuesto
+Se divide el intervalo (a,b) en un número impar de puntos equiespaciados y aplicar la regla de 1/3 de Simpson cada 3 puntos.
+en forma repetida, y si luego sumamos las áreas, obtenemos : formula…
+Método de 3/8 de Simpson Compuesto
+El intervalo original debe subdividirse en un numero de subinterbalos múltiplo de 3
+Aproximando con un polinomio de 3er. Grado, obtenemos:
+?x0x3f ( x)·dx ˜?x0x3p3( x)·dx=
+3·h/8·( y0?3·y1?3·y2+2·y3?3·y4?3·y5???2·yn-2?3·yn-1?yn )
+ErrorGlobal= -(b-a)/80 ·h4·f ( v)( ?)
+Donde x= ? = xn
+Método de Romberg
+Aunque el método de los trapecios es muy sencillo de aplicar, carece de la exactitud requerida habitualmente. La integración de Romberg es un método que utiliza inicialmente los valores obtenidos por el método de los trapecios y posteriormente aplica el proceso conocido como ”extrapolación de Richardson” para obtener correcciones a las aproximaciones anteriores.
+Error global = (a-b)/12 ·h2·f''( ?)  =(a-b)3/(12·n2) ·f''( ?) 
+Comparación entre Métodos
+TRAPECIOS
+Es sencillo de aplicar.
+Puede utilizarse con cualquier cantidad de puntos.
+No integra con demasiada exactitud, a menos que la distancia entre puntos sea muy pequeña.
+1/3 de SIMPSON
+Es sencillo de aplicar.
+Solo puede utilizarse con una cantidad impar de puntos.
+El error de integración es muy pequeño
+3/8 de SIMPSON
+Su fórmula es apenas un poco más complicada que la de 1/3 de Simpson.
+Solo puede utilizarse con una cantidad de puntos igual a 3*n+1, siendo n el número de arcos.
+Tiene un error ligeramente mayor que 1/3 de Simpson.
+ROMBERG
+Se inicia con valores obtenidos por Trapecios.
+Solo puede utilizarse con una cantidad de puntos igual a 2n+1, siendo n el número de trapecios.
+El error de integración es muy pequeño.
+
+Deflación
+Para calcular todas las raíces de un polinomio de grado n, podemos usar la técnica de deflacion. Esta metodología se basa en la factorización del polinomio como producto de sus factores irreducibles. El objetivo de la deflación es disminuir el grado del polinomio mediante la división de pn(x)por un factor lineal del tipo (x –s1) obteniendo un polinomio cociente de grado (n-1), por ende, qn-1(x), s1 es una raíz real obtenida por algún método numérico. El proceso continua hallando las raíces del polinomio qn-1(x) y termina cuando el grado llega a 2.

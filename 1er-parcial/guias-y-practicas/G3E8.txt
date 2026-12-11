@@ -1,0 +1,5 @@
+
+La cota teorica de error relativo estando A y b perturbados es   -1.01250
+
+ si no redondeo los valores
+La cota teorica de error relativo estando A y b perturbados es   -1.01388

@@ -1,0 +1,5 @@
+gfortran -g -c Graficos.f90
+gfortran -g -c Polinomios.f90
+gfortran -g -c QD.f90
+gfortran -g Graficos.o Polinomios.o QD.o Algoritmo_QD.f90 -llapack -o main
+./main

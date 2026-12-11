@@ -1,0 +1,10 @@
+a:
+ El numero de condicion es:    288.99999999999966
+ La norma de la matriz original es    17.000000000000000
+ La norma de la matriz inversa es    16.999999999999979
+b:
+El error relativo es    1.70000
+c:
+La cota teorica de error relativo estando solo b perturbado es    2.89000
+d:
+lamatriz debe tener una perturbacion menor a 0,058823 

@@ -1,0 +1,10 @@
+Euler simple utiliza los dos primeros terminos de la serie de Taylor, teniendo un error local del orden O(h**2) por cada paso
+y un error global del orden O(h). El esquema iterativo que utiliza para calcular el siguiente valor es:
+Xn+1=Xn+h
+Yn+1=Yn+h*Y'(Xn,Yn)
+En cambio, Euler modificado se obtiene a partir de los tres primeros terminos de la serie de Taylor, en donde la segunda derivada se sustituye
+por su aproximacion en diferencias utilizando la derivada primera de la forma:
+Y''n=(Y'n+1-Y'n)/h. Esta forma de escribir a la derivada segunda como promedio genera una mejora en la exactitud del metodo, quedando 
+el siguiente sistema iterativo:
+Yn+1=Yn+h*(Y'n+1+Y'n)/2 
+Este metodo posee un error local de orden O(h**3), el cual es menor que el de Euler simple.

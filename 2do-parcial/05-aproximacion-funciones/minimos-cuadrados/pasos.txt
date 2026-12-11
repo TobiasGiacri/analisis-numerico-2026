@@ -1,0 +1,4 @@
+1) Ingresar los puntos dato en el archivo puntos.dat, separando x e y
+2) Elijo el grado del polinomio (n)
+3) Modifico la cantidad de puntos (k)
+4) Anoto el polinomio resultante, la varianza al cuadrado y el RMS

@@ -1,0 +1,52 @@
+4
+7. 1. -2. -2. 7.
+1. -6. 0. 2. -19.
+-1. 2. 8. -3. 1.
+0. 2. 1. 4. 16.
+
+
+//con un programa "gauss seidel hay que pivotear antes
+
+la cantidad de iteraciones es            9
+ el error es de    5.0129536939280683E-005
+ X[           1 ]=    0.9999
+ X[           2 ]=    3.9999
+ X[           3 ]=   -0.0000
+ X[           4 ]=    2.0000
+
+//Con jacobi hay que hacer ed antes
+
+la cantidad de iteraciones fue de           19
+ el error fue de    6.3359241493810003E-005
+ X[           1 ]=    1.0000
+ X[           2 ]=    4.0000
+ X[           3 ]=    -0.0000
+ X[           4 ]=    2.0000
+
+//otro jacobbi 
+
+la cantidad de iteraciones fue de           18
+ el error fue de    5.3588377548763333E-005
+ X[           1 ]=   0.9999
+ X[           2 ]=    3.9999
+ X[           3 ]=    -0.0000
+ X[           4 ]=    2.0000
+
+
+//con el programa de pili
+
+//gauss
+La solucion del sistema de ecuaciones es:
+X1= 1.0000
+X2= 4.0000
+X3=-0.0000
+X4= 2.0000
+El número máximo de iteraciones que se realizaron fue:   9
+
+//jacobi
+La solucion del sistema de ecuaciones es:
+X1= 1.0000
+X2= 4.0000
+X3= 0.0000
+X4= 2.0000
+El número máximo de iteraciones que se realizaron fue:  18

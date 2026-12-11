@@ -1,0 +1,49 @@
+   0.00000
+  20.00000
+   0.00000
+  10.00000
+   0.25000
+   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000
+ 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000 100.00000
+   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000 100.00000
+   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000   0.00000 100.00000
+   
+
+En este archivo, ARRIBA DE ESTE TEXTO tienen que ir las dimensiones del dominio, el tamaño h de los intervalos y las condiciones de contorno escritas con el siguiente formato:
+4 cifras enteras (PUNTO) 5 cifras decimales.
+Ej.: 1563.62785
+Si la parte entera tiene menos de 4 cifras, se completa con espacios
+Y si la parte decimal tiene menos de 5 cifras, se completa con ceros. 
+Ej.: --15.63600
+Los distintos valores se ponen uno a continuación del otro SIN ESPACIO INTERMEDIO aparte de los mencionados arriba
+Ejemplo:
+   0.00000
+  15.00000
+   0.00000
+   9.00000
+   3.00000
+  15.26350   3.45362   5.00000 123.52648 156.18652   2.26843
+1628.953253136.15613 526.32698 865.65413  12.59630  15.15613
+  45.62300  12.36890 589.250003152.62778
+ 537.32510   3.59355   0.51300 155.15000
+
+Notar que al principio de la fila 2 y al final de la 3 hay dos elementos que tienen 4 cifras enteras y NO LLEVAN espacio intermedio
+Igualmente, fortran los reconoce como datos distintos.
+Un último detalle y preste atención porque esto es MUCHO MUY IMPORTANTE:
+Las dimensiones del dominio van de esta manera:
+-Límite izquierdo
+-Límite derecho
+-Límite inferior
+-Límite superior
+Luego tiene que estar el tamaño del intervalo h
+Y finalmente las condiciones de borde
+Cada fila representa las condiciones de borde PARA CADA BORDE. Es decir:
+La fila 1 corresponde al borde izquierdo de ARRIBA HACIA ABAJO
+La fila 2 al derecho de ARRIBA HACIA ABAJO
+La fila 3 al inferior de IZQUIERDA A DERECHA
+Y la fila 4 al superior de IZQUIERDA A DERECHA
+De esto se desprende que:
+a) Las filas NO pueden intercambiarse
+b) Las filas 1 y 2 tienen la misma cantidad de elementos m+1 y la 2 con la 3 n+1. Siendo m=(b-a)/h y n=(d-c)/h (REDONDEADOS AL ENTERO MAS CERCANO)
+c) Las cantidades van a coincidir si y solo si el dominio es cuadrado
+Espero que este instructivo le haya servido y evite que se mande cagadas. Sigalo al pie de la letra, no sea idiota y todo saldrá bien

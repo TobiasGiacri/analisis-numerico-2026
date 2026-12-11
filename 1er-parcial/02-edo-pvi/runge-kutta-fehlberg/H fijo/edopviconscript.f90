@@ -1,0 +1,149 @@
+!########## MODIFICACIONES DEL PROGRAMA ##########
+!	-cant_ec (arranca en 0)
+!	-Definicion del h fijo
+!	-Condiciones iniciales (v)
+!	-Cambiar xf
+!	-En funcion v_prima, ingresar vprima
+!DEFINICION DEL h FIJO, VALORES INICIALES, VALOR FINAL
+!V_PRIMA (ECUACION)
+PROGRAM edopvi
+    IMPLICIT NONE
+!####DECLARACION DE VARIABLES###########################################
+INTEGER, PARAMETER :: cant_ec=1
+REAL, PARAMETER :: ee=2.71828
+REAL(8), DIMENSION (0:cant_ec) :: v, e
+REAL(8) h, xfinal
+INTEGER metodo
+CHARACTER(13) formato
+
+!####DEFINICION DEL h FIJO##############################################
+h=0.1
+
+!####DEFINICION DE VALORES INICIALES####################################
+v(0)=0
+v(1)=1
+
+!####DEFINICION DE VALOR FINAL(valor final del rango)###################
+xfinal=10
+
+!####ESTO NO SE MODIFICA################################################
+WRITE(formato,'(A1,I1,A11)') '(', cant_ec+1,'(F12.6,2X))'
+OPEN(2,FILE='datoshfijo.dat',STATUS='REPLACE')
+!#######################################################################
+
+!####SECCION EJECUTABLE#################################################
+WRITE(*,'(A/)')'Programa para resolver EDO con un paso fijo.'
+WRITE(*,'(A/)')'Que metodo desea utilizar: '
+WRITE(*,*)'1) Euler Simple.'
+WRITE(*,*)'2) Euler Modificado.'
+WRITE(*,*)'3) Runge Kutta Merson (4to orden).'
+WRITE(*,*)'4) Runge Kutta Fehlberg (6to orden).'
+WRITE(*,*)'5) Euler mejorado'
+READ(*,*)metodo
+DO WHILE (v(0)<=xfinal)
+    CALL GrabaDato (v, formato)
+    SELECT CASE (metodo)
+        CASE(1)
+            CALL EulerSimple(v,h)
+        CASE(2)
+            CALL EulerModificado(v,h)
+        CASE(3)
+            Call RungeKuttaMerson(v,h)
+        CASE(4)
+            CALL RungeKuttaFehlberg(v,h,e)
+        CASE(5)
+            CALL EulerMejorado(v,h)
+    END SELECT
+END DO
+CLOSE(UNIT=2, STATUS='KEEP')
+CALL graficar
+
+!####SUBRUTINAS Y FUNCIONES#############################################
+CONTAINS
+!#######################################################################
+!#######################################################################
+FUNCTION v_prima(v)
+REAL(8), DIMENSION (0:cant_ec) :: v_prima, v
+    v_prima(0)=1.0 !###########NO SE MODIFICA ESTE NUMERO UNO
+    v_prima(1)=1.0
+    !cantidad de ecuaciones las agrego manualmente desde v0 hasta vcant_ec
+END FUNCTION
+!#######################################################################
+!#######################################################################
+SUBROUTINE EulerSimple(v, h)
+REAL(8), DIMENSION (0:cant_ec) :: v
+REAL(8) h
+    v=v+h*v_prima(v)
+END SUBROUTINE EulerSimple
+!#######################################################################
+!#######################################################################
+SUBROUTINE EulerModificado(v, h)
+REAL(8), DIMENSION (0:cant_ec) :: v, vp
+REAL(8) h
+    vp=h*v_prima(v)
+    v=v+h*(v_prima(v)+v_prima(v+vp))/2.0
+END SUBROUTINE
+!#######################################################################
+!#######################################################################
+SUBROUTINE EulerMejorado(v,h)
+REAL(8), DIMENSION (0:cant_ec) :: v, vp
+REAL(8) h
+    vp=v +(h/2.0)*v_prima(v)
+    v=v + h*v_prima(vp)
+END SUBROUTINE EulerMejorado
+!#######################################################################
+!#######################################################################
+SUBROUTINE RungeKuttaMerson(v, h)
+REAL(8), DIMENSION (0:cant_ec) :: v, k1, k2, k3, k4
+REAL(8) h
+    k1=h*v_prima(v)
+    k2=h*v_prima(v+k1/2.0)
+    k3=h*v_prima(v+k2/2.0)
+    k4=h*v_prima(v+k3)
+    v=v+(k1+2.0*k2+2.0*k3+k4)/6.0
+END SUBROUTINE RungeKuttaMerson
+!#######################################################################
+!#######################################################################
+SUBROUTINE RungeKuttaFehlberg(v, h, e)
+REAL(8), DIMENSION (0:cant_ec) :: v, k1, k2, k3, k4, k5, k6, e
+REAL(8) h
+    k1=h*v_prima(v)
+    k2=h*v_prima(v+k1/4.0)
+    k3=h*v_prima(v+(3*k1/32.0)+(9*k2/32.0))
+    k4=h*v_prima(v+(1932*k1/2197.0)-(7200*k2/2197.0)+(7296*k3/2197.0))
+    k5=h*v_prima(v+(439*k1/216.0)-(8.0*k2)+(3680*k3/513.0)-(845*k4/4104.0))
+    k6=h*v_prima(v-(8*k1/27.0)+(2.0*k2)-(3544*k3/2565.0)+(1859*k4/4104.0)-(11*k5/40.0))
+    v=v+((25*k1/216.0)+(1408*k3/2565.0)+(2197*k4/4104.0)-(0.2*k5))
+    e=k1/360.0-128*k3/4275.0-2197*k4/75240.0+0.02*k5+2*k6/55.0
+END SUBROUTINE RungeKuttaFehlberg
+!#######################################################################
+!#######################################################################
+SUBROUTINE GrabaDato(v, formato)
+REAL(8), DIMENSION(0:cant_ec) :: v
+CHARACTER(13) formato
+    WRITE(2,formato)v
+END SUBROUTINE GrabaDato
+!#######################################################################
+!#######################################################################
+SUBROUTINE graficar
+OPEN(UNIT=3,FILE='script.p',STATUS='REPLACE')
+WRITE(3,*)'set autoscale'
+WRITE(3,*)'unset log                              # quita la escala logaritmica (si la hubiera)'
+WRITE(3,*)'unset label                            # quita los titulos anteriores'
+WRITE(3,*)'set xtic auto                          # establece automaticamente las divisiones del eje x'
+WRITE(3,*)'set ytic auto                          # establece automaticamente las divisiones del eje y'
+WRITE(3,*)'set grid'
+WRITE(3,*)'set title " EDO PVI "'
+WRITE(3,*)'set xlabel "x"'
+WRITE(3,*)'set ylabel "y"'
+WRITE(3,*)'plot "datoshfijo.dat" using 1:2 title "posc de 1" with lines,\'
+write(3,*)'"datoshfijo.dat" using 1:3 title "velocidad de 1" with lines'
+write(3,*)'#"datoshfijo.dat" using 1:4 title "posc de 2" with lines'
+write(3,*)'#"datoshfijo.dat" using 1:5 title "velocidad de 2" with lines'
+CLOSE(UNIT=3,STATUS='KEEP')
+CALL SYSTEM("gnuplot -persist 'script.p'")
+END SUBROUTINE graficar
+!#######################################################################
+!#######################################################################
+END PROGRAM edopvi
+	

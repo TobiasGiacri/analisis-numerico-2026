@@ -1,0 +1,33 @@
+GRADO 6:
+10.802644 x^0 -0.021718 x^1 + 0.000118 x^2 -0.000000 x^3 + 0.000000 x^4 -0.000000 x^5 + 0.000000 x^6
+
+ Grado=:            1
+La varianza al cuadrado es:       0.088265
+El error cuadratico medio es:       0.288043
+ Grado=:            2
+La varianza al cuadrado es:       0.010511
+El error cuadratico medio es:       0.098336
+ Grado=:            3
+La varianza al cuadrado es:       0.002219
+El error cuadratico medio es:       0.044687
+ Grado=:            4
+La varianza al cuadrado es:       0.001213
+El error cuadratico medio es:       0.032668
+ Grado=:            5
+La varianza al cuadrado es:       0.001091
+El error cuadratico medio es:       0.030632
+ Grado=:            6
+La varianza al cuadrado es:       0.001101
+El error cuadratico medio es:       0.030413
+ Grado=:            7
+La varianza al cuadrado es:       0.001093
+El error cuadratico medio es:       0.029942
+ Grado=:            8
+La varianza al cuadrado es:       0.001115
+El error cuadratico medio es:       0.029870
+ Grado=:            9
+La varianza al cuadrado es:       0.001046
+El error cuadratico medio es:       0.028564
+ Grado=:           10
+La varianza al cuadrado es:       0.001068
+El error cuadratico medio es:       0.028496

@@ -1,0 +1,4 @@
+En el oral revimos el parcial, la parte teorica.
+Que recuerde lo del metodo explicito en parabolicas, que r es para dos dimensiones y que r para 3.
+Hablamos de metodos directos e indirectos.
+Como se elije el n en minimos cuadrados y por que para n-1 la varianza es infinita. Como se hace la integracion por trapecios. La representacion numerica en computadora. Refinamiento iterativo. Y que recuerde nada mas. Hay errores en lo de teoria que fue lo q hablamos en la parte oral pero nada mas creo. Perdon por las imagenes de la compu toda sucia. Exitos!

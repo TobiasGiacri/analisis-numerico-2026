@@ -1,0 +1,7 @@
+Método de 3/8 de Simpson 
+
+Se aproxima con un polinomio interpolante de grado 3 y se obtiene:
+
+((La integral de f(x)dx de x0 hasta x3))=(3h\8)*(yo+3y1+3y2+y3)
+
+Error local=  - (3/80)*(h^5)*f''```(e) 

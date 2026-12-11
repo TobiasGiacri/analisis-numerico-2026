@@ -1,0 +1,11 @@
+
+La deflacion permite calcular todas las raices de un polinomio de grado n.
+Se basa en la factorizacion del polinomio como el producto de sus factores irreducibles
+Para raices reales son factores lineales y para raices complejas son cuadraticos
+
+Se calcula alguna raiz por un metodo y luego se disminuye el grado del polinomio mediante
+la division del mismo por (x-Si) mediante el metodo de rufini, obteniendo un polinomio
+de grado n-1.
+Para luego obtener las raices restantes de P(n-1) y termina cuando el grado llega a dos.
+
+
