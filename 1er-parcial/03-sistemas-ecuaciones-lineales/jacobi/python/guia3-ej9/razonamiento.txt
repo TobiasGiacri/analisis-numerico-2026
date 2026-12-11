@@ -95,3 +95,13 @@ R12: NO son lo mismo y NO da el error exacto.
 P13: Si no conocemos x_exacto, ¿contra qué se calcula el residuo?
 R13: Se calcula contra b (los términos independientes), que SÍ son dato del problema.
      Se reemplaza la aproximación x(k) en A*x(k) y se compara contra b: r = b - A*x(k). Si x(k) fuera exacto, r daría 0.
+
+P14: En x(k), ¿k es el número de paso o es x sub k?
+R14: k es el número de iteración (paso). Las incógnitas del vector se indican con subíndice (x_1, x_2, ..., x_n) y la iteración con paréntesis arriba: x_i^(k) es la incógnita i en la iteración k.
+
+P15: En 0 = b - A*x, ¿por qué no se despeja x directamente para sacar la respuesta exacta?
+R15: 0 = b - A*x es el sistema completo de n ecuaciones (Ax = b). Despejarlo directamente (mediante triangulación o inversa) es exactamente lo que hacen los MÉTODOS DIRECTOS (Gauss, Gauss-Jordan, Crout, Thomas).
+     Según Resumen Final.md (pág. 13), se usan MÉTODOS ITERATIVOS (Jacobi, Gauss-Seidel) en lugar de despejar directo cuando:
+     (1) el sistema es muy grande (especialmente matrices ralas) y despejar requiere demasiado esfuerzo de cálculo,
+     (2) alcanza con una respuesta aproximada en pocas iteraciones, y
+     (3) se quiere evitar acumulación de errores de redondeo (los iterativos son auto-correctivos).
