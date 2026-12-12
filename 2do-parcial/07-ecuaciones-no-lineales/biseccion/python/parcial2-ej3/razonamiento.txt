@@ -1,0 +1,42 @@
+Ejercicio: 2do Parcial — Ecuaciones No Lineales (Bisección)
+Fuente: 2do-parcial/parciales-anteriores/segundo parcial 3.md (líneas 96-105) y grupo 4 c6.md (líneas 111-118)
+Teoría base: teoria/ppts-y-clases/Clase 12 (TP 04).md (Teorema de Bolzano, pág. 6; Error prospectivo y algoritmo de Bisección, págs. 8-11).
+
+1. Gráfico en [-5, 6]:
+- Script ejecutado: `uv run python 2do-parcial/07-ecuaciones-no-lineales/biseccion/python/parcial2-ej3/solve.py`
+- Salidas: `grafico_[-5_6].png` y `grafico_zoom_[0_2].png`.
+- Se observa que la función oscila por el factor cos(pi*x) multiplicado por e^(x/2), teniendo múltiples raíces. La primera raíz para x > 0 está en el intervalo [0, 1].
+
+2. Verificación de Bolzano en [0, 1]:
+- Continuidad: x^2 + 1 >= 1 > 0 => ln(x^2 + 1) es continua en todo R; e^(x/2) y cos(pi*x) son continuas en todo R. Luego f(x) es continua en [0, 1].
+- Cambio de signo: f(0) = -1.000000 < 0, f(1) = ln(2) + sqrt(e) = 2.341868 > 0 => f(0)*f(1) < 0.
+
+3. Resultados de Bisección en [0, 1]:
+- Criterio pedido: |f(m_i)| < 1e-5
+  - Iteraciones: 16
+  - Raíz aproximada: m_16 = 0.45252991
+  - Error en y (residuo): |f(m_16)| = 5.296861e-06 < 1e-5 (CUMPLE)
+  - Cota de error en x: (b0 - a0) / 2^16 = 1.525879e-05
+- Contraste con criterio en x ((b0 - a0)/2^n <= 1e-5):
+  - Requiere 17 iteraciones: m_17 = 0.45253754, cota_x = 7.629395e-06, pero |f(m_17)| = 2.944465e-05 > 1e-5 (NO cumple el criterio en y; este fue exactamente el error señalado por el docente en `segundo parcial 3.md` línea 136).
+- Contraste con SciPy (`scipy.optimize.brentq`, xtol=1e-15, rtol=1e-15):
+  - Raíz de referencia: 0.452531070447
+  - Error real en x de m_16: |0.45252991 - 0.452531070447| = 1.163221e-06.
+
+---
+Preguntas del usuario y respuestas:
+P: ¿Con eso ya quedan resueltos los 2 incisos de Bisección?
+R: Sí, quedan 100% resueltos (gráfico en [-5, 6] para el inciso 1; verificación de Bolzano en [0, 1], 16 iteraciones hasta m_16 = 0.45252991, |f(m_16)| = 5.297e-6 < 1e-5 y cota en x = 1.526e-5 para el inciso 2).
+
+P: ¿Cuál es la diferencia entre error en x, cota de error en x y residuo (error en y)? ¿Por qué en la iteración 17 subió |f(m_17)|?
+R:
+- Error en x (|r - m_i|): distancia horizontal entre la aproximación m_i y la raíz real r. Su cota en Bisección es (b0 - a0)/2^i, que siempre decrece a la mitad en cada paso.
+- Residuo / error en y (|f(m_i)|): cuánto se desvía f(m_i) de 0 en el eje vertical. NO decrece monótonamente en Bisección: aunque el intervalo se achique, el nuevo punto medio m_{i+1} puede quedar más lejos de la raíz que m_i.
+- En este ejercicio, m_16 = 0.45252991 quedó a 1.16e-6 de r ≈ 0.45253107 (|f(m_16)| = 5.297e-6 < 1e-5), mientras que m_17 = 0.45253754 quedó más lejos (a 6.47e-6 de r), haciendo subir |f(m_17)| a 2.944e-5 > 1e-5.
+- Por eso la fórmula prospectiva n >= log((b-a)/eps)/log(2) solo aplica a tolerancias en x, no a criterios de residuo |f(m_i)| < eps.
+
+P: ¿Cota es lo mismo que error en esta materia? ¿Siempre se compara tolerancia (eps) contra error? ¿Cómo sabías la raíz real (no es trampa)?
+R:
+- Error verdadero (|r - x_i|) vs Cota de error: no son lo mismo. El error verdadero es la distancia exacta a la raíz r (desconocida). La cota de error es un límite superior garantizado: |r - x_i| <= cota (en Bisección, (b0 - a0)/2^i).
+- Tolerancia (eps): sí, siempre es el umbral máximo aceptado para frenar, pero se compara contra el criterio de corte disponible (ya sea la cota de error en x, el residuo |f(x_i)|, o |x_i - x_{i-1}| en métodos abiertos como Punto Fijo o Newton), porque el error verdadero no se conoce.
+- Raíz real de referencia: en el parcial no se conoce ni se usa (justamente por eso existen las cotas y el residuo). En Python se calculó aparte con `scipy.optimize.brentq` (tolerancia 1e-15) únicamente para validar el código y explicar didácticamente por qué subió |f(m_17)|.

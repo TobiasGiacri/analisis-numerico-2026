@@ -1,0 +1,10 @@
+Fuente: 2do-parcial/parciales-anteriores/segundo parcial 3.md (líneas 96-105) y grupo 4 c6.md (líneas 111-118) — 2do Parcial UNMdP.
+
+Consigna:
+Dada la siguiente ecuación que tiene infinitas raíces:
+    y = ln(x^2 + 1) - e^(x/2) * cos(pi * x)
+
+1. Grafique en el intervalo [-5; 6].
+2. Se quiere emplear el método de Bisección para encontrar una solución aproximada de la primera raíz para x > 0, asegurando que |f(x_i)| < 1e-5. Indique intervalo, cantidad de iteraciones y error. Muestre que se verifica la condición de aplicación del método.
+
+(Nota: los incisos 3 y 4 del parcial comparan con Newton-Raphson / Punto Fijo Sistemático y sus criterios de corte).

@@ -1,0 +1,22 @@
+Ejercicio: 2do Parcial — Ecuaciones No Lineales (Newton-Raphson)
+Fuente: 2do-parcial/parciales-anteriores/segundo parcial 3.md (líneas 103-138)
+Teoría base: teoria/ppts-y-clases/Clase 12 (TP 04).md (Método de Newton y condiciones de convergencia págs. 40-42; Análisis de convergencia cuadrática págs. 45-48).
+
+1. Idea geométrica y fórmula:
+- En cada paso se traza la recta tangente a f(x) en (x_{i-1}, f(x_{i-1})) y se toma su intersección con el eje x:
+  x_i = x_{i-1} - f(x_{i-1}) / f'(x_{i-1})
+- Condiciones de convergencia en [a, b]: f(a)*f(b) < 0, f'(x) != 0, f''(x) no cambia de signo (concavidad constante) y |f(c)/f'(c)| <= b - a en el extremo de menor |f'(x)|.
+
+2. Resultados (`uv run python 2do-parcial/07-ecuaciones-no-lineales/newton-raphson/python/parcial2-ej3/solve.py`):
+- x0 = 0.5, tol = 1e-5 en |x_i - x_{i-1}|
+- Iteración 1: x_1 = 0.45383764, |dx| = 4.616e-02, |f(x_1)| = 5.955e-03
+- Iteración 2: x_2 = 0.45253233, |dx| = 1.305e-03, |f(x_2)| = 5.752e-06
+- Iteración 3: x_3 = 0.45253107, |dx| = 1.263e-06 < 1e-5, |f(x_3)| = 5.412e-12
+- Referencia SciPy (brentq): 0.452531070447 (error real en x = 1.189e-12).
+- Gráfico de tangentes: `grafico_tangentes.png`.
+
+3. Comparación entre los 3 métodos en el mismo ejercicio (con x0 = 0.5 / [0, 1], tol = 1e-5):
+- Bisección (corte |f(x_i)| < 1e-5): 16 iteraciones, convergencia lineal, no usa derivadas.
+- Punto Fijo Sistemático (corte |x_i - x_{i-1}| < 1e-5): 5 iteraciones, convergencia lineal (|g'(x)| < 1).
+- Newton-Raphson (corte |x_i - x_{i-1}| < 1e-5): 3 iteraciones, convergencia cuadrática (el error prácticamente se eleva al cuadrado en cada paso: 4.6e-2 -> 1.3e-3 -> 1.26e-6), requiere evaluar f'(x).
+- Al igual que con Punto Fijo, el error de Newton (eje x) no es directamente comparable con el de Bisección (eje y).

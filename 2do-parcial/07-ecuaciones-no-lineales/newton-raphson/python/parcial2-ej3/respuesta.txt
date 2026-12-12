@@ -1,0 +1,9 @@
+3) Newton-Raphson:
+- Esquema: x_i = x_{i-1} - f(x_{i-1}) / f'(x_{i-1}).
+- Valor inicial: x0 = 0.5.
+- Cantidad de iteraciones para |x_i - x_{i-1}| < 1e-5: 3 iteraciones.
+- Raíz aproximada: x_3 = 0.45253107.
+- Error (|x_3 - x_2|): 1.263e-06 < 1e-5 (residuo |f(x_3)| = 5.412e-12).
+
+4) Comparación:
+- Los criterios de corte no son directamente comparables (Bisección mide sobre el eje y con |f(x_i)| < 1e-5; Newton mide sobre el eje x con |x_i - x_{i-1}| < 1e-5). En velocidad, Newton-Raphson converge cuadráticamente en solo 3 iteraciones frente a las 16 de Bisección y las 5 de Punto Fijo Sistemático, a costa de requerir f'(x).

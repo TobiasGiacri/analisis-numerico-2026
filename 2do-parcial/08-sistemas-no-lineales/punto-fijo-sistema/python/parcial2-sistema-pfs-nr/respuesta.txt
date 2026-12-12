@@ -1,0 +1,115 @@
+a) Viabilidad de X0^(A) =
+[ 0 ]
+[ 2 ]
+
+No es posible iniciar el metodo de Punto Fijo Sistematico desde X0^(A).
+
+La matriz Jacobiana del sistema es:
+F'(x, y) =
+[ 2x,  2y ]
+[ 2x,  -1 ]
+
+Evaluando en X0^(A):
+F'(0, 2) =
+[ 0,  4 ]
+[ 0, -1 ]
+=> det(F'(0, 2)) = 0
+
+Condicion analitica: Para construir la matriz constante Lambda = [F'(X0)]^(-1) tal que Phi'(X0) = I - Lambda * F'(X0) = 0, la matriz Jacobiana F'(X0) debe ser no singular, es decir, det(F'(X0)) != 0.
+Que hacer si no se cumple: Como F'(X0^(A)) es singular, no existe su inversa Lambda. Se debe elegir un nuevo punto inicial X0 donde det(F'(X0)) != 0.
+
+---
+
+b) Matriz Lambda, funcion Phi(X) e iteraciones X1, X2 desde X0 =
+[ 1.5 ]
+[ 1.5 ]
+
+1. Matriz Jacobiana en X0 y matriz Lambda:
+F'(1.5, 1.5) =
+[ 3,  3 ]
+[ 3, -1 ]
+det(F'(X0)) = -3 - 9 = -12 != 0
+
+Lambda = [F'(X0)]^(-1) = (-1/12) *
+[ -1, -3 ]
+[ -3,  3 ]
+=
+[ 1/12,  1/4 ]
+[ 1/4,  -1/4 ]
+~=
+[ 0.083333,  0.250000 ]
+[ 0.250000, -0.250000 ]
+
+2. Funcion de iteracion Phi(X):
+Phi(X) = X - Lambda * F(X)
+
+Phi(x, y) =
+[ x ] - [ 1/12,  1/4 ] * [ x^2 + y^2 - 5 ]
+[ y ]   [ 1/4,  -1/4 ]   [ x^2 - y - 3   ]
+
+3. Primeras dos iteraciones (X_{k+1} = Phi(X_k)):
+- Iteracion 1 (k = 0):
+  F(X0) =
+  [ -0.50 ]
+  [ -2.25 ]
+
+  X1 =
+  [ 1.5 ] - [ 1/12,  1/4 ] * [ -0.50 ]
+  [ 1.5 ]   [ 1/4,  -1/4 ]   [ -2.25 ]
+
+  X1 =
+  [ 1.5 ] - [ -29/48 ] = [ 101/48 ] ~= [ 2.104167 ]
+  [ 1.5 ]   [   7/16 ]   [  17/16 ]    [ 1.062500 ]
+
+- Iteracion 2 (k = 1):
+  F(X1) ~=
+  [ 0.556424 ]
+  [ 0.365017 ]
+
+  X2 =
+  [ 2.104167 ] - [ 1/12,  1/4 ] * [ 0.556424 ]
+  [ 1.062500 ]   [ 1/4,  -1/4 ]   [ 0.365017 ]
+
+  X2 ~=
+  [ 1.966544 ]
+  [ 1.014648 ]
+
+---
+
+c) Evaluacion de la afirmacion, X2 con Newton-Raphson y comparacion en Norma M
+
+1. Veredicto: La afirmacion es FALSA.
+Justificacion: En sistemas de ecuaciones no lineales, el metodo de Punto Fijo Sistematico NO utiliza "la derivada de mayor valor" (esa idea corresponde al caso escalar 1D con lambda = 1/f'(x)_max). En sistemas, Punto Fijo Sistematico fija la matriz constante Lambda = [F'(X0)]^(-1) evaluada unicamente en el punto inicial:
+  X_{k+1} = X_k - [F'(X0)]^(-1) * F(X_k)
+En cambio, Newton-Raphson recalcula (ajusta) la matriz Jacobiana F'(X_k) en cada iteracion k resolviendo F'(X_k) * DeltaX_k = F(X_k):
+  X_{k+1} = X_k - [F'(X_k)]^(-1) * F(X_k)
+La segunda parte de la frase es verdadera, pero la primera es falsa, haciendo falsa toda la afirmacion.
+
+2. Calculo de X2 con Newton-Raphson desde X0 =
+[ 1.5 ]
+[ 1.5 ]
+
+- Iteracion 1 (k = 0): Coincide con Punto Fijo Sistematico porque ambos usan F'(X0):
+  X1 =
+  [ 2.104167 ]
+  [ 1.062500 ]
+
+- Iteracion 2 (k = 1): Se actualiza la Jacobiana en X1:
+  F'(X1) =
+  [ 4.208333,  2.125000 ]
+  [ 4.208333, -1.000000 ]
+
+  Resolviendo F'(X1) * DeltaX1 = F(X1):
+  DeltaX1 ~=
+  [ 0.101291 ]
+  [ 0.061250 ]
+
+  X2 = X1 - DeltaX1 ~=
+  [ 2.002875 ]
+  [ 1.001250 ]
+
+3. Comparacion de errores en Norma M (||X_k - X_{k-1}||_M = max_i |x_{k,i} - x_{k-1,i}|):
+- k = 1 (||X1 - X0||_M): Punto Fijo Sistematico = 0.604167 | Newton-Raphson = 0.604167
+- k = 2 (||X2 - X1||_M): Punto Fijo Sistematico = 0.137623 | Newton-Raphson = 0.101291
+
+En k = 1 ambos errores son iguales porque utilizan F'(X0). En k = 2 Newton-Raphson se acerca mucho mas rapido a la raiz exacta [ 2, 1 ]^T al actualizar la matriz Jacobiana en cada iteracion (convergencia cuadratica frente a convergencia lineal de Punto Fijo Sistematico).

@@ -1,0 +1,12 @@
+1) Gráfico de f(x) = ln(x^2 + 1) - e^(x/2)*cos(pi*x) en [-5, 6]: ver `grafico_[-5_6].png` (y zoom en [0, 2] en `grafico_zoom_[0_2].png`).
+
+2) Bisección para la primera raíz con x > 0:
+- Intervalo inicial adoptado: [0, 1].
+- Verificación de condiciones (Teorema de Bolzano):
+  * f(x) es continua en [0, 1] por ser composición/suma/producto de funciones continuas (x^2 + 1 >= 1 > 0 en el logaritmo).
+  * Cambio de signo: f(0) = -1 < 0 y f(1) = ln(2) + e^(1/2) ≈ 2.341868 > 0, luego f(0)*f(1) < 0.
+- Cantidad de iteraciones para |f(x_i)| < 1e-5: n = 16 iteraciones.
+- Raíz aproximada: x_16 = 0.45252991.
+- Errores:
+  * Residuo (eje y): |f(x_16)| = 5.297e-06 < 1e-5.
+  * Cota de error en x: (b - a)/2^16 = 1/65536 ≈ 1.526e-05.

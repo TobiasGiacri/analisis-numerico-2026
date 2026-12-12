@@ -1,0 +1,8 @@
+Fuente: 2do-parcial/parciales-anteriores/Parcial_2.pdf (páginas 16-17) y 2do-parcial/parciales-anteriores/Parcial_2.md (líneas 676-689).
+
+Enunciado:
+Dadas las siguientes funciones:
+    f(x, y) = x^2 / 4 + y^2 / 9 - 1
+    g(x, y) = y - exp(-x)
+
+Exprese la función Phi(X) correspondiente al método de Punto Fijo. Elija los valores (x0, y0) que considere adecuados. Justifique su respuesta.

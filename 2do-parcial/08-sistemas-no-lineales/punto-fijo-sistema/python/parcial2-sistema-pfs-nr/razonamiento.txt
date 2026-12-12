@@ -1,0 +1,28 @@
+Fundamento teórico de cátedra:
+- teoria/ppts-y-clases/CLASE13_23.md (págs. 22-25, 31-34, 44-45):
+  * Punto Fijo Sistemático en sistemas: Phi(X) = X - Lambda * F(X), con Lambda = [F'(X0)]^(-1) constante.
+  * Condición indispensable: F'(X0) debe ser no singular (det(F'(X0)) != 0). Si es singular, se debe elegir otro punto inicial X0.
+  * Newton-Raphson en sistemas: X_{k+1} = X_k - [F'(X_k)]^(-1) * F(X_k), recalculando la matriz Jacobiana F'(X_k) en cada iteración (en código LAPACK DGESV resuelve F'(X_k) * DV = F(X_k)).
+  * Norma M: ||V||_M = max_i |v_i| (norma infinito).
+
+Cálculos verificados con Python (uv run python):
+- F(x, y) = [x^2 + y^2 - 5, x^2 - y - 3]^T
+- F'(x, y) = [[2x, 2y], [2x, -1]]
+- Inciso a): F'(0, 2) = [[0, 4], [0, -1]] -> det = 0 (singular, no existe Lambda).
+- Inciso b): X0 = (1.5, 1.5)^T
+  * F'(X0) = [[3, 3], [3, -1]], det = -12 != 0.
+  * Lambda = [[1/12, 1/4], [1/4, -1/4]] ≈ [[0.083333, 0.250000], [0.250000, -0.250000]].
+  * F(X0) = (-0.5, -2.25)^T.
+  * X1 = (101/48, 17/16)^T ≈ (2.104167, 1.062500)^T.
+  * F(X1) ≈ (0.556424, 0.365017)^T.
+  * X2 ≈ (1.966544, 1.014648)^T.
+  * ||X1 - X0||_M ≈ 0.604167; ||X2 - X1||_M ≈ 0.137623.
+- Inciso c):
+  * Afirmación FALSA: en sistemas no se usa "la derivada de mayor valor" (concepto del caso 1D), sino Lambda = [F'(X0)]^(-1) fija. Newton sí recalcula F'(X_k) en cada paso.
+  * Newton X1 = (2.104167, 1.062500)^T (igual a PFS).
+  * F'(X1) = [[4.208333, 2.125000], [4.208333, -1.000000]].
+  * X2 ≈ (2.002875, 1.001250)^T (raíz exacta: (2, 1)^T).
+  * ||X1 - X0||_M ≈ 0.604167; ||X2 - X1||_M ≈ 0.101291.
+
+Referencia práctica:
+- 2do-parcial/08-sistemas-no-lineales/punto-fijo-sistema/python/punto_fijo_sistema.py

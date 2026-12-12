@@ -1,0 +1,11 @@
+Ejercicio de examen (2do Parcial - Sistemas de Ecuaciones No Lineales):
+
+Dado el siguiente sistema de ecuaciones no lineales:
+  f1(x, y) = x^2 + y^2 - 5 = 0
+  f2(x, y) = x^2 - y - 3 = 0
+
+a) Un estudiante propone resolverlo con el método de Punto Fijo Sistemático partiendo de X0^(A) = (0, 2)^T. Indique si es posible iniciar el método con ese punto inicial. Justifique analíticamente qué condición debe cumplir la matriz Jacobiana F'(X0) y qué debe hacerse si no se cumple.
+
+b) Tomando como punto inicial X0 = (1.5, 1.5)^T, obtenga la matriz Lambda, exprese la función de iteración Phi(X) de Punto Fijo Sistemático y calcule las primeras 2 iteraciones (X1 y X2).
+
+c) Evalúe la siguiente afirmación de examen: "El método de Punto Fijo Sistemático se aproxima a la raíz mediante la derivada de mayor valor, mientras que en Newton-Raphson esa matriz se ajusta en cada iteración." Indique si es Verdadera o Falsa y justifique comparando ambos esquemas iterativos. Luego, calcule la iteración X2 con el método de Newton partiendo del mismo X0 = (1.5, 1.5)^T y compare los errores en Norma M (||X_k - X_{k-1}||_M).

@@ -1,0 +1,5 @@
+Fuente: 2do-parcial/parciales-anteriores/grupo 4 c6.md (líneas 116-118) — 2do Parcial UNMdP.
+
+Consigna (continuación para y = ln(x^2 + 1) - e^(x/2) * cos(pi * x), primera raíz con x > 0):
+3. Ahora aproxime la misma raíz mediante el método de Punto Fijo sistemático, asegurando que |x_i - x_{i-1}| < 1e-5. Indique valor inicial, cantidad de iteraciones y error.
+4. ¿Son comparables los resultados obtenidos? En pocas palabras enuncie sus conclusiones.

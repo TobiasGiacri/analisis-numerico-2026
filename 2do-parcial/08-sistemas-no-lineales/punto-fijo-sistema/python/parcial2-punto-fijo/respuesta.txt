@@ -1,0 +1,17 @@
+1) Expresión de Phi(X) para el método de Punto Fijo Sistemático:
+   Sea F(X) = [x^2/4 + y^2/9 - 1, y - e^(-x)]^T.
+   La función de iteración es:
+       Phi(X) = X - Lambda * F(X),   con Lambda = [F'(X0)]^(-1)
+   donde la matriz Jacobiana es:
+       F'(x, y) = [[x/2, 2y/9],
+                   [e^(-x), 1]]
+
+2) Elección de (x0, y0) y justificación:
+   - El sistema posee dos soluciones reales (intersección de una elipse centrada en el origen y la curva y = e^(-x)): una raíz derecha ≈ (1.9980, 0.1356) y una raíz izquierda ≈ (-0.9658, 2.6270).
+   - Para que exista Lambda, es condición necesaria que F'(X0) sea no singular (det(F'(X0)) != 0). Por ejemplo, (0, 0) es inválido porque det(F'(0, 0)) = 0.
+   - Siguiendo el criterio de cercanía a la raíz derecha y no singularidad, puede elegirse X0 = (1, 0), para el cual:
+       det(F'(1, 0)) = 1/2 != 0   y   Lambda = [[2, 0], [-2*e^(-1), 1]]
+     Con este X0, Phi(X) resulta:
+       Phi_1(x, y) = x - 2*(x^2/4 + y^2/9 - 1)
+       Phi_2(x, y) = y + 2*e^(-1)*(x^2/4 + y^2/9 - 1) - (y - e^(-x))
+   - Convergencia: desde X0 = (1, 0) converge lentamente (L ≈ 0.961 < 1, 318 iteraciones para ||F||_M <= 1e-6) a (1.997955, 0.135613). Si se toma X0 = (1.8, 0.2) (más cercano a la raíz), L ≈ 0.119 y converge en 6 iteraciones.

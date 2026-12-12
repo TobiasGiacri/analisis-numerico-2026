@@ -1,0 +1,35 @@
+Ejercicio: 2do Parcial — Ecuaciones No Lineales (Punto Fijo Sistemático, incisos 3 y 4)
+Fuente: 2do-parcial/parciales-anteriores/grupo 4 c6.md (líneas 116-142)
+Teoría base: teoria/ppts-y-clases/Clase 12 (TP 04).md (Convergencia de Punto Fijo págs. 22-25; Punto Fijo Sistemático págs. 33-36).
+
+1. Aclaración inicial:
+- El "valor inicial" pedido es x0 (punto de arranque en el eje x, ej. x0 = 0.5), NO lambda.
+- lambda = 1 / f'(x)_max es el parámetro de construcción de g(x) = x - lambda * f(x).
+
+2. Construcción y convergencia en [0, 1] (y alrededor de la raíz):
+- f'(x) = 2x/(x^2 + 1) + e^(x/2)*(pi*sin(pi*x) - 0.5*cos(pi*x))
+- En [0, 1], f'(x)_max = 5.129634 => lambda = 1 / 5.129634 = 0.19494567.
+- Cerca de la raíz (ej. [0.2, 0.8]), f'(x) > 0 y 0 <= g'(x) = 1 - lambda*f'(x) < 1, garantizando convergencia monótona.
+
+3. Resultados (`uv run python 2do-parcial/07-ecuaciones-no-lineales/punto-fijo/python/parcial2-ej3/solve.py`):
+- x0 = 0.5, tol = 1e-5 en |x_i - x_{i-1}|
+- Iteraciones: 5
+- Raíz aproximada: x_5 = 0.45253168
+- Error (diferencia entre iteraciones): |x_5 - x_4| = 4.857973e-06 < 1e-5
+- Residuo: |f(x_5)| = 2.798156e-06
+- Referencia SciPy (brentq): 0.452531070447 (error real en x = 6.144901e-07).
+- Gráfico cobweb generado en `grafico_cobweb.png`.
+
+4. Conclusión inciso 4 (trampa de parcial, ver `grupo 4 c6.md` líneas 139-142):
+- NO son directamente comparables los errores obtenidos porque se miden de manera distinta: en Bisección se evaluó sobre el eje y (|f(x_i)| < 1e-5) y en Punto Fijo sobre el eje x (|x_i - x_{i-1}| < 1e-5).
+
+P: ¿Por qué en grafico_cobweb.png la raíz (0.4525) no está en y = 0 sino en (0.4525, 0.4525)?
+R:
+- La raíz de f(x) efectivamente es el valor de x donde f(x) = 0 (en grafico_zoom_[0_2].png el punto está en (0.4525, 0)).
+- En grafico_cobweb.png NO se grafica f(x), sino g(x) = x - lambda*f(x) junto con la recta y = x.
+- Como f(r) = 0 <=> g(r) = r, la raíz r ≈ 0.4525 aparece como el cruce entre y = g(x) e y = x, es decir, en el punto (r, r) = (0.4525, 0.4525), no sobre y = 0.
+
+P: ¿Para qué se graficó g(x) si no lo pide el enunciado? ¿Qué se observa ahí? ¿Y por qué se eligió x0 = 0.5?
+R:
+- El gráfico de g(x) (cobweb) no lo pide el enunciado; se generó para mostrar visualmente cómo itera Punto Fijo. Permite observar que y = g(x) es más plana que y = x (0 < g'(x) < 1) alrededor del cruce, por lo que converge en forma de "escalera" hacia (r, r).
+- x0 = 0.5 no fue al azar: es el punto medio del intervalo [0, 1] donde Bolzano ya había aislado la raíz (y coincide con el valor inicial usado en las resoluciones del parcial en `grupo 4 c6.md` y `segundo parcial 3.md`). Cualquier x0 dentro de la zona donde |g'(x)| < 1 converge, pero cuanto más cerca de la raíz, menos iteraciones requiere.

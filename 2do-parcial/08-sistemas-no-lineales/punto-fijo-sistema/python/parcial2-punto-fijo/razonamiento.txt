@@ -1,0 +1,42 @@
+Fundamento teórico de cátedra:
+- teoria/ppts-y-clases/CLASE13_23.md (págs. 22-34):
+  * Esquema de Punto Fijo Sistemático: Phi(X) = X - Lambda * F(X), con Lambda = [F'(X0)]^(-1).
+  * Condición indispensable: F'(X0) debe ser no singular (det(F'(X0)) != 0).
+  * Teorema de Punto Fijo: en un dominio cerrado Omega, Phi continua, Phi(Omega) <= Omega, y ||Phi(X) - Phi(Y)|| <= L ||X - Y|| con L < 1.
+  * Cota de error a posteriori: ||X_k - S|| <= (L / (1 - L)) * ||X_k - X_{k-1}||, con L ≈ ||X_{k+1} - X_k|| / ||X_k - X_{k-1}||.
+  * Criterio de corte en algoritmo de cátedra (pág. 34): error = normaM_v(F(X_k)) <= tol (Norma M = norma infinito).
+
+Cálculos analíticos:
+- F(x, y) = [x^2/4 + y^2/9 - 1,  y - exp(-x)]^T
+- Matriz Jacobiana:
+    F'(x, y) = [[x/2, 2y/9],
+                [exp(-x), 1]]
+- Trampa del punto (0, 0):
+    F'(0, 0) = [[0, 0], [1, 1]] => det(F'(0, 0)) = 0 (matriz singular, no existe Lambda).
+- Punto inicial propuesto en la resolución del parcial: X0 = (1, 0).
+    F'(1, 0) = [[1/2, 0], [e^(-1), 1]] => det(F'(1, 0)) = 1/2 != 0.
+    Lambda = [F'(1, 0)]^(-1) = [[2, 0], [-2*e^(-1), 1]] ≈ [[2, 0], [-0.73575888, 1]].
+
+Validación en Python (uv) y comparación con SciPy y cátedra:
+Comando ejecutado:
+  uv run python "2do-parcial/08-sistemas-no-lineales/punto-fijo-sistema/python/punto_fijo_sistema.py" --x0 1.0 0.0 --tol 1e-6 --max-iter 500
+
+Resultados observados:
+1) Trampa X0 = (0, 0): det(F'(X0)) = 0.000e+00 -> no existe Lambda.
+2) Caso del parcial X0 = (1, 0) con tol = 1e-6 (criterio residuo ||F(X_k)||_M):
+   - Converge oscilando lentamente hacia la raíz derecha porque L_est ≈ 0.9612 < 1 (muy cercano a 1).
+   - En 100 iteraciones solo llega a ||F(X_100)||_M = 5.470e-03.
+   - Con max_iter=500, alcanza tol=1e-6 en k = 318 iteraciones:
+     X_318 = (1.99795454, 0.13561286), ||F(X_318)||_M = 9.843e-07, ||dX||_M = 2.048e-06.
+   - Nótese la advertencia de la cota teórica: como L ≈ 0.9612, L/(1-L) ≈ 24.8, por lo que el error real ||X_k - S|| es mucho mayor que ||X_k - X_{k-1}||.
+   - Si se elige un X0 más cercano a la raíz derecha, por ejemplo X0 = (1.8, 0.2), det(F'(X0)) = 0.892653, L_est ≈ 0.1190, y converge en apenas 6 iteraciones (||F||_M = 2.818e-07).
+3) Raíz izquierda (el sistema tiene dos intersecciones entre la elipse y la exponencial):
+   - Con X0 = (-1, 2.5) converge a (-0.96584002, 2.62699329), ||F||_M = 1.616e-07.
+4) Validación contra SciPy (scipy.optimize.root, method="hybr", tol=1e-12):
+   - Raíz derecha: (1.9979555458, 0.1356122531), ||F||_M = 2.776e-17.
+   - Raíz izquierda: (-0.9658400064, 2.6269934211), ||F||_M = 0.000e+00.
+   Coincidencia total con la resolución de Parcial_2.pdf (pág. 17) y SciPy.
+
+Gráficos generados:
+- trayectorias_pf_sistematico.png
+- convergencia_pf_sistematico.png

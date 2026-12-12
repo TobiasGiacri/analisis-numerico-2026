@@ -1,0 +1,9 @@
+3) Punto Fijo Sistemático:
+- Función de iteración: g(x) = x - lambda * f(x), con lambda = 1 / f'(x)_max = 0.19494567 en [0, 1].
+- Valor inicial: x0 = 0.5.
+- Cantidad de iteraciones: 5.
+- Raíz aproximada: x_5 = 0.45253168.
+- Error (criterio |x_i - x_{i-1}| < 1e-5): |x_5 - x_4| = 4.858e-06.
+
+4) Comparación:
+- Los resultados no son directamente comparables en términos de error, ya que en Bisección el criterio de corte se evaluó sobre el eje y (|f(x_i)| < 1e-5) y en Punto Fijo Sistemático sobre el eje x (|x_i - x_{i-1}| < 1e-5). En cuanto a eficiencia, Punto Fijo Sistemático convergió en 5 iteraciones frente a las 16 de Bisección.
