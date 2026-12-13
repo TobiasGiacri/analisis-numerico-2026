@@ -1,0 +1,10 @@
+Fuente: 1er-parcial/parciales-anteriores/2017 - 2c - Parcial 2 Practica 1.jpg (Ejercicio 1).
+
+Enunciado:
+Un tubo de 100 cm de largo se encuentra tapado y con aire. Se inyecta desde los extremos O2 que difundirá en el tubo cambiando la concentración de oxígeno en el aire:
+    dC/dt = D * d^2C/dx^2,   D = 0.196 cm^2/s
+Considere que las concentraciones iniciales de los nodos será de C = 0.2 y dx = 10 cm.
+
+a) Si los extremos x = 0 cm y x = 100 cm tienen C = 1, calcule el tiempo aproximado que demora el proceso para que el centro del tubo (x = 50 cm) tenga una concentración superior a 0.5. Indique la concentración en el tiempo anterior y posterior para x = 50 cm, la ecuación discreta utilizada, dt y r empleados.
+b) Si considera que los extremos no son constantes: C(0, t) = C(100, t) = exp(-t/10000), calcule el tiempo aproximado para que x = 50 cm supere 0.5. Indique concentración en el tiempo anterior y posterior, ecuación discreta, dt y r empleados.
+c) Si los extremos x = 0 cm y x = 100 cm tienen C = 1, considere ahora que D se modifica con la concentración según D = 0.2 - 0.02*C. Qué consideraciones deberá tener respecto del método, dt y r?

@@ -1,0 +1,18 @@
+Método utilizado: Implícito (Crank-Nicolson), con dx = 10 cm, dt = 100 s y r = D * dt / dx^2 = 0.196.
+Ecuación discreta para nodos interiores i = 1..9:
+    -r * C_{i-1}^{j+1} + 2*(1 + r) * C_i^{j+1} - r * C_{i+1}^{j+1} = r * C_{i-1}^j + 2*(1 - r) * C_i^j + r * C_{i+1}^j
+
+a) Extremos fijos C(0, t) = C(100, t) = 1:
+   - t_anterior = 3600 s: C(50) = 0.494591
+   - t_posterior = 3700 s: C(50) = 0.504075 (supera 0.5)
+
+b) Extremos variables C(0, t) = C(100, t) = exp(-t/10000):
+   Misma ecuación discreta, actualizando las condiciones de contorno de Dirichlet en cada paso.
+   - t_anterior = 4600 s: C(50) = 0.498798
+   - t_posterior = 4700 s: C(50) = 0.502739 (supera 0.5)
+
+c) Difusividad dependiente de la concentración D(C) = 0.2 - 0.02*C:
+   - r pasa a depender de cada nodo y cada paso temporal: r_i^j = D(C_i^j) * dt / dx^2.
+   - Si se usa el método explícito, dt debe elegirse usando el valor máximo D_max = 0.196 (en C = 0.2) para garantizar r <= 0.5 en todo el dominio.
+   - Si se usa Crank-Nicolson, el método continúa siendo incondicionalmente estable para cualquier dt, pero la matriz tridiagonal debe actualizarse en cada paso de tiempo según D(C_i^j).
+   - Con dt = 100 s y Crank-Nicolson: t_anterior = 3700 s (C = 0.496790), t_posterior = 3800 s (C = 0.505866).

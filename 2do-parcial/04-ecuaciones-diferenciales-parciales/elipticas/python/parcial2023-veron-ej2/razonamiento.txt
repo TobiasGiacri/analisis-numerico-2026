@@ -1,0 +1,25 @@
+Fuentes utilizadas (material de cátedra):
+- Teórico: teoria/ppts-y-clases/CLASE7_23.md (págs. 25-56: discretización de Laplace, malla rectangular dx != dy, Liebmann y Sobrerrelajación SOR).
+- Práctico: 2do-parcial/parciales-anteriores/grupo 5 c4.md (Pregunta 2b), Ejercicio 2 Veron.txt, Ejercicio 2.png.
+
+1) Discretización con dx != dy:
+   (T_{i+1,j} - 2*T_{i,j} + T_{i-1,j}) / dx^2 + (T_{i,j+1} - 2*T_{i,j} + T_{i,j-1}) / dy^2 = 0.
+   Conviene cuando el dominio tiene distinta longitud en x e y o geometrías donde no es práctico tomar una malla cuadrada dx = dy.
+
+2) Placa 9 x 6 (28 nodos interiores, dx = dy = 1):
+   Comando ejecutado:
+     uv run python "2do-parcial/04-ecuaciones-diferenciales-parciales/elipticas/python/elipticas_laplace.py"
+
+   Resultados observados:
+   - Sistema lineal directo 28x28 (numpy.linalg.solve, equivalente a Gauss):
+     Fila 1: 256.0000  226.2896  199.8988  177.1786  156.7507  136.3469  112.1954   75.6493    1.0000
+     Fila 2: 256.0000  209.1972  172.0018  143.8775  121.2272  100.1289   76.4106   44.9641    1.0000
+     Fila 3: 256.0000  182.4973  135.0339  105.1022   84.1517   66.5309   48.3540   26.7967    1.0000
+     Fila 4: 256.0000  129.7579   80.5344   57.3458   43.7466   33.4888   23.6779   12.8686    1.0000
+     Coincidencia exacta con los valores de Ejercicio 2 Veron.txt (líneas 61-66).
+   - Liebmann (Gauss-Seidel, omega = 1.0, tol = 1e-6): 62 iteraciones (diff_vs_directo = 2.732e-06).
+   - SOR (Sobrerrelajación, omega = 1.35, tol = 1e-6): 20 iteraciones (diff_vs_directo = 3.737e-07).
+
+Gráficos generados:
+- mapa_temperaturas_placa.png
+- convergencia_liebmann_vs_sor.png

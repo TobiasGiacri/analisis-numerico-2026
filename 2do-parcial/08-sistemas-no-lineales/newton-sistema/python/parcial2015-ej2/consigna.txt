@@ -1,0 +1,11 @@
+Fuente: 1er-parcial/parciales-anteriores/2015 - 2c - Parcial 2 Practica.jpg (Ejercicio 2).
+
+Enunciado:
+Se tiene el siguiente sistema de ecuaciones no lineales:
+    x^2 + y^2 + z^2 - 1 = 0
+    x^2 + z^2 - 0.25 = 0
+    x^2 + y^2 - 4z = 0
+
+a) Resuélvalo por el método de Newton utilizando como vector inicial X = [1, 1, 1], iterando hasta lograr que la norma de la diferencia entre dos iteraciones sucesivas de la solución sea menor a 0.00001. Además informe una estimación del error relativo y absoluto en las últimas tres iteraciones.
+b) Resuelva a) por el método de punto fijo.
+c) Explique las diferencias en la implementación del método de Newton y punto fijo para resolver sistemas de ecuaciones no lineales.

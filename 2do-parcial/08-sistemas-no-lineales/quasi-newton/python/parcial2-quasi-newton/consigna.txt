@@ -1,0 +1,12 @@
+Fuentes:
+- 2do-parcial/parciales-anteriores/Parcial_2.md (págs. 11-12, líneas 452-456 y 509-512).
+- 2do-parcial/parciales-anteriores/Parcial_2.pdf (págs. 16-17).
+
+Enunciado:
+1. Indique si las siguientes afirmaciones de parcial son Verdaderas o Falsas y justifique:
+   - "El método de Newton Modificado necesita por lo general menos iteraciones que el método de Newton a partir del mismo valor inicial para obtener una solución con igual exactitud."
+   - "Existe un método de resolución de sistemas de ecuaciones no lineales que requiere para su aplicación que la matriz jacobiana sea singular."
+2. Aplique el método de Newton Modificado al sistema:
+       f(x, y) = x^2/4 + y^2/9 - 1 = 0
+       g(x, y) = y - exp(-x) = 0
+   analizando qué ocurre con X0 = (1, 0) y con X0 = (0, 0).

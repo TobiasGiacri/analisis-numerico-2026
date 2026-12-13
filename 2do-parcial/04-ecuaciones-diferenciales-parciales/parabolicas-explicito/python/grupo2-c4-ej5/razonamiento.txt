@@ -1,0 +1,45 @@
+Fuentes utilizadas (material de cátedra):
+- Teórico: teoria/ppts-y-clases/CLASE8_23.md (Método Explícito para EDP Parabólicas: discretización, estabilidad r <= 1/2 en 1D, óptimo r = 1/6).
+- Práctico: 2do-parcial/parciales-anteriores/GRUPO 2 (C4)_ Revisión del intento.md (Pregunta 5) y 2do-parcial/04-ecuaciones-diferenciales-parciales/parabolicas-explicito/MetodoExplicito (2).f90.
+
+Discretización y parámetros:
+- Difusividad térmica: alpha = k / (c * rho) = 217 / (907 * 2700) = 8.861121e-05 m^2/s.
+- Condición inicial y bordes: T0(0) = 250 °C, T0(4) = 250 °C, T0(2) = 50 °C.
+- dT/dt ≈ (T_i^{n+1} - T_i^n) / dt  [diferencia hacia adelante, orden O(dt)]
+- d^2T/dx^2 ≈ (T_{i+1}^n - 2*T_i^n + T_{i-1}^n) / dx^2  [diferencia centrada, orden O(dx^2)]
+- r = alpha * dt / dx^2 <= 0.5 para estabilidad en 1D.
+
+Comando ejecutado:
+  uv run python "2do-parcial/04-ecuaciones-diferenciales-parciales/parabolicas-explicito/python/parabolica_explicito.py"
+
+Resultados y validación multi-fuente:
+a) Con dx = 0.50 m, dt_max (r=0.5) = 1410.66 s.
+   - Con dt = 1399 s (r = 0.49587 <= 0.5): T(x=2) supera 200 °C en t = 26581 s (T = 203.50 °C).
+   - Con r = 1/6 (óptimo de truncamiento, dt = 470.22 s): t = 26332.3 s (T = 201.06 °C).
+b) Con dx = 0.25 m y dt = 100 s: r = 0.14178 <= 0.5 (estable). Ya no se simplifica (1 - 2r), por lo que la ecuación completa es T_i^{n+1} = r*(T_{i+1}^n + T_{i-1}^n) + (1 - 2*r)*T_i^n.
+   - Supera 200 °C en t = 26000 s (T = 200.13 °C).
+c) Con borde derecho T(4, t) = 250 - t/1000:
+   - Supera 200 °C en t = 28000 s, con T(1.75) = 202.08 °C, T(2.00) = 200.06 °C, T(2.25) = 199.50 °C.
+
+Contraste con SciPy (solve_ivp RK45, grilla fina) y parcial del repo:
+- SciPy continua: borde fijo t = 25942.67 s; borde variable t = 27960.93 s. El método explícito con dx=0.25, dt=100 s coincide dentro de un paso temporal (26000 s y 28000 s).
+- En GRUPO 2 (C4)_ Revisión del intento.md, el alumno reportó r=0.14288 (por redondeo de alpha), obteniendo t=25800 s en b) y t=27800 s en c) con T(1.75)=202.1 °C y T(2.25)=199.5 °C.
+
+Gráficos generados:
+- evolucion_nodo_central.png
+- perfiles_temperatura.png
+
+Preguntas del usuario y respuestas:
+1. ¿De dónde salió dt = 1399 s vs 1410 s?
+   - De r = k*dt / (c*rho*dx^2) <= 0.5 => dt_max = 0.5*907*2700*0.25 / 217 = 1410.66 s.
+   - 1399 s fue el valor usado en el parcial del repo (por redondeo o margen de seguridad bajo 1410); usar dt = 1410 s (r = 0.49977 <= 0.5) también es válido y estable.
+2. ¿Qué significa "reaparece (1 - 2r)T_i^n"?
+   - En la fórmula general T_i^{n+1} = r*(T_{i+1}^n + T_{i-1}^n) + (1 - 2r)*T_i^n, si r = 0.5 el coeficiente (1 - 2r) se anula y desaparece el término central T_i^n. Al cambiar en b) a dx=0.25 y dt=100, resulta r = 0.14178 != 0.5, por lo que (1 - 2r) = 0.71644 != 0 y el término vuelve a aparecer.
+3. ¿Qué son T(1.75), T(2.00), T(2.25) y qué método se usa en c)?
+   - Son los nodos espaciales con dx = 0.25 m alrededor del nodo central x = 2 m: anterior (1.75 m), central (2.00 m) y posterior (2.25 m), pedidos por la consigna.
+   - El método utilizado en c) sigue siendo el Método Explícito (r = 0.14178 <= 0.5), actualizando el borde derecho en cada paso con T(4, t) = 250 - t/1000.
+4. ¿Qué tiene de malo que reaparezca (1 - 2r)T_i^n? ¿Converge más rápido?
+   - No tiene nada de malo: solo agrega una operación más por nodo, pero si alguien usa por error la fórmula simplificada de r=0.5 cuando r != 0.5, resuelve mal el problema.
+   - No "converge más rápido" (no es un método iterativo hacia una raíz, sino avance temporal): al bajar dx a 0.25 m y dt a 100 s (r = 0.14178), en realidad requiere MÁS pasos (260 pasos de 100 s vs 19 pasos de 1399 s), pero gana mucha mayor exactitud (t = 26000 s vs 25942.7 s continuo) y margen de estabilidad.
+5. Cambio en la condición de frontera en c):
+   - En c) cambia la condición de frontera / contorno derecha de fija T(4, t) = 250 °C a dependiente del tiempo T(4, t) = 250 - t/1000, lo que enfría el extremo derecho y demora más en calentar el centro (28000 s vs 26000 s).

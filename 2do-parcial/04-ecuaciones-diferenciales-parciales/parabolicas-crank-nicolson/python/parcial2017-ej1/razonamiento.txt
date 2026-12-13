@@ -1,0 +1,30 @@
+Fuentes utilizadas (material de cátedra):
+- Teórico: teoria/ppts-y-clases/CLASE8_23.md (págs. 35-42, Método Implícito de Crank-Nicolson y estabilidad incondicional; Algoritmo de Thomas).
+- Práctico: 1er-parcial/parciales-anteriores/2017 - 2c - Parcial 2 Practica 1.jpg (Ejercicio 1).
+
+Ecuación discreta de Crank-Nicolson:
+  -r * C_{i-1}^{j+1} + 2*(1 + r) * C_i^{j+1} - r * C_{i+1}^{j+1}
+      = r * C_{i-1}^j + 2*(1 - r) * C_i^j + r * C_{i+1}^j
+  donde r = D * dt / dx^2. Se resuelve un sistema tridiagonal en cada paso temporal mediante Thomas.
+
+Comando ejecutado:
+  uv run python "2do-parcial/04-ecuaciones-diferenciales-parciales/parabolicas-crank-nicolson/python/crank_nicolson.py" --dt 100
+
+Resultados observados (dx = 10 cm, dt = 100 s, r = 0.1960 para D = 0.196):
+a) Extremos fijos C = 1 (Dirichlet constante):
+   t_ant = 3600 s (C = 0.494591) -> t_post = 3700 s (C = 0.504075).
+   Referencia SciPy (solve_ivp): t = 3672.32 s.
+b) Extremos variables C(0,t) = C(100,t) = exp(-t/10000) (Dirichlet dependiente del tiempo):
+   t_ant = 4600 s (C = 0.498798) -> t_post = 4700 s (C = 0.502739).
+   Referencia SciPy (solve_ivp): t = 4605.25 s.
+c) Difusividad variable D(C) = 0.2 - 0.02*C:
+   r_i^j = D(C_i^j)*dt/dx^2 deja de ser constante (r_init ≈ 0.1931).
+   t_ant = 3700 s (C = 0.496790) -> t_post = 3800 s (C = 0.505866).
+   Referencia SciPy (solve_ivp): t = 3755.77 s.
+   Consideraciones:
+   - En Explícito, hay que acotar dt usando D_max (D(0.2)=0.196 o D(0)=0.2) para que r <= 0.5 se cumpla en todos los nodos.
+   - En Crank-Nicolson, sigue siendo incondicionalmente estable para cualquier dt, pero la matriz tridiagonal cambia en cada paso de tiempo y debe rearmarse con D(C_i^j).
+   Prueba adicional de estabilidad incondicional: con dt = 500 s (r = 0.98 > 0.5), Crank-Nicolson sigue estable y da t_post = 4000 s en a).
+
+Gráfico generado:
+- evolucion_crank_nicolson.png

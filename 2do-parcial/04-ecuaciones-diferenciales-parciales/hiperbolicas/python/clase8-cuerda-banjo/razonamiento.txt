@@ -1,0 +1,26 @@
+Fuentes utilizadas (material de cátedra):
+- Teórico: teoria/ppts-y-clases/CLASE8_23.md (págs. 45-56, EDDP Hiperbólicas y ejemplo de cuerda de banjo).
+- Práctico: 2do-parcial/parciales-anteriores/grupo 5 c4.md (Pregunta 2a) y GRUPO 2 (C4)_ Revisión del intento.md (Pregunta 4).
+
+Fundamento conceptual:
+- Ecuación de onda: d^2u/dt^2 = c^2 * d^2u/dx^2, con c = sqrt(T*g / w).
+- Al discretizar ambas derivadas segundas con diferencias centradas, aparecen dos niveles temporales previos (j y j-1):
+    u_i^{j+1} = u_{i+1}^j + u_{i-1}^j - u_i^{j-1}   (tomando r = c*dt/dx = 1).
+- Primer paso (j=1): como no existe u_i^{-1}, se usa la velocidad inicial v(x) = du/dt(x,0) discretizada centrada:
+    (u_i^1 - u_i^{-1}) / (2*dt) = v_i  =>  u_i^{-1} = u_i^1 - 2*v_i*dt
+  Reemplazando en la ecuación general para j=0:
+    u_i^1 = (u_{i+1}^0 + u_{i-1}^0)/2 + v_i*dt   (si parte del reposo, v_i = 0).
+- Estabilidad (Courant): r = c*dt/dx <= 1 (dt <= dx/c). Si r > 1, la onda real avanza más de una celda por paso y el esquema se vuelve inestable.
+
+Comando ejecutado:
+  uv run python "2do-parcial/04-ecuaciones-diferenciales-parciales/hiperbolicas/python/hiperbolica_onda.py"
+
+Resultados y validación:
+- c = 56000.00 cm/s (560 m/s), dx = 10 cm, r = 1 => dt = dx/c = 1.785714e-04 s (0.1786 ms).
+- Las primeras 7 iteraciones coinciden exactamente con la tabla de CLASE8_23.md (pág. 56).
+- Ciclo completo en 16 pasos: Período = 2.857143e-03 s, Frecuencia = 350.00 Hz.
+- Validación analítica (T = 2*L/c, f = c/(2*L)): Período = 2.857143e-03 s, Frecuencia = 350.00 Hz (exacto).
+
+Gráficos generados:
+- perfiles_cuerda_onda.png
+- oscilacion_nodo_20cm.png

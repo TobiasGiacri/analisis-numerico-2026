@@ -1,0 +1,21 @@
+a) Método de Newton desde X0 = [1, 1, 1] con tolerancia ||X_k - X_{k-1}||_M < 10^-5:
+   Solución obtenida en 6 iteraciones:
+       X_6 = [ 0.4407629 ]
+             [ 0.8660254 ]
+             [ 0.2360680 ]
+
+   Estimación de error absoluto (||X_k - X_{k-1}||_M) y relativo (||X_k - X_{k-1}||_M / ||X_k||_M) en las últimas 3 iteraciones:
+   - Iteración 4: err_abs ≈ 6.516e-03, err_rel ≈ 7.524e-03
+   - Iteración 5: err_abs ≈ 4.816e-05, err_rel ≈ 5.561e-05
+   - Iteración 6: err_abs ≈ 2.631e-09, err_rel ≈ 3.038e-09
+
+b) Método de Punto Fijo Sistemático desde X0 = [1, 1, 1]:
+   Con Lambda = [J(X0)]^(-1), converge en 19 iteraciones a:
+       X_19 = [ 0.4407710 ]
+              [ 0.8660254 ]
+              [ 0.2360680 ]
+   con ||X_19 - X_18||_M = 6.370e-06 < 10^-5.
+
+c) Diferencias de implementación:
+   - Punto Fijo Sistemático evalúa e invierte el Jacobiano J(X0) una única vez antes del ciclo, y dentro del ciclo solo realiza el producto matriz-vector X_{k+1} = X_k - Lambda * F(X_k) (convergencia lineal).
+   - Newton evalúa el Jacobiano J(X_k) y resuelve el sistema lineal J(X_k) * DeltaX_k = F(X_k) en cada iteración (sin invertir explícitamente J), logrando convergencia cuadrática (6 iteraciones frente a 19) a costa de mayor trabajo por paso.

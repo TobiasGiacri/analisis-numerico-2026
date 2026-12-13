@@ -1,0 +1,13 @@
+Fuente: 2do-parcial/parciales-anteriores/GRUPO 2 (C4)_ Revisión del intento.md (Pregunta 5, págs. 4-6, 1er Cuatrimestre 2021).
+
+Enunciado:
+Una barra de aluminio de 4 m es calentada en un horno hasta obtener una distribución inicial de temperaturas:
+    T0(x) = 50*x^2 - 200*x + 250
+
+Considere que la ecuación diferencial que modela la difusión de la temperatura para el aluminio es (en m y s):
+    k * d^2T/dx^2 - c * rho * dT/dt = 0
+    con c = 907, rho = 2700, k = 217
+
+a) Plantee una ecuación de discretización de la ecuación a derivadas parciales considerando una aproximación con dx = 0.50 m, obtenga un valor de dt adecuado y obtenga el tiempo en el cual la temperatura del nodo central (x = 2 m) es mayor a 200 °C.
+b) Qué modificaciones deberá hacer a la ecuación si debe utilizar dt = 100 s y dx = 0.25 m. Reescriba la ecuación y calcule nuevamente el tiempo en el cual la temperatura del nodo x = 2 m es mayor a 200 °C.
+c) Si el extremo x = 4 m, en lugar de ser un valor fijo fuera una función T = 250 - t/1000, cuánto tarda el nodo central x = 2 m en llegar a 200 °C. Indique método utilizado, tiempo y temperatura anterior y posterior.

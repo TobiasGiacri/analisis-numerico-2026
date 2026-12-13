@@ -1,0 +1,16 @@
+1) Discretización de Laplace para dx y dy distintos:
+       (T_{i+1,j} - 2*T_{i,j} + T_{i-1,j}) / dx^2 + (T_{i,j+1} - 2*T_{i,j} + T_{i,j-1}) / dy^2 = 0
+   Conviene utilizarla cuando las dimensiones de la placa o la geometría del dominio requieren diferente resolución espacial en x y en y (por ejemplo, geometrías alargadas o complejas donde dx = dy no ajusta a los bordes).
+
+2) Distribución estacionaria en la placa 9 x 6 (dx = dy = 1, 28 nodos interiores):
+   Con T_{i,j} = (1/4)*(T_{i+1,j} + T_{i-1,j} + T_{i,j+1} + T_{i,j-1}), el sistema lineal 28 x 28 da:
+   [ 256.0000, 240.0625, 224.1250, 208.1875, 192.2500, 176.3125, 160.3750, 144.4375, 1.0000 ]
+   [ 256.0000, 226.2896, 199.8988, 177.1786, 156.7507, 136.3469, 112.1954,  75.6493, 1.0000 ]
+   [ 256.0000, 209.1972, 172.0018, 143.8775, 121.2272, 100.1289,  76.4106,  44.9641, 1.0000 ]
+   [ 256.0000, 182.4973, 135.0339, 105.1022,  84.1517,  66.5309,  48.3540,  26.7967, 1.0000 ]
+   [ 256.0000, 129.7579,  80.5344,  57.3458,  43.7466,  33.4888,  23.6779,  12.8686, 1.0000 ]
+   [ 256.0000,   0.0000,   0.0000,   0.0000,   0.0000,   0.0000,   0.0000,   0.0000, 1.0000 ]
+
+   Comparación iterativa (criterio max |T^{nuevo} - T^{viejo}| <= 10^-6):
+   - Liebmann (omega = 1.0): converge en 62 iteraciones.
+   - Sobrerrelajación SOR (omega = 1.35): converge en 20 iteraciones (3 veces más rápido).

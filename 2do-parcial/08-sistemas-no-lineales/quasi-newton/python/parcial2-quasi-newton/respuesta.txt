@@ -1,0 +1,14 @@
+1) Verdadero / Falso:
+   - Primera afirmación: FALSO. Al despreciar las derivadas cruzadas fuera de la diagonal del Jacobiano, Newton Modificado realiza menos operaciones por paso (cocientes simples sin resolver un sistema lineal), pero pierde la convergencia cuadrática de Newton y requiere por lo general más iteraciones para alcanzar la misma exactitud.
+   - Segunda afirmación: FALSO. Ningún método de sistemas no lineales requiere que el Jacobiano sea singular; por el contrario, Punto Fijo Sistemático y Newton exigen Jacobiano no singular (det(J) != 0) y Newton Modificado exige que sus derivadas diagonales df_i/dx_i sean no nulas.
+
+2) Aplicación de Newton Modificado:
+   Esquema iterativo:
+       x_{k+1} = x_k - (x_k^2/4 + y_k^2/9 - 1) / (x_k / 2)
+       y_{k+1} = y_k - (y_k - e^(-x_k)) / 1
+
+   - Con X0 = (0, 0): falla en la primera iteración porque df/dx(0, 0) = 0 (división por cero).
+   - Con X0 = (1, 0) y tolerancia ||X_{k+1} - X_k||_M <= 10^-6: converge en 7 iteraciones a:
+       X_7 = [ 1.9979556 ]
+             [ 0.1356122 ]
+     (mientras que Newton completo converge en 5 iteraciones).

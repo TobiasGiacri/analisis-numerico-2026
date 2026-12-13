@@ -1,0 +1,7 @@
+Fuentes:
+- 2do-parcial/parciales-anteriores/grupo 5 c4.md (Pregunta 2a, pág. 4) y GRUPO 2 (C4)_ Revisión del intento.md (Pregunta 4, pág. 3).
+- teoria/ppts-y-clases/CLASE8_23.md (págs. 54-56, ejemplo práctico de la cuerda).
+
+Enunciado:
+1. (Parcial) Explique con detalle cómo se calcula el primer paso de tiempo en una EDDP hiperbólica y qué condición de estabilidad debe cumplir dt.
+2. (Práctica) Una cuerda de banjo de 80 cm de largo y 1.0 g de masa es traccionada con una fuerza F = 40 kgf. Se tira de la cuerda 0.6 cm a 20 cm de un extremo y se suelta desde el reposo. Calcule los desplazamientos con dx = 10 cm, el período de un ciclo completo y la frecuencia de vibración.

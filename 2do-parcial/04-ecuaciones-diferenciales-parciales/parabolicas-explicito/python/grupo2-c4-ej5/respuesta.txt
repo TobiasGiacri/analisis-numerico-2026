@@ -1,0 +1,17 @@
+a) Discretizando dT/dt hacia adelante O(dt) y d^2T/dx^2 centrada O(dx^2), con r = k*dt / (c*rho*dx^2):
+       T_i^{n+1} = r * (T_{i+1}^n + T_{i-1}^n) + (1 - 2*r) * T_i^n
+   Condiciones iniciales y de borde: T(0, t) = T0(0) = 250 °C, T(4, t) = T0(4) = 250 °C.
+   Para dx = 0.50 m, la condición de estabilidad r <= 0.5 exige dt <= 1410.66 s.
+   - Eligiendo dt = 1399 s (r = 0.4959 <= 0.5), T(2 m) supera 200 °C en t = 26581 s (T = 203.50 °C).
+   - Con r = 1/6 (dt = 470.22 s, menor error de truncamiento), supera 200 °C en t = 26332.3 s (T = 201.06 °C).
+
+b) Con dx = 0.25 m y dt = 100 s se obtiene r = 0.14178 <= 0.5 (método explícito sigue siendo estable).
+   Como r != 0.5, no se anula el término central y debe usarse la ecuación completa:
+       T_i^{n+1} = 0.14178 * (T_{i+1}^n + T_{i-1}^n) + 0.71644 * T_i^n
+   El nodo x = 2 m supera los 200 °C en t = 26000 s con T(2) = 200.13 °C.
+
+c) Método utilizado: Explícito (con dx = 0.25 m, dt = 100 s, r = 0.14178), modificando la condición de frontera derecha de fija (250 °C) a dependiente del tiempo T(4, t) = 250 - t/1000.
+   El nodo x = 2 m supera 200 °C en t = 28000 s, con:
+   - T(1.75) = 202.08 °C (nodo anterior)
+   - T(2.00) = 200.06 °C (nodo central)
+   - T(2.25) = 199.50 °C (nodo posterior)

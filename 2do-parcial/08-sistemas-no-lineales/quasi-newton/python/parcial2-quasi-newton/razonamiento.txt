@@ -1,0 +1,28 @@
+Fuentes utilizadas (material de cátedra):
+- Teórico: teoria/ppts-y-clases/CLASE13_23.md (págs. 46-49, Método de Newton Modificado / Quasi-Newton).
+- Práctico: 2do-parcial/parciales-anteriores/Parcial_2.md (págs. 11-12), Parcial_2.pdf (págs. 16-17) y 2do-parcial/08-sistemas-no-lineales/quasi-newton/Sistema de Ec  Quasi Newton 2012/qn.f90.
+
+Análisis teórico-práctico:
+1) Verdadero / Falso:
+   - Afirmación 1: FALSO. Newton Modificado desprecia las derivadas cruzadas fuera de la diagonal principal del Jacobiano. Reduce operaciones por iteración (cocientes simples en vez de resolver un sistema lineal), pero converge más lentamente que Newton y necesita por lo general MÁS iteraciones para igual exactitud.
+   - Afirmación 2: FALSO. Ningún método de sistemas no lineales requiere Jacobiano singular. Punto Fijo Sistemático y Newton requieren Jacobiano NO singular (det != 0), y Newton Modificado requiere derivadas diagonales df_i/dx_i != 0. (Thomas es para sistemas lineales tridiagonales, también con matriz no singular).
+
+2) Sistema con Newton Modificado:
+   x_{k+1} = x_k - f(x_k, y_k) / (x_k/2)
+   y_{k+1} = y_k - g(x_k, y_k) / 1
+   Criterio de corte de cátedra (pág. 48): error = ||DV||_M <= tol.
+
+Comando ejecutado:
+  uv run python "2do-parcial/08-sistemas-no-lineales/quasi-newton/python/newton_modificado.py" --x0 1 0 --tol 1e-6
+
+Resultados observados:
+- Trampa X0 = (0, 0): diag(J) = [0, 1] -> división por cero en df/dx = x/2 = 0.
+- X0 = (1, 0), tol = 1e-6:
+  * Newton Modificado: converge en 7 iteraciones a (1.9979556, 0.1356122), ||dX||_M = 8.345e-07, ||F||_M = 8.381e-08.
+  * Newton completo: converge en 5 iteraciones a (1.9979555, 0.1356123), ||dX||_M = 2.110e-07.
+- Validación SciPy (scipy.optimize.root, method="hybr", tol=1e-12):
+  (1.9979555458, 0.1356122531), ||F||_M = 2.776e-17. Coincidencia total.
+
+Gráficos generados:
+- trayectorias_newton_modificado.png
+- convergencia_qn_vs_newton.png

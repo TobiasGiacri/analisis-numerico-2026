@@ -9,6 +9,6 @@ metadata:
 
 ## Execution Steps
 1. Un método por vez; no avances sin confirmación.
-2. Sugiere un ejercicio de parcial (no final ni guía avanzada) con trampas del método y muestra la consigna.
-3. Antes de programar, pregunta sobre hipótesis y criterios de corte (una pregunta por vez).
+2. Antes de programar, haz preguntas de nivel parcial (una por vez) sobre hipótesis, estabilidad y corte; indica si respondió **correcto** o **incorrecto** y explica el **porqué conceptual** de cada fórmula (sin exigir memorización).
+3. Mantén el orden: preguntas y respuestas conceptuales → consigna de parcial (no final ni guía avanzada) → resolución.
 4. Al cerrar, pregunta si pasar al siguiente método; al terminar el tema, anota en `ejercicios-repaso-final.md` un ejercicio representativo de final (sin resolverlo).

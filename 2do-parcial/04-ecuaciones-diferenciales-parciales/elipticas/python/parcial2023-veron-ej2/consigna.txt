@@ -1,0 +1,7 @@
+Fuentes:
+- 2do-parcial/parciales-anteriores/grupo 5 c4.md (Pregunta 2b, pág. 4).
+- 2do-parcial/parciales-anteriores/Ejercicio 2 Veron.txt y Ejercicio 2.png (Parcial 2023).
+
+Enunciado:
+1. Discretice la ecuación elíptica d^2T/dx^2 + d^2T/dy^2 = 0 considerando que dx y dy pueden ser diferentes. En qué casos conviene utilizar dicha discretización?
+2. Obtenga la distribución estacionaria de temperaturas en una placa rectangular de 9 x 6 nodos (dx = dy = 1) con condiciones de contorno: borde izquierdo = 256, borde derecho = 1, borde inferior = 0 y borde superior T_i = 256 - 15.9375*i (i = 0..7, T_8 = 1). Resuelva planteando el sistema lineal y compare con el método iterativo de Liebmann / Sobrerrelajación (SOR).

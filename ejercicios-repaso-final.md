@@ -20,3 +20,19 @@ Lista de ejercicios seleccionados (resueltos por cátedra o de parciales/guías 
 - **Parcial SEL (Jacobi por residuo vs diferencia, y Gauss-Seidel)**
   - **Fuente:** `1er-parcial/parciales-anteriores/Ejercicio Resuelto de Parcial- SEL-V2.md` (incisos **d, e, f**) — Ing. Ezequiel Ayarzabal (UNMdP).
   - **Qué evalúa:** reordenamiento/pivoteo previo obligatorio para evitar ceros/valores chicos en la diagonal y lograr convergencia, diferencia entre cortar por residuo (`|r| < 5e-4`) vs cortar por diferencia (`|X_i - X_{i-1}| < 5e-4`), evolución del residuo con Gauss-Seidel y comparación con SOR (`ω`).
+
+---
+
+## 3. Sistemas de Ecuaciones No Lineales (Punto Fijo Sistemático, Newton, Newton Modificado / Quasi-Newton)
+
+- **Final — Sistemas No Lineales: $\Phi(X)$, elección de $X_0$ y Verdadero/Falso conceptuales**
+  - **Fuente:** `finales/Ejercicios de Final resueltos.md` (preguntas **7, 12, 13** y ejercicio **10**; también en `finales/Ejercicios de Final resueltos.pdf`), con resolución incluida en el mismo archivo.
+  - **Qué evalúa:** construcción de $\Phi(X) = X - \Lambda F(X)$ con $\Lambda = [F'(X_0)]^{-1}$, condición de no singularidad de $F'(X_0)$ ($\det(F'(X_0)) \neq 0$), cercanía a la raíz elegida, y comparación teórica de convergencia/iteraciones entre Punto Fijo Sistemático, Newton y Newton Modificado (Quasi-Newton).
+
+---
+
+## 4. Ecuaciones Diferenciales en Derivadas Parciales (Explícito, Crank-Nicolson, Elípticas, Hiperbólicas)
+
+- **Final — EDDP Parabólica 3D: estabilidad ($r \le 1/6$) y comparación Explícito vs. Implícito**
+  - **Fuente:** `finales/Ejercicios de Final resueltos.md` (líneas **177–280**; también en `finales/Ejercicios de Final resueltos.pdf`), con resolución incluida en el mismo archivo.
+  - **Qué evalúa:** extensión de la discretización por diferencias finitas a 3D ($\Delta x = \Delta y = \Delta z = h$), condición de estabilidad y simplificación en 3D ($r \le 1/6$), y comparación de orden de error, estabilidad y costo computacional entre método explícito ($O(\Delta t, h^2)$) e implícito / Crank-Nicolson ($O(\Delta t^2, h^2)$).
