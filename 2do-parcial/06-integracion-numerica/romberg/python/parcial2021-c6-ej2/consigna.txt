@@ -1,0 +1,7 @@
+Origen: 2do-parcial/parciales-anteriores/grupo 4 c6.md — Pregunta 2 (26/9/2021, extendida a Romberg)
+
+Enunciado:
+Integre la siguiente función entre los límites a = -1 y b = 1 usando el Método de Romberg (5 niveles, N = 1, 2, 4, 8, 16, 32):
+  I = integral_{-1}^{1} (1 / sqrt(2*pi)) * e^(-x^2 / 2) dx
+
+Construya la tabla de extrapolación de Richardson R[i, j] y compare la convergencia frente a Trapecios Compuestos.

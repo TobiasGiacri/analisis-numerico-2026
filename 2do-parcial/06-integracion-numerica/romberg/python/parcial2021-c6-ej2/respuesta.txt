@@ -1,0 +1,9 @@
+Aplicando el Metodo de Romberg (Trapecios Compuestos con N = 1, 2, 4, 8, 16, 32 subintervalos mas extrapolacion de Richardson):
+- Nivel 0 (N = 1):  R[0,0] = 0.4839414490
+- Nivel 1 (N = 2):  R[1,1] = 0.6932368569
+- Nivel 2 (N = 4):  R[2,2] = 0.6823795205
+- Nivel 3 (N = 8):  R[3,3] = 0.6826927277
+- Nivel 4 (N = 16): R[4,4] = 0.6826894813
+- Nivel 5 (N = 32): R[5,5] = 0.682689492148
+
+Resultado final: I = 0.682689492148 (error absoluto 1.10e-11 frente al valor exacto 0.682689492137). Con los mismos 33 puntos, Trapecios sin extrapolacion alcanza apenas 0.6825319386 (error 1.58e-4).

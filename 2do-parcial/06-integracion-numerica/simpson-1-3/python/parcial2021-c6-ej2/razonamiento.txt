@@ -1,0 +1,20 @@
+Resolución: Parcial 2021 GRUPO 4 (C6), Pregunta 2 (incisos 2 y 3 — 1/3 de Simpson Compuesto)
+Script base: 2do-parcial/06-integracion-numerica/simpson-1-3/python/simpson_13.py (simpson_13_funcion)
+Gráfico generado: 2do-parcial/06-integracion-numerica/simpson-1-3/python/parcial2021-c6-ej2/simpson13_parcial2021.png
+
+Resultados numéricos (float64, validado contra scipy.integrate.simpson y quad):
+- n = 6 (par, requisito cumplido), h = 1/3 = 0.333333:
+  * I_simpson_1/3 = 0.68275861 (coincide exacto con scipy.integrate.simpson)
+  * I_trapecios   = 0.67819182
+  * I_exacto (scipy.integrate.quad) = 0.68268949
+- Errores respecto al exacto:
+  * 1/3 de Simpson: error abs = 6.912e-05 (0.0101%) — orden O(h^4)
+  * Trapecios:      error abs = 4.498e-03 (0.6588%) — orden O(h^2)
+- Diferencia entre métodos (inciso 3):
+  * Diferencia absoluta = |0.68275861 - 0.67819182| = 0.00456679
+  * Diferencia relativa = 0.6689%
+  * Para obtener una diferencia menor se debe aumentar la cantidad de subintervalos n (reducir el paso h), de modo que ambos métodos converjan al valor exacto.
+
+Citas de cátedra:
+- Teoría: teoria/ppts-y-clases/CLASE11_23.md (págs. 19-28: 1/3 de Simpson Compuesto, n par y error O(h^4)).
+- Práctica: 2do-parcial/parciales-anteriores/grupo 4 c6.md (Pregunta 2, pág. 2).

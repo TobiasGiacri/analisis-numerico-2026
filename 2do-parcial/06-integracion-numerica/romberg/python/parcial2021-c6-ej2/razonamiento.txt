@@ -1,0 +1,16 @@
+Resolución: Parcial 2021 GRUPO 4 (C6), Pregunta 2 — Método de Romberg
+Script base: 2do-parcial/06-integracion-numerica/romberg/python/romberg.py (romberg_funcion)
+Gráfico generado: 2do-parcial/06-integracion-numerica/romberg/python/parcial2021-c6-ej2/romberg_parcial2021.png
+
+Resultados numéricos (max_levels = 5, N = 1..32):
+- R[0, 0] (N= 1): 0.4839414490
+- R[1, 1] (N= 2): 0.6932368569  (desde Trapecios 0.6409130049)
+- R[2, 2] (N= 4): 0.6823795205  (desde Trapecios 0.6725218292)
+- R[3, 3] (N= 8): 0.6826927277  (desde Trapecios 0.6801636891)
+- R[4, 4] (N=16): 0.6826894813  (desde Trapecios 0.6820590315)
+- R[5, 5] (N=32): 0.682689492148 (desde Trapecios 0.6825319386)
+- Valor exacto (quad): 0.682689492137 -> Error absoluto de Romberg = 1.10e-11 (vs ~1.58e-4 de Trapecios con los mismos 33 puntos).
+
+Citas de cátedra:
+- Teoría: teoria/ppts-y-clases/CLASE11_23.md (págs. 36-45: Método de Romberg, Trapecios + Extrapolación de Richardson).
+- Práctica: 2do-parcial/parciales-anteriores/grupo 4 c6.md (Pregunta 2, pág. 2).

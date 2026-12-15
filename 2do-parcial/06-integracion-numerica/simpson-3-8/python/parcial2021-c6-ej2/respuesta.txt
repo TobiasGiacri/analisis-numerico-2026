@@ -1,0 +1,4 @@
+Con a = -1, b = 1 y n = 6 subintervalos (multiplo de 3, h = 1/3 = 0.333333), aplicando 3/8 de Simpson Compuesto en 2 bloques cubicos:
+I_simpson_3/8 = (3*h/8) * (f(x_0) + 3*f(x_1) + 3*f(x_2) + 2*f(x_3) + 3*f(x_4) + 3*f(x_5) + f(x_6)) = 0.68285168.
+
+El error respecto al valor exacto (0.68268949) es 1.62e-4. Tiene el mismo orden O(h^4) que 1/3 de Simpson (0.68275861, error 6.91e-5), aunque con constante de error levemente mayor.

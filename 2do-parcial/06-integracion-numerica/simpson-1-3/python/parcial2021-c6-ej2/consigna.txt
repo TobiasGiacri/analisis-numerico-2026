@@ -1,0 +1,8 @@
+Origen: 2do-parcial/parciales-anteriores/grupo 4 c6.md — Pregunta 2 (26/9/2021)
+
+Enunciado:
+Integre la siguiente función entre los límites a = -1 y b = 1, utilizando 6 intervalos:
+  I = integral_{-1}^{1} (1 / sqrt(2*pi)) * e^(-x^2 / 2) dx
+
+2. Resuelva por el método de 1/3 de Simpson.
+3. Calcule la diferencia entre los resultados (Trapecios vs 1/3 de Simpson), compare y enuncie las conclusiones que obtiene. ¿Qué haría para obtener una diferencia menor?

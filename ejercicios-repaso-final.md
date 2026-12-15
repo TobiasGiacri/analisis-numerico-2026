@@ -44,3 +44,11 @@ Lista de ejercicios seleccionados (resueltos por cátedra o de parciales/guías 
 - **Final — Splines Cúbicos (frontera mixta), Mínimos Cuadrados vs. Interpolación y Lagrange**
   - **Fuente:** `finales/Ejercicios de Final resueltos.md` (V/F **6, 8, 14** y preguntas **4** y **8**, líneas **47–90, 167–195, 313–318**; también en `finales/Ejercicios de Final resueltos.pdf`), con resolución incluida en el mismo archivo.
   - **Qué evalúa:** diferencia entre aproximación (Mínimos Cuadrados) e interpolación (Lagrange/Splines), criterio de selección de grado por varianza al cuadrado $\sigma^2(n)$ vs. RMS mínimo, condiciones de continuidad $C^2$ y frontera mixta (sujeta + libre) en Splines Cúbicos, y comparación de costo computacional y suavidad entre Spline y Lagrange.
+
+---
+
+## 6. Integración Numérica (Trapecios, 1/3 y 3/8 de Simpson, Romberg)
+
+- **Final — Newton-Cotes cerradas vs. Romberg (orden de error y restricciones de subintervalos)**
+  - **Fuente:** `finales/Ejercicios de Final resueltos.md` (pregunta **13**, líneas **423–426**, y V/F de Romberg/Simpson en `2do-parcial/parciales-anteriores/grupo 4 c6.md`, Pregunta 1).
+  - **Qué evalúa:** fundamento teórico de las fórmulas cerradas de Newton-Cotes ($n=1, 2, 3$ y por qué no grados mayores), igualdad de orden $O(h^4)$ entre 1/3 y 3/8 de Simpson, requisitos sobre $N$ ($N$ par vs. múltiplo de 3) y cómo Romberg combina Trapecios + Extrapolación de Richardson.
