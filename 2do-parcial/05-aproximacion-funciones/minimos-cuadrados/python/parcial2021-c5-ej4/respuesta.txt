@@ -1,0 +1,13 @@
+b) Polinomio de minimos cuadrados de grado 4:
+p(x) = a_0 + a_1*x + a_2*x^2 + a_3*x^3 + a_4*x^4
+
+Coeficientes:
+a_0 = 125.544778
+a_1 = 1028.717150
+a_2 = -1780.048904
+a_3 = 936.101217
+a_4 = -150.460610
+
+Error medio cuadratico: RMS = 23.3275, varianza al cuadrado sigma^2(4) = 1904.5996.
+
+c) Se selecciono el polinomio de grado 4 analizando el grafico junto con la caida del RMS y de la varianza al cuadrado sigma^2(n) = sum(e_k^2)/(M - n - 1). Los grados 1, 2 y 3 presentan errores muy altos (RMS entre 65.39 y 76.18) porque no logran seguir los cambios de curvatura de la senal senoidal. A partir de grado 4 el error desciende bruscamente manteniendo 2 grados de libertad y mejor condicionamiento que grado 5 (donde M - n - 1 = 1 y cond(A) sube dos ordenes de magnitud). No se utilizo grado 6 porque, al ser n = M - 1, degenera en el polinomio interpolante unico (residuos nulos, M - n - 1 = 0) en lugar de una aproximacion por minimos cuadrados.

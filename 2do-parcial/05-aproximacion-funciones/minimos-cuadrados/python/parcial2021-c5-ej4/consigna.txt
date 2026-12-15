@@ -1,0 +1,15 @@
+Origen: 2do-parcial/parciales-anteriores/GRUPO 2 (C5)_ Revisión del intento.md — Pregunta 4 (6/7/2021)
+
+Enunciado:
+Una señal eléctrica (senoidal) presenta los siguientes datos:
+  x = 0.10,  y = 224.3280
+  x = 0.40,  y = 277.1652
+  x = 1.00,  y = 201.1680
+  x = 1.50,  y =  33.3705
+  x = 2.00,  y = 138.0870
+  x = 2.30,  y = 266.7660
+  x = 3.10,  y = 198.6675
+
+Obtenga (foco en Mínimos Cuadrados):
+b) Una aproximación por mínimos cuadrados, grafique el resultado y transcriba los coeficientes.
+c) Explique cómo seleccionó el polinomio obtenido en b), e indique muy brevemente el motivo por el que no utilizó otros polinomios.

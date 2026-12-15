@@ -1,0 +1,14 @@
+Origen: 2do-parcial/05-aproximacion-funciones/lagrange/Ej3 Guía 6 Lagrange_vc.md (Guía 6, Ejercicio 3 — resuelto por Ayte. Alumno Joaquín P. Cruces, 2020)
+
+Enunciado:
+Dada la siguiente tabla de valores:
+  i = 0: x_0 = 0.00, f(x_0) = 0.9162
+  i = 1: x_1 = 0.25, f(x_1) = 0.8109
+  i = 2: x_2 = 0.50, f(x_2) = 0.6931
+  i = 3: x_3 = 0.75, f(x_3) = 0.5596
+  i = 4: x_4 = 1.00, f(x_4) = 0.4055
+
+a) Calcule los coeficientes del polinomio de Lagrange que pase por los puntos i = 1, 2 y 3.
+b) Si la tercera derivada de la función en i = 2 es f'''(0.5) = -0.26, estime el error de interpolación de Lagrange obtenido en x = 0.6.
+c) Calcule los coeficientes de Lagrange usando todos los puntos.
+d) Calcule el valor de p(0.6) con la aproximación obtenida en el inciso c) y compare con el valor hallado en el inciso a).

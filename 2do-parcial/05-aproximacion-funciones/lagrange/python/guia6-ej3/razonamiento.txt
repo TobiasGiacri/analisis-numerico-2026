@@ -1,0 +1,22 @@
+Resolución: Guía 6, Ejercicio 3 — Polinomio de Lagrange
+Script: uv run python 2do-parcial/05-aproximacion-funciones/lagrange/python/lagrange.py
+Gráfico generado: 2do-parcial/05-aproximacion-funciones/lagrange/python/guia6-ej3/lagrange_guia6_ej3.png
+
+Resultados numéricos (float64, validado contra scipy.interpolate.lagrange y resolución de cátedra):
+1) Nodos i = 1, 2, 3 (grado 2):
+   p_2(x) = 0.9130 - 0.3770*x - 0.1256*x^2
+   Max |a - a_scipy| = 1.78e-15
+   p_2(0.6) = 0.6415840000  (resolución ayudante: 0.6415833399; diferencia ~6.6e-7 por redondeo/simple precisión)
+   E_2(0.6) = ((0.6-0.25)*(0.6-0.5)*(0.6-0.75) * (-0.26)) / 3! = 0.0002275000 (ayudante: 0.0002275555)
+
+2) Todos los nodos i = 0..4 (grado 4):
+   p_4(x) = 0.9162 - 0.39876667*x - 0.08686667*x^2 - 0.00693333*x^3 - 0.01813333*x^4
+   Max |a - a_scipy| = 6.66e-15
+   p_4(0.6) = 0.6418203200  (resolución ayudante: 0.64182031)
+
+3) Comparación d):
+   |p_4(0.6) - p_2(0.6)| = 0.00023632, consistente con el error estimado E_2(0.6) = 0.0002275. Al incorporar los 5 nodos, el polinomio de grado 4 reduce el error de interpolación de orden 10^-4 a orden 10^-6.
+
+Citas de cátedra:
+- Teoría: teoria/ppts-y-clases/CLASE9_23.md (págs. 26-28: construcción de L_k(x) y p_n(x); págs. 35-42: fórmula del error de interpolación).
+- Práctica: 2do-parcial/05-aproximacion-funciones/lagrange/Ej3 Guía 6 Lagrange_vc.md (págs. 1-3).

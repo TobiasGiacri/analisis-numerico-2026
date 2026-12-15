@@ -77,7 +77,14 @@ def crank_nicolson(
     sentido_obj: str = "arriba",
     dtype: type[np.floating] = np.float64,
 ) -> ResultadoCN:
-    """Ejecuta Crank-Nicolson con bordes Dirichlet, Neumann o Robin y D constante o D(C)."""
+    """Ejecuta Crank-Nicolson con bordes Dirichlet, Neumann o Robin y D constante o D(C).
+
+    Convenciones de parámetros no obvios:
+    - tipo_izq / tipo_der: "dirichlet" (usa borde_izq/borde_der), "neumann" o "robin".
+    - robin_izq / robin_der: tupla (h_conv, k_cond, t_inf) para condición convectiva.
+    - neumann_izq / neumann_der: derivada dC/dx (0.0 = impermeable/adiabático).
+    - x_obj, c_obj, sentido_obj: corte temprano opcional cuando C(x_obj) > c_obj ("arriba") o < ("abajo").
+    """
     n_nodos = int(round(longitud / dx)) + 1
     x = np.linspace(0.0, longitud, n_nodos, dtype=dtype)
     idx_obj = int(np.argmin(np.abs(x - x_obj))) if x_obj is not None else None

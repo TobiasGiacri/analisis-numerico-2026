@@ -76,7 +76,14 @@ def resolver_explicito(
     sentido_obj: str = "arriba",
     dtype: type[np.floating] = np.float64,
 ) -> ResultadoExplicito:
-    """Ejecuta el método explícito FTCS con bordes Dirichlet, Neumann o Robin."""
+    """Ejecuta el método explícito FTCS con bordes Dirichlet, Neumann o Robin.
+
+    Convenciones de parámetros no obvios:
+    - tipo_izq / tipo_der: "dirichlet" (usa borde_izq/borde_der), "neumann" o "robin".
+    - robin_izq / robin_der: tupla (h_conv, t_inf); k se toma del argumento k de la función.
+    - neumann_izq / neumann_der: flujo dT/dx (0.0 = adiabático).
+    - x_obj, temp_obj, sentido_obj: corte temprano opcional cuando u(x_obj) >= temp_obj ("arriba") o <= ("abajo").
+    """
     n_nodos = int(round(longitud / dx)) + 1
     x = np.linspace(0.0, longitud, n_nodos, dtype=dtype)
     idx_obj = int(np.argmin(np.abs(x - x_obj))) if x_obj is not None else None

@@ -1,0 +1,13 @@
+a) Con los puntos i = 1, 2, 3 (grado 2):
+p_2(x) = 0.9130 - 0.3770*x - 0.1256*x^2
+p_2(0.6) = 0.641584
+
+b) Error estimado en x = 0.6 con f'''(0.5) = -0.26:
+E_2(0.6) = (0.6 - 0.25)*(0.6 - 0.50)*(0.6 - 0.75)*(-0.26)/6 = 0.0002275 (orden 10^-4).
+
+c) Con los 5 puntos i = 0..4 (grado 4):
+p_4(x) = 0.9162 - 0.39876667*x - 0.08686667*x^2 - 0.00693333*x^3 - 0.01813333*x^4
+
+d) Evaluacion en x = 0.6:
+p_4(0.6) = 0.64182032
+Diferencia |p_4(0.6) - p_2(0.6)| = 0.00023632, consistente con la cota E_2(0.6) = 0.0002275; al usar los 5 puntos el error baja al orden 10^-6.

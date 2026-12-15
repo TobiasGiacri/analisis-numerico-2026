@@ -156,7 +156,15 @@ def resolver_liebmann_sor(
     fixed_mask: np.ndarray | None = None,
     bordes: dict[str, tuple[str, float, float]] | None = None,
 ) -> ResultadoEliptica:
-    """Resuelve Laplace/Poisson por Liebmann (omega=1) o SOR (1 < omega < 2), con bordes opcionales."""
+    """Resuelve Laplace/Poisson por Liebmann (omega=1) o SOR (1 < omega < 2).
+
+    Parámetros opcionales:
+    - f_fuente: grilla 2D con el término fuente f(x,y) de u_xx + u_yy = f.
+    - fixed_mask: máscara booleana 2D con nodos interiores fijos (no se actualizan).
+    - bordes: dict con claves "left"|"right"|"top"|"bottom" y tuplas:
+        ("neumann", q, 0.0) con derivada saliente dT/dn = q, o
+        ("robin", h_sobre_k, t_amb) para convección h/k y temperatura ambiente t_amb.
+    """
     t = t_init.copy()
     ny, nx = t.shape
     ax = 1.0 / (dx**2)

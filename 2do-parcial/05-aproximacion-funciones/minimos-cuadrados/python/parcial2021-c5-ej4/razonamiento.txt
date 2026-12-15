@@ -1,0 +1,42 @@
+Resolución: Parcial 2021 GRUPO 2 (C5), Pregunta 4 (incisos b y c — Mínimos Cuadrados)
+Script: uv run python 2do-parcial/05-aproximacion-funciones/minimos-cuadrados/python/minimos_cuadrados.py
+Gráfico generado: 2do-parcial/05-aproximacion-funciones/minimos-cuadrados/python/parcial2021-c5-ej4/minimos_cuadrados_parcial2021.png
+
+Resultados numéricos (Ecuaciones Normales + Cholesky, validado contra numpy.polyfit):
+Grado |       RMS       |   sigma^2(n)    |   cond(A)   | Max |a - a_ref|
+------+-----------------+-----------------+-------------+----------------
+    1 |         76.1821 |       8125.2003 |    1.58e+01 | 1.14e-13
+    2 |         66.3986 |       7715.3476 |    4.36e+02 | 2.27e-13
+    3 |         65.3922 |       9977.6568 |    2.89e+04 | 1.97e-11
+    4 |         23.3275 |       1904.5996 |    2.79e+06 | 8.20e-09
+    5 |         12.3681 |       1070.7842 |    2.50e+08 | 2.21e-07
+    6 |          0.0000 |  N/A (M-n-1=0)  |    4.27e+10 | 7.53e-05
+
+Coeficientes seleccionados (grado 4, p(x) = a_0 + a_1*x + a_2*x^2 + a_3*x^3 + a_4*x^4):
+  a_0 = 125.54477780
+  a_1 = 1028.71715047
+  a_2 = -1780.04890418
+  a_3 = 936.10121657
+  a_4 = -150.46060961
+
+(Referencia grado 5: a_0 = 190.21048827, a_1 = 332.21714030, a_2 = -54.69243175, a_3 = -658.26004194, a_4 = 460.14106654, a_5 = -81.66849799)
+
+Conclusiones:
+1. Los grados 1, 2 y 3 tienen RMS muy altos (~65 a 76) porque no tienen suficientes cambios de curvatura para seguir la forma senoidal (dos extremos locales en [0.1, 3.1]).
+2. En grado 4 el RMS cae bruscamente de 65.39 a 23.33 y sigma^2(n) baja de 9977.66 a 1904.60, conservando 2 grados de libertad (M - n - 1 = 2) y un número de condición razonable (2.79e6 frente a 2.50e8 en grado 5).
+3. El grado 6 (n = M - 1) no es válido como aproximación por mínimos cuadrados porque degenera en el polinomio interpolante único (RMS = 0, M - n - 1 = 0), tal como se remarca en la corrección del parcial.
+4. La resolución por ecuaciones normales + Cholesky coincide con numpy.polyfit (QR/SVD) hasta ~1e-8 en grado 4.
+
+Citas de cátedra:
+- Teoría: teoria/ppts-y-clases/CLASE10_23.md (págs. 37-48, 57-58: criterio de mínimos cuadrados, ecuaciones normales, factorización de Cholesky DPPSV, RMS y varianza al cuadrado sigma^2(n)).
+- Práctica: 2do-parcial/parciales-anteriores/GRUPO 2 (C5)_ Revisión del intento.md (Pregunta 4, págs. 3-4) y 2do-parcial/05-aproximacion-funciones/minimos-cuadrados/CuadMin.f90.
+
+---
+Preguntas y respuestas de la sesión:
+- P: ¿Qué es el RMS, qué significa "grados 1-3 no capturan la curvatura senoidal (RMS ~ 65-76)", y cómo se supo (por cálculo o por pista)?
+- R: RMS (Error Medio Cuadrático) = sqrt(sum((y_k - p(x_k))^2) / M). Mide el error típico en las mismas unidades que y; como y va de 33 a 277, un RMS de 65-76 implica un error promedio enorme respecto a la señal. Se determinó por ambas vías: (1) el script barrió todos los grados 1..6 y mostró la caída abrupta recién en grado 4 (RMS de 65.39 a 23.33); (2) conceptualmente, los datos suben (277), bajan (33), vuelven a subir (266) y bajan (198), es decir, muestran 3 extremos locales. Un polinomio de grado n tiene a lo sumo n-1 extremos, por lo que grados 1 (0), 2 (1) y 3 (2) no tienen suficiente flexibilidad geométrica; recién grado 4 admite 3 extremos locales.
+- P: ¿El RMS es cuánto varían los datos que te dan, y después se elige el grado con el RMS más bajo?
+- R: No exactamente. Cuánto varían los datos entre sí (respecto a su media) es el desvío estándar de los datos; el RMS mide la distancia promedio entre los datos y el polinomio p(x) de ese grado: sqrt(sum((y_k - p(x_k))^2)/M). Además, NO hay que elegir ciegamente el RMS más bajo, porque el RMS siempre baja al subir el grado hasta hacerse 0 en n = M - 1 (polinomio interpolante, que copia ruido y malcondiciona el sistema). Por eso se usa el gráfico junto con la varianza al cuadrado sigma^2(n) = sum(e_k^2)/(M - n - 1), que penaliza perder grados de libertad.
+- P: ¿Y por qué no el grado 5 si tiene RMS más bajo (12.37) y no es 0?
+- R: Grado 5 también sería defendible usando sigma^2(5) = 1070.78 < sigma^2(4) = 1904.60. Sin embargo, con M = 7 puntos, grado 5 usa 6 coeficientes dejando un solo grado de libertad (M - n - 1 = 1), queda muy cerca de sobreajustar/interpolar y empeora el condicionamiento en dos órdenes de magnitud (cond(A) = 2.50e8 vs 2.79e6). El salto principal de error se da al pasar de grado 3 a grado 4 (RMS: 65.39 -> 23.33), que ya captura los 3 extremos de la señal.
+
