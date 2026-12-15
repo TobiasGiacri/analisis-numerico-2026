@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-StopCriterion = Literal["diff", "rel_diff", "residuo"]
+StopCriterion = Literal["diff", "rel_diff", "rel_comp", "residuo"]
 
 
 @dataclass
@@ -48,6 +48,24 @@ def jacobi_spectral_radius(A: np.ndarray) -> float:
     return float(np.max(np.abs(eigvals)))
 
 
+def pivot_nonzero_diagonal(A: np.ndarray, b: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Reordena filas (pivoteo parcial) para evitar ceros en la diagonal y favorecer dominancia."""
+    A_p = A.copy()
+    b_p = b.copy()
+    n = len(b_p)
+    for i in range(n):
+        if A_p[i, i] == 0:
+            candidates = [r for r in range(i + 1, n) if A_p[r, i] != 0]
+            if not candidates:
+                candidates = [r for r in range(n) if A_p[r, i] != 0 and A_p[i, r] != 0]
+            if not candidates:
+                raise ValueError(f"No hay fila válida para pivotear en la columna {i}.")
+            best = max(candidates, key=lambda r: abs(A_p[r, i]))
+            A_p[[i, best]] = A_p[[best, i]]
+            b_p[[i, best]] = b_p[[best, i]]
+    return A_p, b_p
+
+
 def solve_jacobi(
     A: np.ndarray,
     b: np.ndarray,
@@ -57,16 +75,19 @@ def solve_jacobi(
     dtype: type[np.floating] = np.float64,
     stop_criterion: StopCriterion = "diff",
     norm_ord: float | int = np.inf,
+    auto_pivot: bool = False,
 ) -> JacobiResult:
     """Resuelve Ax = b mediante el método iterativo de Jacobi."""
     A_t = np.array(A, dtype=dtype)
     b_t = np.array(b, dtype=dtype)
+    if auto_pivot:
+        A_t, b_t = pivot_nonzero_diagonal(A_t, b_t)
     n = len(b_t)
     x = np.zeros(n, dtype=dtype) if x0 is None else np.array(x0, dtype=dtype)
 
     diag = np.diag(A_t)
     if np.any(diag == 0):
-        raise ValueError("Hay ceros en la diagonal; reordenar filas antes de aplicar Jacobi.")
+        raise ValueError("Hay ceros en la diagonal; activar auto_pivot=True o reordenar filas.")
 
     R = A_t - np.diag(diag)
     errors: list[float] = []
@@ -83,6 +104,9 @@ def solve_jacobi(
         elif stop_criterion == "rel_diff":
             norm_x = float(np.linalg.norm(x_new, ord=norm_ord))
             err = diff / norm_x if norm_x > 0 else diff
+        elif stop_criterion == "rel_comp":
+            denom = np.where(np.abs(x_new) > 0, np.abs(x_new), 1.0)
+            err = float(np.linalg.norm(np.abs(x_new - x) / denom, ord=norm_ord))
         elif stop_criterion == "residuo":
             err = res
         else:
@@ -98,6 +122,8 @@ def solve_jacobi(
 
     A_64 = np.array(A, dtype=np.float64)
     b_64 = np.array(b, dtype=np.float64)
+    if auto_pivot:
+        A_64, b_64 = pivot_nonzero_diagonal(A_64, b_64)
     return JacobiResult(
         x=x,
         iters=len(errors),
@@ -148,11 +174,14 @@ def main() -> None:
     parser.add_argument("--tol", type=float, default=5e-6)
     parser.add_argument("--max-iter", type=int, default=200)
     parser.add_argument("--dtype", choices=["float32", "float64"], default="float64")
-    parser.add_argument("--stop", choices=["diff", "rel_diff", "residuo"], default="diff")
+    parser.add_argument("--stop", choices=["diff", "rel_diff", "rel_comp", "residuo"], default="diff")
+    parser.add_argument("--norm-ord", choices=["inf", "1", "2"], default="inf")
+    parser.add_argument("--auto-pivot", action="store_true")
     parser.add_argument("--no-plot", action="store_true")
     args = parser.parse_args()
 
     dtype = np.float32 if args.dtype == "float32" else np.float64
+    norm_ord: float | int = np.inf if args.norm_ord == "inf" else int(args.norm_ord)
     A, b = guia3_ej9()
     res = solve_jacobi(
         A,
@@ -162,6 +191,8 @@ def main() -> None:
         max_iter=args.max_iter,
         dtype=dtype,
         stop_criterion=args.stop,
+        norm_ord=norm_ord,
+        auto_pivot=args.auto_pivot,
     )
 
     print(f"=== Jacobi (Guía 3 Ej 9) | dtype={args.dtype} | stop={args.stop} | tol={args.tol} ===")

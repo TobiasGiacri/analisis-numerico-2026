@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-StopCriterion = Literal["diff", "residuo"]
+StopCriterion = Literal["diff", "rel_diff", "rel_comp", "residuo", "dual"]
 
 
 @dataclass
@@ -31,6 +31,27 @@ class SORResult:
     x_exact: np.ndarray
 
 
+def pivot_for_edd(A: np.ndarray, b: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Reordena filas buscando el mayor elemento por columna para favorecer dominancia diagonal."""
+    A_p = A.copy()
+    b_p = b.copy()
+    n = A_p.shape[0]
+    for i in range(n):
+        best = i + int(np.argmax(np.abs(A_p[i:, i])))
+        if A_p[best, i] == 0:
+            raise ValueError(f"Columna {i} sin pivote no nulo.")
+        if best != i:
+            A_p[[i, best]] = A_p[[best, i]]
+            b_p[[i, best]] = b_p[[best, i]]
+    return A_p, b_p
+
+
+def optimal_omega_grid(nx: int, ny: int) -> float:
+    """Factor omega óptimo para el Laplaciano 2D en grilla rectangular nx x ny (SELs.f90)."""
+    rho = 0.5 * (np.cos(np.pi / (nx - 1)) + np.cos(np.pi / (ny - 1)))
+    return float(2.0 / (1.0 + np.sqrt(1.0 - rho**2)))
+
+
 def solve_sor(
     A: np.ndarray,
     b: np.ndarray,
@@ -40,16 +61,20 @@ def solve_sor(
     max_iter: int = 300,
     dtype: type[np.floating] = np.float64,
     stop_criterion: StopCriterion = "diff",
+    norm_ord: float | int = np.inf,
+    auto_pivot: bool = False,
 ) -> SORResult:
-    """Resuelve Ax = b mediante Gauss-Seidel / SOR usando Norma M (infinito)."""
+    """Resuelve Ax = b mediante Gauss-Seidel (omega=1) / SOR con norma y criterio configurables."""
     A_t = np.array(A, dtype=dtype)
     b_t = np.array(b, dtype=dtype)
+    if auto_pivot:
+        A_t, b_t = pivot_for_edd(A_t, b_t)
     n = len(b_t)
     x = np.zeros(n, dtype=dtype) if x0 is None else np.array(x0, dtype=dtype)
     w = dtype(omega)
 
     if np.any(np.diag(A_t) == 0):
-        raise ValueError("Hay ceros en la diagonal; reordenar filas antes de aplicar SOR.")
+        raise ValueError("Hay ceros en la diagonal; activar auto_pivot=True o reordenar filas.")
 
     errors: list[float] = []
     residuals: list[float] = []
@@ -63,9 +88,22 @@ def solve_sor(
             r_i = b_t[i] - np.dot(A_t[i, :], x)
             x[i] = x[i] + (w * r_i) / A_t[i, i]
 
-        diff = float(np.linalg.norm(x - x_ant, ord=np.inf))
-        res = float(np.linalg.norm(b_t - A_t @ x, ord=np.inf))
-        err = diff if stop_criterion == "diff" else res
+        diff = float(np.linalg.norm(x - x_ant, ord=norm_ord))
+        res = float(np.linalg.norm(b_t - A_t @ x, ord=norm_ord))
+        if stop_criterion == "diff":
+            err = diff
+        elif stop_criterion == "rel_diff":
+            norm_x = float(np.linalg.norm(x, ord=norm_ord))
+            err = diff / norm_x if norm_x > 0 else diff
+        elif stop_criterion == "rel_comp":
+            denom = np.where(np.abs(x) > 0, np.abs(x), 1.0)
+            err = float(np.linalg.norm(np.abs(x - x_ant) / denom, ord=norm_ord))
+        elif stop_criterion == "residuo":
+            err = res
+        elif stop_criterion == "dual":
+            err = max(diff, res)
+        else:
+            raise ValueError(f"Criterio desconocido: {stop_criterion}")
 
         errors.append(err)
         residuals.append(res)
@@ -143,7 +181,9 @@ def main() -> None:
     parser.add_argument("--tol", type=float, default=5e-6)
     parser.add_argument("--max-iter", type=int, default=300)
     parser.add_argument("--dtype", choices=["float32", "float64"], default="float64")
-    parser.add_argument("--stop", choices=["diff", "residuo"], default="diff")
+    parser.add_argument("--stop", choices=["diff", "rel_diff", "rel_comp", "residuo", "dual"], default="diff")
+    parser.add_argument("--norm-ord", choices=["inf", "1", "2"], default="inf")
+    parser.add_argument("--auto-pivot", action="store_true")
     parser.add_argument("--sweep", action="store_true", help="Barrer distintos valores de omega y graficar")
     args = parser.parse_args()
 
@@ -161,7 +201,18 @@ def main() -> None:
         return
 
     dtype = np.float32 if args.dtype == "float32" else np.float64
-    res = solve_sor(A, b, omega=args.omega, tol=args.tol, max_iter=args.max_iter, dtype=dtype, stop_criterion=args.stop)
+    norm_ord: float | int = np.inf if args.norm_ord == "inf" else int(args.norm_ord)
+    res = solve_sor(
+        A,
+        b,
+        omega=args.omega,
+        tol=args.tol,
+        max_iter=args.max_iter,
+        dtype=dtype,
+        stop_criterion=args.stop,
+        norm_ord=norm_ord,
+        auto_pivot=args.auto_pivot,
+    )
     print(f"=== SOR (Guía 3 Ej 9) | omega={args.omega} | dtype={args.dtype} | stop={args.stop} | tol={args.tol} ===")
     print(f"Convergió: {res.converged} (divergió: {res.diverged}) en {res.iters} iteraciones")
     print(f"x (SOR):    {np.round(res.x, 7)}")

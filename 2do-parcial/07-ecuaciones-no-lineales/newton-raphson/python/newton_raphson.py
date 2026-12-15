@@ -39,6 +39,20 @@ class NewtonResult:
     history: list[NewtonStep]
 
 
+def check_fourier_bracket(
+    f: Callable[[float], float],
+    df: Callable[[float], float],
+    x0: float,
+    a: float,
+    b: float,
+) -> tuple[bool, bool]:
+    """Check Bolzano f(a)*f(b) < 0 and tangent step |f(x0)/f'(x0)| <= (b - a) (NewtonRaphson.f90)."""
+    bolzano_ok = float(f(a)) * float(f(b)) < 0.0
+    df0 = float(df(x0))
+    step_ok = df0 != 0.0 and abs(float(f(x0)) / df0) <= abs(b - a)
+    return bolzano_ok, step_ok
+
+
 def newton_raphson(
     f: Callable[[float], float],
     df: Callable[[float], float],

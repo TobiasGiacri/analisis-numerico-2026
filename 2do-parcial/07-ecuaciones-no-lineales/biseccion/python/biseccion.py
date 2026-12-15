@@ -80,6 +80,21 @@ def biseccion(
     width0 = abs(float(b_cur - a_cur))
 
     ok, fa, fb = validate_bolzano(f, float(a_cur), float(b_cur))
+    if fa == 0.0 or fb == 0.0:
+        exact_x = float(a_cur) if fa == 0.0 else float(b_cur)
+        exact_f = fa if fa == 0.0 else fb
+        step = BisectionStep(iteration=0, a=float(a_cur), b=float(b_cur), m=exact_x, fm=exact_f, err_x_bound=0.0)
+        return BisectionResult(
+            root=exact_x,
+            f_root=exact_f,
+            iterations=0,
+            final_a=float(a_cur),
+            final_b=float(b_cur),
+            err_x_bound=0.0,
+            err_y=abs(exact_f),
+            converged=True,
+            history=[step],
+        )
     if not ok:
         raise ValueError(
             f"Bolzano sign-change condition failed on [{a}, {b}]: f(a)={fa}, f(b)={fb}"

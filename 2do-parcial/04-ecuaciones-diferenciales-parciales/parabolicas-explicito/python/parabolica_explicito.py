@@ -30,6 +30,30 @@ class ResultadoExplicito:
     perfil_objetivo: np.ndarray | None
 
 
+def _aplicar_borde_exp(
+    u_nuevo: np.ndarray,
+    idx_borde: int,
+    idx_vecino: int,
+    t_nuevo: float,
+    dx: float,
+    k: float,
+    tipo: str,
+    borde_fn: Callable[[float], float],
+    robin_params: tuple[float, float] | None,
+    neumann_q: float,
+) -> float:
+    """Calcula el valor de borde (dirichlet, neumann o robin) en método explícito."""
+    if tipo == "dirichlet":
+        return float(borde_fn(t_nuevo))
+    if tipo == "neumann":
+        signo = -1.0 if idx_borde == 0 else 1.0
+        return float(u_nuevo[idx_vecino] + signo * dx * neumann_q)
+    if tipo == "robin" and robin_params is not None:
+        h_conv, t_inf = robin_params
+        return float((u_nuevo[idx_vecino] + dx * (h_conv / k) * t_inf) / (1.0 + dx * (h_conv / k)))
+    raise ValueError(f"Tipo de borde inválido o faltan parámetros: {tipo}")
+
+
 def resolver_explicito(
     longitud: float,
     dx: float,
@@ -40,20 +64,28 @@ def resolver_explicito(
     t0_func: Callable[[np.ndarray], np.ndarray],
     borde_izq: Callable[[float], float],
     borde_der: Callable[[float], float],
-    x_obj: float,
-    temp_obj: float,
+    x_obj: float | None = None,
+    temp_obj: float | None = None,
     t_max: float = 100000.0,
+    tipo_izq: str = "dirichlet",
+    tipo_der: str = "dirichlet",
+    robin_izq: tuple[float, float] | None = None,
+    robin_der: tuple[float, float] | None = None,
+    neumann_izq: float = 0.0,
+    neumann_der: float = 0.0,
+    sentido_obj: str = "arriba",
+    dtype: type[np.floating] = np.float64,
 ) -> ResultadoExplicito:
-    """Ejecuta el método explícito hasta superar temp_obj en x_obj o alcanzar t_max."""
+    """Ejecuta el método explícito FTCS con bordes Dirichlet, Neumann o Robin."""
     n_nodos = int(round(longitud / dx)) + 1
-    x = np.linspace(0.0, longitud, n_nodos)
-    idx_obj = int(np.argmin(np.abs(x - x_obj)))
+    x = np.linspace(0.0, longitud, n_nodos, dtype=dtype)
+    idx_obj = int(np.argmin(np.abs(x - x_obj))) if x_obj is not None else None
 
     alpha = k / (c * rho)
     r = alpha * dt / (dx**2)
     estable = r <= 0.5
 
-    u = np.array(t0_func(x), dtype=float)
+    u = np.array(t0_func(x), dtype=dtype)
     t = 0.0
     tiempos = [t]
     perfiles = [u.copy()]
@@ -65,19 +97,21 @@ def resolver_explicito(
     for _ in range(n_pasos):
         t_nuevo = t + dt
         u_nuevo = u.copy()
-        u_nuevo[0] = borde_izq(t_nuevo)
-        u_nuevo[-1] = borde_der(t_nuevo)
         u_nuevo[1:-1] = r * (u[2:] + u[:-2]) + (1.0 - 2.0 * r) * u[1:-1]
+        u_nuevo[0] = _aplicar_borde_exp(u_nuevo, 0, 1, t_nuevo, dx, k, tipo_izq, borde_izq, robin_izq, neumann_izq)
+        u_nuevo[-1] = _aplicar_borde_exp(u_nuevo, -1, -2, t_nuevo, dx, k, tipo_der, borde_der, robin_der, neumann_der)
 
         u = u_nuevo
         t = t_nuevo
         tiempos.append(t)
         perfiles.append(u.copy())
 
-        if u[idx_obj] >= temp_obj:
-            t_objetivo = t
-            perfil_objetivo = u.copy()
-            break
+        if idx_obj is not None and temp_obj is not None:
+            cumple = (u[idx_obj] >= temp_obj) if sentido_obj == "arriba" else (u[idx_obj] <= temp_obj)
+            if cumple:
+                t_objetivo = t
+                perfil_objetivo = u.copy()
+                break
 
     return ResultadoExplicito(
         x=x,

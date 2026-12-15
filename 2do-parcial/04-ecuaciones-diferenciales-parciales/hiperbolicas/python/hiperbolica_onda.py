@@ -42,29 +42,35 @@ def resolver_onda_1d(
     v0_func: Callable[[np.ndarray], np.ndarray],
     n_pasos: int = 32,
     r: float = 1.0,
+    u_izq: float = 0.0,
+    u_der: float = 0.0,
+    tol_periodo: float = 1e-6,
+    dtype: type[np.floating] = np.float64,
 ) -> ResultadoOnda:
-    """Resuelve la ecuación de onda 1D con extremos fijos u(0,t)=u(L,t)=0."""
+    """Resuelve la ecuación de onda 1D con extremos Dirichlet u(0,t)=u_izq, u(L,t)=u_der."""
     n_nodos = int(round(longitud / dx)) + 1
-    x = np.linspace(0.0, longitud, n_nodos)
+    x = np.linspace(0.0, longitud, n_nodos, dtype=dtype)
     dt = r * dx / c
     r2 = r**2
 
-    u0 = np.array(u0_func(x), dtype=float)
-    v0 = np.array(v0_func(x), dtype=float)
-    u0[0] = 0.0
-    u0[-1] = 0.0
+    u0 = np.array(u0_func(x), dtype=dtype)
+    v0 = np.array(v0_func(x), dtype=dtype)
+    u0[0] = u_izq
+    u0[-1] = u_der
 
-    hist = np.zeros((n_pasos + 1, n_nodos), dtype=float)
+    hist = np.zeros((n_pasos + 1, n_nodos), dtype=dtype)
     hist[0] = u0
 
     # Primer paso (j = 1) eliminando nodo ficticio j = -1 con velocidad inicial v0
-    u1 = np.zeros(n_nodos, dtype=float)
+    u1 = np.zeros(n_nodos, dtype=dtype)
+    u1[0], u1[-1] = u_izq, u_der
     u1[1:-1] = 0.5 * r2 * (u0[2:] + u0[:-2]) + (1.0 - r2) * u0[1:-1] + dt * v0[1:-1]
     hist[1] = u1
 
     # Pasos siguientes j >= 1
     for j in range(1, n_pasos):
-        u_next = np.zeros(n_nodos, dtype=float)
+        u_next = np.zeros(n_nodos, dtype=dtype)
+        u_next[0], u_next[-1] = u_izq, u_der
         u_next[1:-1] = (
             r2 * (hist[j, 2:] + hist[j, :-2])
             + 2.0 * (1.0 - r2) * hist[j, 1:-1]
@@ -72,12 +78,12 @@ def resolver_onda_1d(
         )
         hist[j + 1] = u_next
 
-    tiempos = np.arange(n_pasos + 1, dtype=float) * dt
+    tiempos = np.arange(n_pasos + 1, dtype=dtype) * dt
 
-    # Detección de período completo: primer j > 0 donde ||u_j - u_0||_inf < 1e-6
+    # Detección de período completo: primer j > 0 donde ||u_j - u_0||_inf < tol_periodo
     periodo: float | None = None
     for j in range(2, n_pasos + 1):
-        if np.max(np.abs(hist[j] - hist[0])) < 1e-6:
+        if np.max(np.abs(hist[j] - hist[0])) < tol_periodo:
             periodo = float(tiempos[j])
             break
     frec = (1.0 / periodo) if periodo is not None else None

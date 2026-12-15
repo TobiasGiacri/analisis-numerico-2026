@@ -53,10 +53,11 @@ def punto_fijo_sistematico(
     tol: float = 1e-6,
     max_iter: int = 100,
     criterio: str = "residuo",
+    dtype: type[np.floating] = np.float64,
 ) -> ResultadoPF:
     """Ejecuta Punto Fijo Sistemático con Lambda = [F'(X0)]^(-1) constante."""
-    x = np.array(x0, dtype=float)
-    j0 = np.array(jacobiano(x), dtype=float)
+    x = np.array(x0, dtype=dtype)
+    j0 = np.array(jacobiano(x), dtype=dtype)
     det_j0 = float(np.linalg.det(j0))
 
     if np.isclose(det_j0, 0.0, atol=1e-14):

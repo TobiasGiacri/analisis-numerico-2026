@@ -39,8 +39,20 @@ def construir_placa_veron() -> np.ndarray:
     return t
 
 
-def resolver_sistema_directo(t_init: np.ndarray, dx: float = 1.0, dy: float = 1.0) -> np.ndarray:
-    """Arma y resuelve A*T_int = b para nodos interiores con dx, dy generales."""
+def optimal_omega(nx: int, ny: int) -> float:
+    """Factor omega óptimo para Liebmann/SOR en grilla rectangular nx x ny."""
+    rho = 0.5 * (np.cos(np.pi / (nx - 1)) + np.cos(np.pi / (ny - 1)))
+    return float(2.0 / (1.0 + np.sqrt(1.0 - rho**2)))
+
+
+def resolver_sistema_directo(
+    t_init: np.ndarray,
+    dx: float = 1.0,
+    dy: float = 1.0,
+    f_fuente: np.ndarray | None = None,
+    fixed_mask: np.ndarray | None = None,
+) -> np.ndarray:
+    """Arma y resuelve A*T_int = b para nodos interiores con dx, dy generales (Laplace o Poisson)."""
     ny, nx = t_init.shape
     n_int_y, n_int_x = ny - 2, nx - 2
     n_tot = n_int_y * n_int_x
@@ -58,23 +70,29 @@ def resolver_sistema_directo(t_init: np.ndarray, dx: float = 1.0, dy: float = 1.
     for r in range(1, ny - 1):
         for c in range(1, nx - 1):
             k = idx(r, c)
+            if fixed_mask is not None and fixed_mask[r, c]:
+                a_mat[k, k] = 1.0
+                b_vec[k] = t_init[r, c]
+                continue
             a_mat[k, k] = ac
+            if f_fuente is not None:
+                b_vec[k] += float(f_fuente[r, c])
             # Vecinos horizontales (c-1, c+1)
-            if c - 1 == 0:
-                b_vec[k] -= ax * t_init[r, 0]
+            if c - 1 == 0 or (fixed_mask is not None and fixed_mask[r, c - 1]):
+                b_vec[k] -= ax * t_init[r, c - 1]
             else:
                 a_mat[k, idx(r, c - 1)] = ax
-            if c + 1 == nx - 1:
-                b_vec[k] -= ax * t_init[r, nx - 1]
+            if c + 1 == nx - 1 or (fixed_mask is not None and fixed_mask[r, c + 1]):
+                b_vec[k] -= ax * t_init[r, c + 1]
             else:
                 a_mat[k, idx(r, c + 1)] = ax
             # Vecinos verticales (r-1, r+1)
-            if r - 1 == 0:
-                b_vec[k] -= ay * t_init[0, c]
+            if r - 1 == 0 or (fixed_mask is not None and fixed_mask[r - 1, c]):
+                b_vec[k] -= ay * t_init[r - 1, c]
             else:
                 a_mat[k, idx(r - 1, c)] = ay
-            if r + 1 == ny - 1:
-                b_vec[k] -= ay * t_init[ny - 1, c]
+            if r + 1 == ny - 1 or (fixed_mask is not None and fixed_mask[r + 1, c]):
+                b_vec[k] -= ay * t_init[r + 1, c]
             else:
                 a_mat[k, idx(r + 1, c)] = ay
 
@@ -84,6 +102,49 @@ def resolver_sistema_directo(t_init: np.ndarray, dx: float = 1.0, dy: float = 1.
     return t_res
 
 
+def _actualizar_borde_edp(
+    t: np.ndarray,
+    bordes: dict[str, tuple[str, float, float]] | None,
+    dx: float,
+    dy: float,
+    ax: float,
+    ay: float,
+    denom: float,
+) -> None:
+    """Actualiza bordes Neumann ('neumann', q, 0) o Robin ('robin', h_sobre_k, t_amb) por nodo ficticio."""
+    if not bordes:
+        return
+    ny, nx = t.shape
+    if "left" in bordes:
+        tipo, p1, p2 = bordes["left"]
+        for r in range(1, ny - 1):
+            if tipo == "neumann":
+                t[r, 0] = (2.0 * ax * (t[r, 1] - dx * p1) + ay * (t[r - 1, 0] + t[r + 1, 0])) / denom
+            elif tipo == "robin":
+                t[r, 0] = (2.0 * ax * (t[r, 1] + dx * p1 * p2) + ay * (t[r - 1, 0] + t[r + 1, 0])) / (denom + 2.0 * ax * dx * p1)
+    if "right" in bordes:
+        tipo, p1, p2 = bordes["right"]
+        for r in range(1, ny - 1):
+            if tipo == "neumann":
+                t[r, -1] = (2.0 * ax * (t[r, -2] + dx * p1) + ay * (t[r - 1, -1] + t[r + 1, -1])) / denom
+            elif tipo == "robin":
+                t[r, -1] = (2.0 * ax * (t[r, -2] + dx * p1 * p2) + ay * (t[r - 1, -1] + t[r + 1, -1])) / (denom + 2.0 * ax * dx * p1)
+    if "top" in bordes:
+        tipo, p1, p2 = bordes["top"]
+        for c in range(1, nx - 1):
+            if tipo == "neumann":
+                t[0, c] = (2.0 * ay * (t[1, c] - dy * p1) + ax * (t[0, c - 1] + t[0, c + 1])) / denom
+            elif tipo == "robin":
+                t[0, c] = (2.0 * ay * (t[1, c] + dy * p1 * p2) + ax * (t[0, c - 1] + t[0, c + 1])) / (denom + 2.0 * ay * dy * p1)
+    if "bottom" in bordes:
+        tipo, p1, p2 = bordes["bottom"]
+        for c in range(1, nx - 1):
+            if tipo == "neumann":
+                t[-1, c] = (2.0 * ay * (t[-2, c] + dy * p1) + ax * (t[-1, c - 1] + t[-1, c + 1])) / denom
+            elif tipo == "robin":
+                t[-1, c] = (2.0 * ay * (t[-2, c] + dy * p1 * p2) + ax * (t[-1, c - 1] + t[-1, c + 1])) / (denom + 2.0 * ay * dy * p1)
+
+
 def resolver_liebmann_sor(
     t_init: np.ndarray,
     omega: float = 1.0,
@@ -91,8 +152,11 @@ def resolver_liebmann_sor(
     max_iter: int = 500,
     dx: float = 1.0,
     dy: float = 1.0,
+    f_fuente: np.ndarray | None = None,
+    fixed_mask: np.ndarray | None = None,
+    bordes: dict[str, tuple[str, float, float]] | None = None,
 ) -> ResultadoEliptica:
-    """Resuelve Laplace por Liebmann (omega=1) o SOR (1 < omega < 2)."""
+    """Resuelve Laplace/Poisson por Liebmann (omega=1) o SOR (1 < omega < 2), con bordes opcionales."""
     t = t_init.copy()
     ny, nx = t.shape
     ax = 1.0 / (dx**2)
@@ -102,9 +166,17 @@ def resolver_liebmann_sor(
     hist: list[float] = []
     for it in range(1, max_iter + 1):
         max_diff = 0.0
+        t_prev_edges = t.copy() if bordes else None
+        _actualizar_borde_edp(t, bordes, dx, dy, ax, ay, denom)
+        if t_prev_edges is not None:
+            max_diff = max(max_diff, float(np.max(np.abs(t - t_prev_edges))))
+
         for r in range(1, ny - 1):
             for c in range(1, nx - 1):
-                t_gs = (ax * (t[r, c - 1] + t[r, c + 1]) + ay * (t[r - 1, c] + t[r + 1, c])) / denom
+                if fixed_mask is not None and fixed_mask[r, c]:
+                    continue
+                fuente = float(f_fuente[r, c]) if f_fuente is not None else 0.0
+                t_gs = (ax * (t[r, c - 1] + t[r, c + 1]) + ay * (t[r - 1, c] + t[r + 1, c]) - fuente) / denom
                 t_nuevo = omega * t_gs + (1.0 - omega) * t[r, c]
                 diff = abs(t_nuevo - t[r, c])
                 if diff > max_diff:

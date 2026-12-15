@@ -65,17 +65,24 @@ def crank_nicolson(
     c0_func: Callable[[np.ndarray], np.ndarray],
     borde_izq: Callable[[float], float],
     borde_der: Callable[[float], float],
-    x_obj: float,
-    c_obj: float,
+    x_obj: float | None = None,
+    c_obj: float | None = None,
     t_max: float = 50000.0,
+    tipo_izq: str = "dirichlet",
+    tipo_der: str = "dirichlet",
+    robin_izq: tuple[float, float, float] | None = None,
+    robin_der: tuple[float, float, float] | None = None,
+    neumann_izq: float = 0.0,
+    neumann_der: float = 0.0,
+    sentido_obj: str = "arriba",
+    dtype: type[np.floating] = np.float64,
 ) -> ResultadoCN:
-    """Ejecuta Crank-Nicolson hasta superar c_obj en x_obj."""
+    """Ejecuta Crank-Nicolson con bordes Dirichlet, Neumann o Robin y D constante o D(C)."""
     n_nodos = int(round(longitud / dx)) + 1
-    x = np.linspace(0.0, longitud, n_nodos)
-    n_int = n_nodos - 2
-    idx_obj = int(np.argmin(np.abs(x - x_obj)))
+    x = np.linspace(0.0, longitud, n_nodos, dtype=dtype)
+    idx_obj = int(np.argmin(np.abs(x - x_obj))) if x_obj is not None else None
 
-    u = np.array(c0_func(x), dtype=float)
+    u = np.array(c0_func(x), dtype=dtype)
     t = 0.0
     tiempos = [t]
     perfiles = [u.copy()]
@@ -85,38 +92,73 @@ def crank_nicolson(
     c_anterior: float | None = None
     c_posterior: float | None = None
     t_anterior: float | None = None
+    ambos_dirichlet = (tipo_izq == "dirichlet" and tipo_der == "dirichlet")
 
     for _ in range(int(t_max / dt)):
         t_nuevo = t + dt
-        u_izq_n, u_der_n = borde_izq(t), borde_der(t)
-        u_izq_np1, u_der_np1 = borde_izq(t_nuevo), borde_der(t_nuevo)
+        if ambos_dirichlet:
+            u_izq_np1, u_der_np1 = borde_izq(t_nuevo), borde_der(t_nuevo)
+            r_vec = np.array(d_func(u[1:-1]), dtype=dtype) * dt / (dx**2)
 
-        # r_i evaluado con D(C_i^n) en los nodos interiores
-        r_vec = np.array(d_func(u[1:-1]), dtype=float) * dt / (dx**2)
+            a = -r_vec[1:]
+            b = 2.0 * (1.0 + r_vec)
+            c = -r_vec[:-1]
 
-        a = -r_vec[1:]
-        b = 2.0 * (1.0 + r_vec)
-        c = -r_vec[:-1]
+            rhs = r_vec * u[:-2] + 2.0 * (1.0 - r_vec) * u[1:-1] + r_vec * u[2:]
+            rhs[0] += r_vec[0] * u_izq_np1
+            rhs[-1] += r_vec[-1] * u_der_np1
 
-        rhs = r_vec * u[:-2] + 2.0 * (1.0 - r_vec) * u[1:-1] + r_vec * u[2:]
-        # Ajuste de bordes en t_{n+1} (borde izquierdo i=1 y derecho i=n_int)
-        rhs[0] += r_vec[0] * u_izq_np1
-        rhs[-1] += r_vec[-1] * u_der_np1
+            u_int_nuevo = resolver_thomas(a, b, c, rhs)
+            u_nuevo = np.empty_like(u)
+            u_nuevo[0] = u_izq_np1
+            u_nuevo[-1] = u_der_np1
+            u_nuevo[1:-1] = u_int_nuevo
+        else:
+            r_full = np.array(d_func(u), dtype=dtype) * dt / (dx**2)
+            a = -r_full[1:].copy()
+            b = 2.0 * (1.0 + r_full).copy()
+            c = -r_full[:-1].copy()
+            rhs = np.zeros(n_nodos, dtype=dtype)
+            rhs[1:-1] = r_full[1:-1] * u[:-2] + 2.0 * (1.0 - r_full[1:-1]) * u[1:-1] + r_full[1:-1] * u[2:]
 
-        u_int_nuevo = resolver_thomas(a, b, c, rhs)
-        u_nuevo = np.empty_like(u)
-        u_nuevo[0] = u_izq_np1
-        u_nuevo[-1] = u_der_np1
-        u_nuevo[1:-1] = u_int_nuevo
+            # Borde izquierdo i = 0
+            if tipo_izq == "dirichlet":
+                b[0], c[0], rhs[0] = 1.0, 0.0, borde_izq(t_nuevo)
+            elif tipo_izq == "neumann":
+                c[0] = -2.0 * r_full[0]
+                rhs[0] = 2.0 * (1.0 - r_full[0]) * u[0] + 2.0 * r_full[0] * u[1] - 4.0 * r_full[0] * dx * neumann_izq
+            elif tipo_izq == "robin" and robin_izq is not None:
+                h_c, k_c, t_inf = robin_izq
+                beta = h_c * dx / k_c
+                b[0] = 2.0 * (1.0 + r_full[0] * (1.0 + beta))
+                c[0] = -2.0 * r_full[0]
+                rhs[0] = 2.0 * (1.0 - r_full[0] * (1.0 + beta)) * u[0] + 2.0 * r_full[0] * u[1] + 4.0 * r_full[0] * beta * t_inf
 
-        if u_nuevo[idx_obj] > c_obj:
-            t_anterior = t
-            c_anterior = float(u[idx_obj])
-            t_objetivo = t_nuevo
-            c_posterior = float(u_nuevo[idx_obj])
-            tiempos.append(t_nuevo)
-            perfiles.append(u_nuevo.copy())
-            break
+            # Borde derecho i = n_nodos - 1
+            if tipo_der == "dirichlet":
+                a[-1], b[-1], rhs[-1] = 0.0, 1.0, borde_der(t_nuevo)
+            elif tipo_der == "neumann":
+                a[-1] = -2.0 * r_full[-1]
+                rhs[-1] = 2.0 * r_full[-1] * u[-2] + 2.0 * (1.0 - r_full[-1]) * u[-1] + 4.0 * r_full[-1] * dx * neumann_der
+            elif tipo_der == "robin" and robin_der is not None:
+                h_c, k_c, t_inf = robin_der
+                beta = h_c * dx / k_c
+                a[-1] = -2.0 * r_full[-1]
+                b[-1] = 2.0 * (1.0 + r_full[-1] * (1.0 + beta))
+                rhs[-1] = 2.0 * r_full[-1] * u[-2] + 2.0 * (1.0 - r_full[-1] * (1.0 + beta)) * u[-1] + 4.0 * r_full[-1] * beta * t_inf
+
+            u_nuevo = resolver_thomas(a, b, c, rhs).astype(dtype)
+
+        if idx_obj is not None and c_obj is not None:
+            cumple = (u_nuevo[idx_obj] > c_obj) if sentido_obj == "arriba" else (u_nuevo[idx_obj] < c_obj)
+            if cumple:
+                t_anterior = t
+                c_anterior = float(u[idx_obj])
+                t_objetivo = t_nuevo
+                c_posterior = float(u_nuevo[idx_obj])
+                tiempos.append(t_nuevo)
+                perfiles.append(u_nuevo.copy())
+                break
 
         u = u_nuevo
         t = t_nuevo

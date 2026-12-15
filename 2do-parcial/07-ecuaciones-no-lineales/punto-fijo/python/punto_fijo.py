@@ -68,8 +68,11 @@ def punto_fijo(
     dtype: type = np.float64,
     lam: float | None = None,
 ) -> FixedPointResult:
-    """Run Fixed-Point iteration x_i = g(x_{i-1})."""
+    """Run Fixed-Point iteration x_i = g(x_{i-1}).
+    criterio: "dx" (|x_i-x_{i-1}|<tol), "f" (|f(x_i)|<tol), "dual" (ambos<tol), "df" (|f(x_i)-f(x_{i-1})|<tol).
+    """
     x_prev = dtype(x0)
+    fx_prev = float(f(float(x_prev))) if f is not None else None
     history: list[FixedPointStep] = []
     converged = False
 
@@ -94,8 +97,15 @@ def punto_fijo(
         if criterio == "f" and fx is not None and abs(fx) < tol:
             converged = True
             break
+        if criterio == "dual" and fx is not None and dx < tol and abs(fx) < tol:
+            converged = True
+            break
+        if criterio == "df" and fx is not None and fx_prev is not None and abs(fx - fx_prev) < tol:
+            converged = True
+            break
 
         x_prev = x_curr
+        fx_prev = fx
 
     last = history[-1]
     return FixedPointResult(
@@ -120,10 +130,11 @@ def punto_fijo_sistematico(
     max_iter: int = 100,
     lam: float | None = None,
     dtype: type = np.float64,
+    num_samples: int = 1000,
 ) -> FixedPointResult:
     """Run Systematic Fixed-Point with g(x) = x - lambda * f(x)."""
     if lam is None:
-        lam, _, _ = estimate_systematic_lambda(df, a, b)
+        lam, _, _ = estimate_systematic_lambda(df, a, b, num_samples=num_samples)
 
     def g(x: float) -> float:
         return x - lam * float(f(x))

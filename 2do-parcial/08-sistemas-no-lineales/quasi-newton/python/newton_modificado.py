@@ -50,16 +50,17 @@ def newton_modificado(
     tol: float = 1e-6,
     max_iter: int = 200,
     criterio: str = "paso",
+    dtype: type[np.floating] = np.float64,
 ) -> ResultadoQN:
     """Ejecuta Newton Modificado (Quasi-Newton de cátedra) con cocientes escalares."""
-    x = np.array(x0, dtype=float)
-    fx = np.array(f_vec(x), dtype=float)
+    x = np.array(x0, dtype=dtype)
+    fx = np.array(f_vec(x), dtype=dtype)
     historial: list[IteracionQN] = [
         IteracionQN(k=0, x=x.copy(), fx=fx.copy(), norma_dx=None, norma_fx=norma_m(fx))
     ]
 
     for k in range(1, max_iter + 1):
-        derivs = np.array(diag_jacobiano(x), dtype=float)
+        derivs = np.array(diag_jacobiano(x), dtype=dtype)
         if np.any(np.isclose(derivs, 0.0, atol=1e-14)):
             return ResultadoQN(
                 convergio=False,
@@ -68,9 +69,9 @@ def newton_modificado(
                 motivo=f"Derivada diagonal nula en k={k-1}: diag(J)={derivs}. División por cero.",
             )
 
-        dv = fx / derivs
-        x_nuevo = x - dv
-        fx_nuevo = np.array(f_vec(x_nuevo), dtype=float)
+        dv = (fx / derivs).astype(dtype)
+        x_nuevo = (x - dv).astype(dtype)
+        fx_nuevo = np.array(f_vec(x_nuevo), dtype=dtype)
         n_dx = norma_m(dv)
         n_fx = norma_m(fx_nuevo)
 
@@ -95,14 +96,15 @@ def newton_modificado(
                 motivo="Divergencia detectada (valores no finitos o fuera de rango).",
             )
 
-        err = n_dx if criterio == "paso" else n_fx
-        if err <= tol:
-            return ResultadoQN(
-                convergio=True,
-                x_final=x,
-                iteraciones=historial,
-                motivo=f"Convergió en {k} iteraciones por '{criterio}' (error={err:.3e} <= {tol:.1e}).",
-            )
+        if criterio != "fijo":
+            err = n_dx if criterio == "paso" else n_fx
+            if err <= tol:
+                return ResultadoQN(
+                    convergio=True,
+                    x_final=x,
+                    iteraciones=historial,
+                    motivo=f"Convergió en {k} iteraciones por '{criterio}' (error={err:.3e} <= {tol:.1e}).",
+                )
 
     return ResultadoQN(
         convergio=False,

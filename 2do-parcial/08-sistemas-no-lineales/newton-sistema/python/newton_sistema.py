@@ -52,10 +52,11 @@ def newton_sistema(
     tol: float = 1e-5,
     max_iter: int = 50,
     criterio: str = "paso",
+    dtype: type[np.floating] = np.float64,
 ) -> ResultadoNewton:
     """Ejecuta Newton para sistemas resolviendo J(X_k) * dX = F(X_k) en cada paso."""
-    x = np.array(x0, dtype=float)
-    fx = np.array(f_vec(x), dtype=float)
+    x = np.array(x0, dtype=dtype)
+    fx = np.array(f_vec(x), dtype=dtype)
     historial: list[IteracionNewton] = [
         IteracionNewton(
             k=0,
@@ -69,7 +70,7 @@ def newton_sistema(
     ]
 
     for k in range(1, max_iter + 1):
-        jk = np.array(jacobiano(x), dtype=float)
+        jk = np.array(jacobiano(x), dtype=dtype)
         det_j = float(np.linalg.det(jk))
         if np.isclose(det_j, 0.0, atol=1e-14):
             return ResultadoNewton(
@@ -79,9 +80,9 @@ def newton_sistema(
                 motivo=f"Jacobiano singular en k={k-1} (det={det_j:.3e}).",
             )
 
-        dx = np.linalg.solve(jk, fx)
-        x_nuevo = x - dx
-        fx_nuevo = np.array(f_vec(x_nuevo), dtype=float)
+        dx = np.linalg.solve(jk, fx).astype(dtype)
+        x_nuevo = (x - dx).astype(dtype)
+        fx_nuevo = np.array(f_vec(x_nuevo), dtype=dtype)
 
         n_dx = norma_m(dx)
         n_fx = norma_m(fx_nuevo)
@@ -103,7 +104,20 @@ def newton_sistema(
         x = x_nuevo
         fx = fx_nuevo
 
-        err_corte = n_dx if criterio == "paso" else n_fx
+        if not np.all(np.isfinite(x)) or norma_m(x) > 1e12:
+            return ResultadoNewton(
+                convergio=False,
+                x_final=x,
+                iteraciones=historial,
+                motivo="Divergencia detectada (valores no finitos o fuera de rango).",
+            )
+
+        if criterio == "paso":
+            err_corte = n_dx
+        elif criterio == "rel_paso":
+            err_corte = err_rel
+        else:
+            err_corte = n_fx
         if err_corte < tol:
             return ResultadoNewton(
                 convergio=True,
@@ -204,11 +218,14 @@ def main() -> None:
     parser.add_argument("--x0", type=float, nargs=3, default=[1.0, 1.0, 1.0], help="Vector inicial")
     parser.add_argument("--tol", type=float, default=1e-5, help="Tolerancia")
     parser.add_argument("--max-iter", type=int, default=50, help="Iteraciones máximas")
+    parser.add_argument("--criterio", choices=["paso", "rel_paso", "residuo"], default="paso")
+    parser.add_argument("--dtype", choices=["float32", "float64"], default="float64")
     parser.add_argument("--out-dir", type=Path, default=Path(__file__).parent / "parcial2015-ej2")
     args = parser.parse_args()
 
-    x0 = np.array(args.x0, dtype=float)
-    res_n = newton_sistema(f_parcial_2015, j_parcial_2015, x0, args.tol, args.max_iter, "paso")
+    dtype = np.float32 if args.dtype == "float32" else np.float64
+    x0 = np.array(args.x0, dtype=dtype)
+    res_n = newton_sistema(f_parcial_2015, j_parcial_2015, x0, args.tol, args.max_iter, args.criterio, dtype=dtype)
     print(f"[Newton] {res_n.motivo}")
     print("k | x_k | y_k | z_k | ||dX||_M (err abs) | err rel_M | ||F(X_k)||_M")
     for it in res_n.iteraciones:
