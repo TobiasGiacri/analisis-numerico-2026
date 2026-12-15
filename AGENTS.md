@@ -17,7 +17,8 @@ Most `.pdf`, `.docx`, `.pptx`, and `.odt` files have a pre-extracted plain-text 
 
 ## Modo de Trabajo
 
-- Si el usuario no indicó el modo al pedir un ejercicio o tema, pregúntale primero si está en **modo-estudio** o **modo-examen** y carga la skill correspondiente (`.agents/skills/modo-estudio/SKILL.md` o `.agents/skills/modo-examen/SKILL.md`).
+- Si el usuario no indicó el modo al pedir un ejercicio o tema, pregúntale primero si está en **modo-estudio**, **modo-examen-fast** o **modo-examen-pro** y carga la skill correspondiente (`.agents/skills/modo-estudio/SKILL.md`, `.agents/skills/modo-examen-fast/SKILL.md` o `.agents/skills/modo-examen-pro/SKILL.md`).
+- Para auditar una resolución (en vivo durante un parcial/final o sobre ejercicios ya resueltos), usar la skill **auditor** (`.agents/skills/auditor/SKILL.md`).
 
 ## Workflow de Estudio y Práctica con Python (`uv`)
 
