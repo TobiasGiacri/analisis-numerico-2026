@@ -36,3 +36,11 @@ Lista de ejercicios seleccionados (resueltos por cátedra o de parciales/guías 
 - **Final — EDDP Parabólica 3D: estabilidad ($r \le 1/6$) y comparación Explícito vs. Implícito**
   - **Fuente:** `finales/Ejercicios de Final resueltos.md` (líneas **177–280**; también en `finales/Ejercicios de Final resueltos.pdf`), con resolución incluida en el mismo archivo.
   - **Qué evalúa:** extensión de la discretización por diferencias finitas a 3D ($\Delta x = \Delta y = \Delta z = h$), condición de estabilidad y simplificación en 3D ($r \le 1/6$), y comparación de orden de error, estabilidad y costo computacional entre método explícito ($O(\Delta t, h^2)$) e implícito / Crank-Nicolson ($O(\Delta t^2, h^2)$).
+
+---
+
+## 5. Aproximación de Funciones (Mínimos Cuadrados, Lagrange, Diferencias Finitas, Splines Cúbicos)
+
+- **Final — Splines Cúbicos (frontera mixta), Mínimos Cuadrados vs. Interpolación y Lagrange**
+  - **Fuente:** `finales/Ejercicios de Final resueltos.md` (V/F **6, 8, 14** y preguntas **4** y **8**, líneas **47–90, 167–195, 313–318**; también en `finales/Ejercicios de Final resueltos.pdf`), con resolución incluida en el mismo archivo.
+  - **Qué evalúa:** diferencia entre aproximación (Mínimos Cuadrados) e interpolación (Lagrange/Splines), criterio de selección de grado por varianza al cuadrado $\sigma^2(n)$ vs. RMS mínimo, condiciones de continuidad $C^2$ y frontera mixta (sujeta + libre) en Splines Cúbicos, y comparación de costo computacional y suavidad entre Spline y Lagrange.

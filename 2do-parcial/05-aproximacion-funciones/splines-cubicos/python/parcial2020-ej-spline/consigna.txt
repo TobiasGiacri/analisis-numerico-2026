@@ -1,0 +1,8 @@
+Origen: 2do-parcial/parciales-anteriores/Ejercicio Resuelto de Parcial- Spline.md (Ejemplo de Parcial, Ing. Ezequiel Ayarzabal, UNMdP, 2020 — inciso a).
+
+Enunciado:
+Se desea construir una nueva ruta en una zona montañosa. Para establecer su traza se posee una serie de puntos tomados por GPS, por los cuales debe pasar obligatoriamente (Tabla 1):
+  x = [0, 8.71, 17.22, 24.12, 32.58, 37.92, 48.27, 52.58, 63.45] (Km)
+  y = [28.53, 35.64, 30.88, 21.66, 19.71, 19.18, 30.12, 38.37, 20.11] (Km)
+
+a) Aproximar la trayectoria de la ruta. Reportar la coordenada de la ruta en los puntos x = 15, 50 y 60 Km. Indicar el método y los polinomios utilizados para encontrar dichas coordenadas.

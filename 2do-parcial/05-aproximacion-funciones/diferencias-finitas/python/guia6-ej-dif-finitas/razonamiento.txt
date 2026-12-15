@@ -1,0 +1,15 @@
+Resolución: Diferencias Finitas (Newton-Gregory Ascendente y Descendente)
+Script: uv run python 2do-parcial/05-aproximacion-funciones/diferencias-finitas/python/diferencias_finitas.py
+
+Resultados numéricos (float64, validado contra scipy.interpolate.BarycentricInterpolator):
+- Paso h = 0.5 (nodos equiespaciados verificados).
+- Diferencias ascendentes (Delta^k y_0, k=0..5): [ 1.143,  0.000, -0.315,  0.469, -0.596,  0.725]
+- Diferencias descendentes (nabla^k y_n, k=0..5): [ 0.428, -0.105,  0.029,  0.002,  0.129,  0.725]
+- Evaluación en 26 puntos de [0.5, 3.0]: Newton ascendente, Newton descendente y BarycentricInterpolator coinciden dentro de 1e-12 (unicidad del polinomio interpolante).
+
+Diferencia conceptual (Parcial_2.md, pág. 20-21):
+- Por unicidad del polinomio interpolante, P(s) (ascendente) y P(x) (diferencias divididas) representan exactamente el mismo polinomio; solo cambia la parametrización (s = (x - x_0)/h) y la hipótesis de nodos: diferencias finitas exige nodos equiespaciados, mientras que diferencias divididas funciona también con nodos no equiespaciados.
+
+Citas de cátedra:
+- Teoría: teoria/ppts-y-clases/CLASE9_23.md (Newton ascendente, descendente y diferencias divididas).
+- Práctica: 2do-parcial/parciales-anteriores/Parcial_2.md (pág. 20-21) y 2do-parcial/05-aproximacion-funciones/diferencias-finitas/11_PolinomioDiferencias/main.f90.

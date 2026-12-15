@@ -1,0 +1,15 @@
+Resolución: Ejemplo de Parcial — Spline Cúbico Natural (inciso a)
+Script base: 2do-parcial/05-aproximacion-funciones/splines-cubicos/python/splines_cubicos.py (fit_cubic_spline, eval_cubic_spline, bc_type='natural')
+Gráfico generado: 2do-parcial/05-aproximacion-funciones/splines-cubicos/python/parcial2020-ej-spline/spline_parcial2020.png
+
+Resultados numéricos (float64, validado contra scipy.interpolate.CubicSpline y Tabla 3/4 de la cátedra):
+- Máxima diferencia vs. SciPy CubicSpline: 1.39e-17 (coeficientes d) y 6.94e-17 (coeficientes c).
+- Polinomios utilizados: S_j(x) = a_j + b_j*(x - x_j) + c_j*(x - x_j)^2 + d_j*(x - x_j)^3
+  * Tramo S_2 (x_1 = 8.71, para x = 15): a = 35.6400, b = 0.2334, c = -0.1004, d = 0.0008 -> y(15) = 33.3481 (cátedra Tabla 4 redondeado: 33.33)
+  * Tramo S_7 (x_6 = 48.27, para x = 50): a = 30.1200, b = 2.1203, c = 0.1139, d = -0.0375 -> y(50) = 33.9347 (cátedra Tabla 4 redondeado: 33.93)
+  * Tramo S_8 (x_7 = 52.58, para x = 60): a = 38.3700, b = 1.0109, c = -0.3713, d = 0.0114 -> y(60) = 30.0795 (cátedra Tabla 4 redondeado: 30.09)
+- Los coeficientes a, b, c, d coinciden a los 4 decimales reportados en la Tabla 3 del resuelto de cátedra; la mínima diferencia (~0.01) al evaluar y se debe a que en Tabla 4 se evaluó usando los coeficientes truncados a 4 decimales.
+
+Citas de cátedra:
+- Teoría: teoria/ppts-y-clases/CLASE10_23.md (págs. 1-36: Splines Cúbicos, condiciones de continuidad C^2 y frontera natural S''(x_0) = S''(x_n) = 0).
+- Práctica: 2do-parcial/parciales-anteriores/Ejercicio Resuelto de Parcial- Spline.md (págs. 1-2).

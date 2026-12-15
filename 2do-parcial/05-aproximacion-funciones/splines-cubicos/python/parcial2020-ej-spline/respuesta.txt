@@ -1,0 +1,15 @@
+a) Se utiliza el metodo de Spline Cubico Natural porque la trayectoria debe pasar obligatoriamente por los puntos GPS y ser suave (continuidad de funcion, primera derivada y segunda derivada, con S''(x_0) = S''(x_n) = 0).
+
+Los polinomios por tramo tienen la forma S_j(x) = a_j + b_j*(x - x_j) + c_j*(x - x_j)^2 + d_j*(x - x_j)^3:
+
+1) Para x = 15 Km (tramo S_2, x_1 = 8.71):
+S_2(x) = 35.6400 + 0.2334*(x - 8.71) - 0.1004*(x - 8.71)^2 + 0.0008*(x - 8.71)^3
+Coordenada: (15, 33.3481)
+
+2) Para x = 50 Km (tramo S_7, x_6 = 48.27):
+S_7(x) = 30.1200 + 2.1203*(x - 48.27) + 0.1139*(x - 48.27)^2 - 0.0375*(x - 48.27)^3
+Coordenada: (50, 33.9347)
+
+3) Para x = 60 Km (tramo S_8, x_7 = 52.58):
+S_8(x) = 38.3700 + 1.0109*(x - 52.58) - 0.3713*(x - 52.58)^2 + 0.0114*(x - 52.58)^3
+Coordenada: (60, 30.0795)

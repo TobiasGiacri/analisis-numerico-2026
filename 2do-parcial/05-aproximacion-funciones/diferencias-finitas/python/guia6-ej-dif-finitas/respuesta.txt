@@ -1,0 +1,6 @@
+1. Nodos equiespaciados con paso h = 0.5.
+2. Coeficientes de diferencias finitas:
+- Newton ascendente (Delta^k y_0): [1.143, 0.0, -0.315, 0.469, -0.596, 0.725] con s = (x - 0.5)/0.5.
+- Newton descendente (nabla^k y_n): [0.428, -0.105, 0.029, 0.002, 0.129, 0.725] con s = (x - 3.0)/0.5.
+Ambos producen exactamente el mismo polinomio interpolante de grado 5 (verificado por unicidad).
+3. Respecto a diferencias divididas: para puntos equiespaciados ambos generan el mismo polinomio (solo cambia la variable s = (x - x_0)/h vs x). La diferencia clave es que diferencias finitas (ascendente/descendente) requiere nodos equiespaciados, mientras que diferencias divididas admite nodos no equiespaciados.

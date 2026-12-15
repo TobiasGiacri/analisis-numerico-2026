@@ -1,0 +1,10 @@
+Origen: 2do-parcial/05-aproximacion-funciones/diferencias-finitas/11_PolinomioDiferencias/main.f90 y 2do-parcial/parciales-anteriores/Parcial_2.md (pág. 20-21, inciso c).
+
+Datos (equiespaciados con h = 0.5):
+  x = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+  y = [1.143, 1.143, 0.828, 0.667, 0.533, 0.428]
+
+Consigna:
+1. Verificar la condición de aplicabilidad (nodos equiespaciados) y construir la tabla de diferencias finitas.
+2. Obtener el polinomio interpolante por Newton-Gregory Ascendente (s = (x - x_0)/h) y Descendente (s = (x - x_n)/h) y validar que coinciden entre sí y con Lagrange/BarycentricInterpolator.
+3. Indicar en qué difiere P(s) por diferencias ascendentes respecto de P(x) por diferencias divididas (pregunta de parcial).
