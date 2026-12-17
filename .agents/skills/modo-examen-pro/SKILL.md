@@ -17,6 +17,8 @@ Activate when the user explicitly requests `modo-examen-pro` / `modo examen pro`
 - El agente principal **no** resuelve el ejercicio directamente: orquesta 2 subagentes resolvedores + 1 subagente auditor y sintetiza la entrega final.
 - Los 2 subagentes resolvedores corren en paralelo con `Model: "pro"` y el mismo prompt/consigna, sin tocar los archivos finales de la carpeta del ejercicio (devuelven su propuesta completa por mensaje).
 - Solo material de cátedra y reglas estrictas de `AGENTS.md` (7-bit ASCII en `respuesta.txt`).
+- **Reutilización y validación de código:** tanto los resolvedores como el auditor deben ejecutar o importar el script ya desarrollado en `<metodo>/python/*.py` con los mismos parámetros de entrada de la consigna, y validar que sus cuentas coincidan contra librerías estándar (`numpy`, `scipy`, `fractions.Fraction`, etc.) simulando exactamente esos mismos parámetros.
+- **Código entregable:** si la consigna pide entregar código, tomar como base el script de `<metodo>/python/*.py`, adaptarlo al enunciado y guardarlo como archivo entregable dentro de la carpeta del ejercicio.
 
 ## Execution Steps
 
