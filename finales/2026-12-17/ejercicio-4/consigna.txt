@@ -1,0 +1,27 @@
+Final 2026-12-17 - Pregunta 4 (30 puntos)
+Fuente: Captura de pantalla del final real (uploaded_media_1797511313138.png).
+
+Enunciado:
+Un tanque de almacenamiento de agua contiene inicialmente 30 litros. Durante un ciclo de operacion de 8 minutos, recibe agua de una tuberia mientras una bomba extrae liquido del tanque.
+
+Los caudales de entrada y salida estan modelados por las siguientes funciones, expresadas en litros por minuto, con t medido en minutos:
+Qe(t) = 8 * exp(-(t/4)^2)
+Qs(t) = t
+
+El tanque dispone de una alarma que se activa cuando el volumen de agua alcanza los 46 litros. Su activacion no modifica el funcionamiento del sistema.
+Al finalizar el ciclo, se registran aproximadamente 26,23 litros de agua en el tanque. Sin embargo, el sistema informa que la alarma se activo durante la operacion.
+Un operario sostiene que la alarma debe estar funcionando incorrectamente, dado que el tanque termino con menos agua de la que tenia inicialmente.
+
+a) Plantee una ecuacion no lineal que permita determinar el instante en el que el volumen de agua almacenado alcanza su valor maximo. Justifique la existencia y unicidad de la solucion en el intervalo considerado.
+
+b) Resuelva numericamente la ecuacion planteada mediante un metodo de su eleccion, con un error absoluto inferior a 0,05 minutos. Justifique la eleccion del metodo y el criterio de parada utilizado.
+
+c) Utilizando el resultado obtenido en el inciso anterior, plantee la integral que permite determinar el volumen de agua almacenado en dicho instante.
+Aproxime la integral mediante el metodo de los trapecios compuesto, utilizando sucesivamente 2, 4 y 8 subintervalos equiespaciados. Calcule la correspondiente cota del error de integracion para cada caso.
+Para ello, considere que, para el caudal neto q(t) = Qe(t) - Qs(t), se cumple la siguiente acotacion:
+max_{t in [0,8]} |q''(t)| <= 1
+
+d) A partir de los resultados obtenidos y de las cotas de error correspondientes, responda las siguientes preguntas. Justifique adecuadamente.
+- Esta de acuerdo con la afirmacion del operario?
+- Cual es la menor cantidad de subintervalos, entre las ensayadas, que permite fundamentar su conclusion?
+- Como explica que el volumen final sea inferior al inicial?

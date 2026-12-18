@@ -1,0 +1,19 @@
+Final 2026-12-17 - Ejercicio 3 (Pregunta 3, 30 puntos)
+Fuente: Imagen de examen final real (uploaded_media_1797511143552.png).
+
+Enunciado:
+Se desea construir una pared de diseno no convencional. Para definir su forma, se requiere que su trazado pase por los siguientes puntos:
+x = [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2]
+y = [-27, -13.78125, 0, 7.03125, 4.5, -5.90625, -18, -21.09375, 0]
+
+1. Obtener un unico polinomio que pase por todos los puntos y expresarlo en su forma desarrollada (redondear los coeficientes a cuatro decimales). Graficar en una misma figura los puntos originales y el polinomio obtenido. Para representar el polinomio, utilizar una cantidad de puntos suficientemente grande como para apreciar claramente su forma. Observa alguna particularidad en el polinomio obtenido?
+
+2. Suponga ahora que, al realizar las mediciones en la obra, se obtienen los siguientes valores:
+y2 = [-26.965, -13.080, -0.224, 7.726, 4.441, -6.545, -17.404, -20.273, -0.637]
+
+Estos puntos presentan pequenas desviaciones respecto de los previstos originalmente. Se establece que ya no es necesario que la pared pase exactamente por ellos, sino que debe pasar lo mas cerca posible, conservando la forma general del diseno original.
+Obtener una nueva funcion que describa el trazado de la pared. Justificar tanto la eleccion del metodo empleado como la forma de la funcion elegida. Expresar la funcion obtenida en su forma desarrollada.
+
+3. Graficar en una misma figura la funcion obtenida en el inciso anterior y los puntos utilizados para determinarla. Al igual que en el primer inciso, utilizar una cantidad de puntos suficientemente grande como para apreciar claramente la forma de la funcion. Es posible cuantificar el error del ajuste realizado? En caso afirmativo, indicar como hacerlo y calcularlo.
+
+4. Determinar la posicion de la pared para x = 0.3 y x = 6, utilizando las funciones obtenidas mediante ambos metodos. Analizar la validez de los resultados en cada caso.

@@ -1,0 +1,76 @@
+a) Ecuacion no lineal, existencia y unicidad:
+El volumen en funcion del tiempo esta dado por:
+V(t) = 30 + integral_0^t (Qe(tau) - Qs(tau)) dtau
+
+Los extremos y puntos criticos de V(t) ocurren cuando V'(t) = 0, es decir, cuando el caudal neto es nulo:
+q(t) = Qe(t) - Qs(t) = 8 * exp(-(t/4)^2) - t = 0, con t en [0, 8].
+
+Existencia: q(t) es continua en [0, 8]. Evaluando en los extremos:
+q(0) = 8 * exp(0) - 0 = 8 > 0
+q(8) = 8 * exp(-4) - 8 = -7.853475 < 0
+Como q(0) * q(8) < 0, por el Teorema de Bolzano existe al menos una raiz t* en (0, 8).
+
+Unicidad y maximo: derivando q(t) resulta:
+q'(t) = -t * exp(-(t/4)^2) - 1
+Para todo t en [0, 8] se cumple t * exp(-(t/4)^2) >= 0, por lo que q'(t) <= -1 < 0.
+Asi, q(t) es estrictamente decreciente en [0, 8], garantizando que la raiz t* es unica.
+Ademas, V'(t) > 0 para t en [0, t*) y V'(t) < 0 para t en (t*, 8] (y V''(t*) = q'(t*) < 0), por lo que t* corresponde al maximo absoluto de V(t) en [0, 8].
+
+b) Resolucion numerica:
+Metodo elegido: Metodo de Biseccion en [a0, b0] = [0, 8]. Se elige porque q(t) es continua y cumple la condicion de Bolzano q(0)*q(8) < 0, lo que garantiza convergencia segura sin requerir derivadas ni aproximacion inicial cercana.
+
+Criterio de parada: cota de error prospectivo en la variable t:
+|t* - t_k| <= (b0 - a0) / 2^k < 0.05
+Para b0 - a0 = 8, se requiere 2^k > 8 / 0.05 = 160, lo cual se cumple con k = 8 iteraciones (2^8 = 256).
+
+Iteraciones principales (m_i = (a_i + b_i)/2):
+i=1: [0.000000, 8.000000], m_1 = 4.000000, q(m_1) = -1.056964, cota = 4.000000
+i=2: [0.000000, 4.000000], m_2 = 2.000000, q(m_2) = +4.230406, cota = 2.000000
+i=3: [2.000000, 4.000000], m_3 = 3.000000, q(m_3) = +1.558263, cota = 1.000000
+i=4: [3.000000, 4.000000], m_4 = 3.500000, q(m_4) = +0.220346, cota = 0.500000
+i=5: [3.500000, 4.000000], m_5 = 3.750000, q(m_5) = -0.428105, cota = 0.250000
+i=6: [3.500000, 3.750000], m_6 = 3.625000, q(m_6) = -0.106086, cota = 0.125000
+i=7: [3.500000, 3.625000], m_7 = 3.562500, q(m_7) = +0.056612, cota = 0.062500
+i=8: [3.562500, 3.625000], m_8 = 3.593750, q(m_8) = -0.024871, cota = 0.031250
+
+Resultado: t_max = 3.593750 minutos, con cota de error absoluto (8 - 0)/2^8 = 0.031250 < 0.05 minutos.
+
+c) Integral del volumen y Trapecios Compuesto:
+
+Integral a evaluar:
+  V(t_max) = 30 + integral_0^{3.59375} (8 * exp(-(t/4)^2) - t) dt
+
+Con b - a = 3.59375, h = (b - a) / n y M = max_{t in [0,8]} |q''(t)| <= 1:
+  I_n = (h / 2) * [q(t_0) + 2 * sum_{i=1}^{n-1} q(t_i) + q(t_n)]
+  |E_T| <= ((b - a) * h^2 / 12) * M = (3.59375 * h^2) / 12
+
+1) Caso n = 2 (h = 1.796875):
+   - Integral aprox.:      I_2 = 15.684514 L
+   - Volumen aprox.:       V_2 = 30 + 15.684514 = 45.684514 L
+   - Cota de error:        |E_T,2| <= 0.966946 L
+   - Intervalo V(t_max):   [44.717568, 46.651460] L
+
+2) Caso n = 4 (h = 0.8984375):
+   - Integral aprox.:      I_4 = 16.011842 L
+   - Volumen aprox.:       V_4 = 30 + 16.011842 = 46.011842 L
+   - Cota de error:        |E_T,4| <= 0.241737 L
+   - Intervalo V(t_max):   [45.770105, 46.253578] L
+
+3) Caso n = 8 (h = 0.44921875):
+   - Integral aprox.:      I_8 = 16.092959 L
+   - Volumen aprox.:       V_8 = 30 + 16.092959 = 46.092959 L
+   - Cota de error:        |E_T,8| <= 0.060434 L
+   - Intervalo V(t_max):   [46.032525, 46.153393] L
+
+d) Conclusiones:
+- No estoy de acuerdo con el operario. La alarma funciona correctamente: el volumen maximo garantizado supera los 46 litros (entre 46.032525 L y 46.153393 L con n = 8), por lo que el tanque alcanzo y supero el umbral de activacion durante el ciclo antes de vaciarse parcialmente hasta 26.23 L.
+- La menor cantidad de subintervalos entre las ensayadas que permite fundamentar esta conclusion es n = 8. Con n = 2 ni siquiera la aproximacion supera 46 L (V_2 = 45.684514 L). Con n = 4, aunque V_4 = 46.011842 L > 46 L, al considerar la cota de error el extremo inferior queda por debajo de 46 L (45.770105 L < 46 L), por lo que no se puede asegurar que se haya alcanzado el umbral. Con n = 8 se garantiza V_8 - |E_T,8| = 46.032525 L > 46 L.
+- El volumen final es inferior al inicial porque durante [0, t*) el caudal de entrada supera al de salida (q(t) > 0, el tanque se llena desde 30 L hasta superar 46 L), mientras que en (t*, 8] la bomba extrae mas agua de la que ingresa (q(t) < 0) y el volumen desciende. Como la perdida neta en [t*, 8] (aprox. -19.89 L) supera a la ganancia en [0, t*] (aprox. +16.12 L), el balance total en [0, 8] es negativo (~ -3.77 L) y el tanque finaliza con ~26.23 L < 30 L.
+
+Aclaraciones de nomenclatura para correccion:
+algunos simbolos matematicos se rompen al pegarlos en este cuadro de texto, por lo que aclaro la notacion utilizada:
+- _ indica subindice y ^ indica potencia o superindice. Ejemplo: t_max es t sub max, E_T,8 es el error de trapecios para n = 8, y (t/4)^2 es (t/4) al cuadrado.
+- integral_a^b (...) dt indica integral definida desde a hasta b. Ejemplo: integral_0^{3.59375} (...) dt es la integral entre 0 y 3.59375.
+- tau y dtau representan la variable muda de integracion y su diferencial (para no repetir t, que es el limite superior en V(t)).
+- sum_{i=1}^{n-1} indica sumatoria desde i=1 hasta n-1.
+- exp(...) indica la funcion exponencial e^(...). Ejemplo: exp(-(t/4)^2) es e elevado a -(t/4)^2.

@@ -1,0 +1,57 @@
+Resolucion Ejercicio 3 - Final 2026-12-17
+
+1. Calculo y validacion:
+Se reutilizaron los modulos de la catedra:
+- 2do-parcial/05-aproximacion-funciones/polinomio-interpolante/python/polinomio_interpolante.py (sistema de Vandermonde + validacion contra np.polyfit y scipy.interpolate.BarycentricInterpolator)
+- 2do-parcial/05-aproximacion-funciones/minimos-cuadrados/python/minimos_cuadrados.py (ecuaciones normales con Cholesky + validacion contra np.polyfit)
+
+Comando ejecutado:
+  uv run python finales/2026-12-17/ejercicio-3/resolver_ej3.py
+
+2. Resultados numericos:
+Inciso 1 (Polinomio interpolante sobre 9 puntos):
+- Grado maximo teorico: 8 (n = M - 1 = 8). Numero de condicion cond(V) = 5.3555e+03.
+- Coeficientes obtenidos (exactos hasta precision de maquina):
+  a_0 = 4.5000, a_1 = -14.2500, a_2 = -16.5000, a_3 = 5.2500, a_4 = 3.0000
+  a_5 = 0, a_6 = 0, a_7 = 0, a_8 = 0.
+- Particularidad: aunque hay 9 puntos (polinomio interpolante unico de grado <= 8), los coeficientes de grado 5 a 8 son nulos, resultando exactamente un polinomio de grado 4.
+
+Inciso 2 (Minimos cuadrados sobre y2):
+- Analisis por grado (criterio de varianza minima sigma^2(n) = SSE / (M - n - 1)):
+  Grado 1: SSE = 1122.783443, RMS = 11.169320, sigma^2 = 160.397635
+  Grado 2: SSE = 780.407671, RMS = 9.311926, sigma^2 = 130.067945
+  Grado 3: SSE = 180.395145, RMS = 4.477042, sigma^2 = 36.079029
+  Grado 4: SSE = 1.496857, RMS = 0.407820, sigma^2 = 0.374214  (minimo local claro)
+  Grado 5: SSE = 1.150917, RMS = 0.357603, sigma^2 = 0.383639
+  Grado 6: SSE = 0.971233, RMS = 0.328504, sigma^2 = 0.485616
+- Se elige grado 4 porque conserva la forma del diseno original (grado 4) y minimiza la varianza sin sobreajustar el ruido de medicion.
+- Coeficientes (4 decimales):
+  P_mc(x) = 2.7900 x^4 + 5.1900 x^3 - 15.6763 x^2 - 14.1406 x + 4.3028
+
+Inciso 3 (Grafico y error del ajuste):
+- Graficos generados con 500 puntos en [-2, 2]:
+  - grafico_1_interpolacion.png
+  - grafico_3_minimos_cuadrados.png
+  - grafico_comparacion.png
+- Cuantificacion del error:
+  - SSE = sum((y2_i - P_mc(x_i))^2) = 1.4969
+  - RMS = sqrt(SSE / M) = 0.4078
+  - Varianza sigma^2 = SSE / (M - n - 1) = 1.4969 / (9 - 4 - 1) = 0.3742 (desvio estandar sigma = 0.6117)
+
+Inciso 4 (Evaluacion en x = 0.3 y x = 6):
+- x = 0.3 (interpolacion / dentro de [-2, 2]):
+  P_interp(0.3) = -1.0940 (-1.093950)
+  P_mc(0.3) = -1.1875 (-1.187470)
+  Resultados validos y consistentes (diferencia atribuible a las desviaciones de obra).
+- x = 6 (extrapolacion / fuera de [-2, 2]):
+  P_interp(6) = 4347.0000
+  P_mc(6) = 4092.0315
+  Resultados no validos: es extrapolacion muy alejada del dominio de los datos [-2, 2]; el termino x^4 amplifica fuertemente cualquier incertidumbre y no hay informacion fisica del trazado fuera del intervalo.
+
+3. Citas de catedra:
+- Teoria:
+  - teoria/ppts-y-clases/Aproximación I.2020.md (unicidad del polinomio interpolante, extrapolacion, criterio de varianza minima).
+  - teoria/ppts-y-clases/CLASE10_20 (minimos cuadrados- spline).md (minimos cuadrados polinomiales, RMS y varianza al cuadrado sigma^2).
+- Practica:
+  - 2do-parcial/05-aproximacion-funciones/polinomio-interpolante/python/polinomio_interpolante.py
+  - 2do-parcial/05-aproximacion-funciones/minimos-cuadrados/python/minimos_cuadrados.py

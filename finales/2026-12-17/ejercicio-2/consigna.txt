@@ -1,0 +1,12 @@
+Final 2026-12-17 - Pregunta 2
+Fuente: captura de pantalla del examen final (2026-12-17).
+
+Seleccione las afirmaciones verdaderas
+Seleccione una o mas de una:
+
+a. El metodo deaproximacion por polinomio de Lagrange permite encontrar un polinomio de grado n-1, siendo n la cantidad de datos, cuyo error en los valores dato es 0.
+b. El metodo de aproximacion por polinomio de Newton ascendente y descendente permite encontrar dos polinomios diferentes de grado n-1, siendo n la cantidad de datos.
+c. Los metodos de Euler Modificado y Runge Kutta 2 para la resolucion de EDO, permiten estimar los valores de una funcion a partir del calculo de una o dos derivadas primeras de dicha funcion en un intervalo determinado.
+d. No es posible obtener el mismo resultado para una EDO, con los metodos de Euler, Euler Modificado y Runge Kutta 4, ya que este ultimo es considerablemente mejor que los dos primeros.
+e. Los metodos de Newton-Cotes para integracion, se basan en aproximar la integral de una funcion desconocida mediante la aproximacion hecha por un polinomio interpolante de Newton y el calculo del valor de la integral de ese polinomio.
+f. El metodo de Romberg para aproximar integrales, diverge cuando la cantidad de puntos dato es inadecuada para dicho metodo.

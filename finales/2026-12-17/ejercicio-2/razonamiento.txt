@@ -1,0 +1,28 @@
+Analisis de cada afirmacion - Final 2026-12-17 - Ejercicio 2
+
+a. VERDADERA.
+Con n puntos dato, el polinomio interpolante de Lagrange tiene grado <= n-1 (grado n-1 en el caso general) y cumple P(x_i) = f(x_i) en todos los nodos, por lo que el error de interpolacion en los valores dato es 0.
+
+b. FALSA.
+Por el teorema de unicidad del polinomio interpolante, dados n puntos distintos existe un unico polinomio de grado <= n-1 que pasa por todos ellos. Newton con diferencias ascendentes y Newton con diferencias descendentes son dos formas equivalentes de expresar el mismo polinomio interpolante (cuando se usan los n datos), no dos polinomios diferentes.
+
+c. VERDADERA.
+Tanto Euler Modificado (Heun, caso particular de RK2 con a = b = 1/2, alpha = beta = 1) como Runge-Kutta de 2do orden (RK2) estiman y_{n+1} usando unicamente evaluaciones de la derivada primera y' = f(x, y) en el intervalo [x_n, x_{n+1}] (K1 y K2), sin requerir derivadas de orden superior.
+
+d. FALSA.
+Si la solucion exacta de la EDO es una funcion lineal (y' = cte, por lo tanto y'' = 0 y derivadas superiores nulas), los errores de truncamiento de Euler, Euler Modificado y Runge-Kutta 4 son todos iguales a cero, por lo que los tres metodos obtienen exactamente el mismo resultado.
+
+e. VERDADERA.
+Las formulas de Newton-Cotes (para puntos equiespaciados) aproximan la integral definida de f(x) en [a, b] mediante la integral de un polinomio interpolante p_n(x). En la deduccion de la catedra, p_n(x) se construye como un polinomio interpolante de Newton (por diferencias finitas ascendentes) y se integra dicho polinomio.
+
+f. FALSA.
+El metodo de Romberg no "diverge" si la cantidad de puntos es inadecuada; simplemente no puede aplicarse, ya que requiere exactamente 2^N + 1 puntos equiespaciados (2^N trapecios) para ir duplicando la cantidad de subintervalos y aplicar extrapolacion de Richardson.
+
+Conclusion:
+Afirmaciones verdaderas: a, c, e.
+
+Fuentes teoricas y practicas de catedra (validadas tambien en los archivos originales):
+- teoria/ppts-y-clases/CLASE9_23.pdf (y .md), pags. 24-25 (Unicidad del Polinomio Interpolante), pags. 28 y 31 (Lagrange: error nulo en los nodos), pags. 48-50 (Newton con Diferencias Ascendentes y Descendentes).
+- teoria/ppts-y-clases/CLASE3_23.pdf (y .md), pags. 26-28 (Metodo de Euler Modificado / Heun), pags. 37-43 (Metodos de Runge-Kutta de 2do. Orden y Euler Mejorado).
+- teoria/ppts-y-clases/CLASE11_23.pdf (y .md), pags. 5-11 (Metodos de Newton-Cotes mediante polinomio interpolante de Newton), pags. 36 y 55-58 (Metodo de Romberg: solo puede utilizarse con 2^N + 1 puntos).
+- finales/Ejercicios de Final resueltos.pdf (y .md), pag. 1 ej. 2 (Euler vs Euler Modificado con derivada constante -> FALSO que nunca den igual), pag. 3 ej. 11 (Romberg y cantidad de puntos -> problema de aplicabilidad, no divergencia), pag. 14 ej. 13 (Newton-Cotes).

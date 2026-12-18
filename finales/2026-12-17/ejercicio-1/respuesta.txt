@@ -1,0 +1,8 @@
+Opciones verdaderas: b y d.
+
+Justificacion breve:
+- a (Falsa): Gauss-Jordan es un metodo directo y no trabaja con tolerancia; Jacobi es iterativo y depende de su convergencia.
+- b (Verdadera): Los metodos indirectos dividen por a_ii en cada paso, por lo que un 0 en la diagonal impide aplicarlos sin reordenar filas o usar un metodo con pivoteo.
+- c (Falsa): La convergencia de un metodo indirecto lineal depende de la matriz del sistema, no del vector inicial.
+- d (Verdadera): Los metodos cerrados (como Biseccion) mantienen la raiz acotada en [a, b] por Bolzano y no divergen.
+- e (Falsa): La condicion suficiente de convergencia de Punto Fijo (x = g(x)) es |g'(x)| < 1 en un entorno de la raiz, no |f'(x)| /= 0.

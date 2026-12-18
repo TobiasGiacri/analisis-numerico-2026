@@ -1,0 +1,32 @@
+Analisis de cada afirmacion (Pregunta 1):
+
+a. FALSA.
+- Gauss-Jordan es un metodo directo (no utiliza tolerancia ni iteraciones; obtiene la solucion exacta salvo errores de redondeo si la matriz es no singular).
+- Jacobi es un metodo indirecto (iterativo) que requiere una tolerancia como criterio de corte, y ademas solo converge si se cumplen las condiciones de convergencia (por ejemplo, matriz estrictamente diagonalmente dominante, delta < 1). Por lo tanto, no es cierto que ambos metodos obtengan resultados que satisfacen una misma tolerancia.
+
+b. VERDADERA.
+- En los metodos indirectos (Jacobi, Gauss-Seidel, SOR), cada componente se actualiza dividiendo por el elemento diagonal a_ii:
+  x_i^(k) = (1 / a_ii) * [b_i - sum_{j != i} a_ij * x_j^(k-1)]
+  Si existe un 0 en la diagonal (a_ii = 0), se produce una division por cero y no se puede aplicar el metodo indirecto directamente.
+- Para resolver el sistema es necesario reordenar las ecuaciones (permutar filas para quitar los ceros de la diagonal y, de ser posible, lograr dominancia diagonal) o utilizar un metodo directo con tacticas de pivoteo (parcial o total) para evitar la division por cero.
+
+c. FALSA.
+- En los metodos iterativos lineales (Jacobi, Gauss-Seidel), la convergencia depende de la matriz de iteracion (norma < 1 / dominancia diagonal estricta), no del vector inicial X^(0). Si el metodo diverge para un sistema dado, cambiar el valor inicial no lo hace converger (salvo iniciar exactamente en la solucion); y si converge, converge a la misma solucion unica independientemente de X^(0).
+
+d. VERDADERA.
+- Los metodos cerrados para ecuaciones no lineales (en la catedra: Biseccion) parten de un intervalo [a, b] donde f es continua y f(a)*f(b) < 0 (Teorema de Bolzano), garantizando que la raiz permanece encerrada en el intervalo en cada iteracion. Por lo tanto, siempre convergen y nunca divergen.
+
+e. FALSA.
+- En el metodo de Punto Fijo, la ecuacion f(x) = 0 se reescribe como x = g(x), y la condicion suficiente de convergencia (Teorema de Punto Fijo) es que g(x) y g'(x) sean continuas en un entorno de la raiz y |g'(x)| <= L < 1 en ese intervalo (funcion contractiva), no |f'(x)| /= 0.
+
+Conclusion:
+Las afirmaciones verdaderas son: b y d.
+
+Citas de catedra (verificadas en archivos originales PDF y sus .md):
+- Teoricas:
+  - teoria/ppts-y-clases/CLASE5_25.pdf y CLASE5_25.md (Metodos Directos, Gauss-Jordan, Tacticas de pivoteo parcial/total, pags. 16, 25-33).
+  - teoria/ppts-y-clases/CLASE6_25.pdf y CLASE6_25.md (Metodos Iterativos vs Directos, Jacobi con division por a_ii, Gauss-Seidel, criterios de detencion con tolerancia y convergencia por dominancia diagonal estricta, pags. 25-26, 31-47).
+  - teoria/ppts-y-clases/CLASE12_23.pdf y CLASE12_23.md (Teorema de Bolzano y cota prospectiva en Biseccion, pags. 8-10; Convergencia de Punto Fijo |g'(x)| <= L < 1, pags. 16, 24-25).
+  - resumenes/Resumen Final.pdf y Resumen Final.md (Tacticas de pivote, Metodos iterativos, Biseccion, Punto Fijo, pags. 9, 13, 15-16).
+- Practicas / Finales previos:
+  - finales/Ejercicios de Final resueltos.pdf y .md (Pregunta 15, pag. 4: Gauss-Jordan es metodo directo, no iterativo).

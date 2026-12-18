@@ -1,0 +1,49 @@
+Final 2026-12-17 - Ejercicio 5 (Sistemas de EDO - PVI)
+
+1. Planteo del PVI como sistema de 1er orden:
+Variables de estado:
+  y1(t) = x1(t)
+  y2(t) = x1'(t)
+  y3(t) = x2(t)
+  y4(t) = x2'(t)
+
+Con K1 = 148, K2 = 50, K3 = 132, M1 = 196, M2 = 252, c = 140:
+  K1 + K2 = 198, K2 + K3 = 182
+  y1' = y2
+  y2' = (-198*y1 - 140*y2 + 50*y3 + 140*y4) / 196
+  y3' = y4
+  y4' = (50*y1 + 140*y2 - 182*y3 - 140*y4) / 252
+Condicion inicial en t0 = 0: Y(0) = [1.5, 0, -2.8, 0]^T.
+
+2. Analisis de estabilidad y eleccion del metodo en b) (12 valores en [0, 11], h = 1.0):
+Autovalores de la matriz A del sistema autonomo:
+  lam_{1,2} = -0.628072 +/- 0.837183j  (|lam| = 1.046590)
+  lam_{3,4} = -0.006848 +/- 0.787289j  (|lam| = 0.787319)
+
+Con h = 1.0:
+- Euler Simple (error local O(h^2), global O(h)): es inestable para el modo poco amortiguado
+  (|1 + h*lam_{3,4}| = |0.993152 + 0.787289j| = 1.2673 > 1), amplificando la oscilacion
+  hasta un error maximo de 1.058822e+01 respecto a la solucion exacta (expm).
+- Euler Modificado (error local O(h^3), global O(h^2)): aunque no explota, acumula un error
+  de fase y amplitud muy elevado con h = 1.0 (error maximo 8.339721e-01).
+- RK4 (error local O(h^5), global O(h^4)): con h = 1.0 se mantiene dentro de la region de
+  estabilidad (|h*lam_max| = 1.047 < 2.785) y obtiene error maximo 2.731016e-02.
+
+3. Ejecucion y validacion (uv run python finales/2026-12-17/ejercicio-5/resolver_ej5.py):
+- Script base del repo: 1er-parcial/02-edo-pvi/sistemas-edo/python/sistemas_edo.py (solve_sistema_edo)
+- Validado contra scipy.linalg.expm (sistema autonomo) y scipy.integrate.solve_ivp (DOP853, rtol=1e-12, atol=1e-14).
+- En c) se elige RK4 con h = 0.05 porque divide exactamente a los instantes pedidos
+  (2.5 = 50*0.05, 8.25 = 165*0.05, 10.75 = 215*0.05) y a t = 5, 10, reduciendo el error
+  de truncamiento a ~1e-7 (verificado contra DOP853: max err = 1.29e-07) en solo 220 pasos,
+  con error de redondeo despreciable en float64.
+- En d) se integra el sistema forzado (termino + 120*cos(1.3*t) en la primera ecuacion) con
+  RK4 y h = 0.05 (verificado contra DOP853 con error < 1e-6).
+  Las diferencias |b - c| (~4.6e-3 a 1.1e-2) reflejan el error de discretizacion por el paso
+  grueso h = 1 en b), mientras que |b - d| y |c - d| (~0.25 a 0.40) reflejan el cambio fisico
+  introducido por la fuerza armonica externa aplicada sobre la masa 1.
+
+Citas de catedra:
+- Teoria: teoria/ppts-y-clases/CLASE3_23.md (Pags. 12-32: error local/global, Euler Simple,
+  Euler Modificado, Runge-Kutta) y teoria/ppts-y-clases/CLASE4_23.md (Pags. 1-30: RK 4to orden,
+  Runge-Kutta-Fehlberg y estabilidad).
+- Practica: 1er-parcial/02-edo-pvi/sistemas-edo/python/sistemas_edo.py.

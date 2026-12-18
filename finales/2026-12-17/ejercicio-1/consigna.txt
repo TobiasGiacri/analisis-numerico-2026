@@ -1,0 +1,10 @@
+Final 2026-12-17 - Pregunta 1 (0 sobre 5,00)
+
+Seleccione la/las afirmaciones verdaderas:
+Seleccione una o mas de una:
+
+a. Resolviendo un sistema de ecuaciones lineales por el metodo de Jacobi y Gauss-Jordan, obtengo dos resultados que satisfacen la misma tolerancia.
+b. La presencia de un 0 en la diagonal en un sistema de ecuaciones lineales, no permite la resolucion mediante un metodo indirecto. Es necesario reordenar el sistema o utilizar un metodo con pivoteo.
+c. La resolucion de un sistema de ecuaciones lineales mediante un metodo indirecto, siempre mejora si se aplica el mismo metodo pero con diferentes valores iniciales.
+d. Los metodos cerrados para una ecuacion no-lineal, no divergen.
+e. El metodo de punto fijo para una ecuacion no-lineal f(x), converge si la |f'(x)| /= 0.

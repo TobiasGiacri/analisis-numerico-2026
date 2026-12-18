@@ -1,0 +1,46 @@
+RAZONAMIENTO Y VALIDACION - EJERCICIO 4 (FINAL 2026-12-17)
+
+1. Scripts y comandos ejecutados:
+- Se reutilizaron los modulos de catedra del repositorio:
+  - 2do-parcial/07-ecuaciones-no-lineales/biseccion/python/biseccion.py
+  - 2do-parcial/06-integracion-numerica/trapecios/python/trapecios.py
+- Script de resolucion y validacion: finales/2026-12-17/ejercicio-4/resolver_ej4.py
+- Comando ejecutado: uv run python finales/2026-12-17/ejercicio-4/resolver_ej4.py
+
+2. Resultados numericos y contraste contra scipy:
+- Inciso (a) y (b):
+  - q(t) = 8 * exp(-(t/4)^2) - t, en [0, 8].
+  - q(0) = 8.0 > 0, q(8) = -7.853475 < 0.
+  - q'(t) = -t * exp(-(t/4)^2) - 1 <= -1 < 0 para todo t in [0, 8].
+  - Biseccion con criterio="x" ((b0 - a0)/2^k <= 0.05):
+    - k = 8 iteraciones -> t_max = 3.59375000 min, q(t_max) = -0.02487079.
+    - Cota de error prospectivo: (8 - 0)/2^8 = 0.03125000 min < 0.05 min.
+    - Referencia scipy.optimize.brentq: t_exact = 3.584200883120 min.
+    - Error real: |t_exact - t_8| = 0.00954912 min (< 0.03125 < 0.05).
+
+- Inciso (c):
+  - Integral: V(t_max) = 30 + integral_0^{3.59375} (8*exp(-(t/4)^2) - t) dt.
+  - Referencia exacta (scipy.integrate.quad):
+    - I([0, t_max]) = 16.11993475 L -> V(t_max) = 46.11993475 L.
+    - V(8) = 26.226605 L (coincide con ~26.23 L del enunciado).
+  - Trapecios compuesto (validado contra scipy.integrate.trapezoid con rtol=1e-12):
+    - n = 2 (h = 1.796875): I_2 = 15.68451390 L, V_2 = 45.68451390 L,
+      |E_T,2| <= (3.59375 * h^2 / 12) * 1 = 0.96694628 L -> V in [44.717568, 46.651460] L.
+    - n = 4 (h = 0.8984375): I_4 = 16.01184177 L, V_4 = 46.01184177 L,
+      |E_T,4| <= 0.24173657 L -> V in [45.770105, 46.253578] L.
+    - n = 8 (h = 0.44921875): I_8 = 16.09295877 L, V_8 = 46.09295877 L,
+      |E_T,8| <= 0.06043414 L -> V in [46.032525, 46.153393] L.
+
+- Inciso (d):
+  - Con n = 8, V_8 - |E_T,8| = 46.032525 L > 46 L, garantizando que el volumen supero los 46 L y la alarma funciono bien.
+  - Con n = 4, V_4 - |E_T,4| = 45.770105 L < 46 L (no garantiza superar 46 L).
+  - Con n = 2, V_2 = 45.684514 L < 46 L y V_2 - |E_T,2| = 44.717568 L < 46 L.
+
+3. Citas de fuentes teoricas y practicas de la catedra:
+- Teoria (Ecuaciones no lineales - Biseccion):
+  - teoria/ppts-y-clases/CLASE12_23.md, pag. 7 (Teorema de Bolzano) y pag. 9 (Error prospectivo |x - x_n| <= (b - a)/2^n = eps).
+- Teoria (Integracion numerica - Trapecios compuesto):
+  - teoria/ppts-y-clases/CLASE11_23.md, pags. 15-17 (Formula de Trapecios Compuesto y cota de error global -(b-a)*h^2/12 * f''(xi)).
+- Practica (Scripts del repositorio):
+  - 2do-parcial/07-ecuaciones-no-lineales/biseccion/python/biseccion.py
+  - 2do-parcial/06-integracion-numerica/trapecios/python/trapecios.py

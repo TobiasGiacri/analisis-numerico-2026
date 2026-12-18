@@ -1,0 +1,9 @@
+Afirmaciones verdaderas: a, c, e.
+
+Justificacion breve:
+- a (V): El polinomio de Lagrange para n datos es de grado n-1 (<= n-1) y pasa exactamente por los n puntos dato, por lo que su error en ellos es 0.
+- b (F): Por unicidad del polinomio interpolante, Newton ascendente y descendente representan el mismo polinomio unico para los n datos, no dos polinomios diferentes.
+- c (V): Euler Modificado (Heun) y RK2 calculan el incremento usando evaluaciones de la derivada primera y' = f(x, y) en el intervalo (una o dos evaluaciones de derivada primera), sin derivadas de orden superior.
+- d (F): Ante una EDO cuya solucion es lineal (y'' = 0), Euler, Euler Modificado y RK4 tienen error de truncamiento nulo y arrojan el mismo resultado.
+- e (V): Newton-Cotes aproxima la integral de f(x) integrando el polinomio interpolante de Newton construido sobre los puntos dato equiespaciados.
+- f (F): Romberg no diverge por cantidad inadecuada de puntos; directamente no es aplicable si no se dispone de 2^N + 1 puntos equiespaciados.

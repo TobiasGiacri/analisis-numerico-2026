@@ -1,0 +1,34 @@
+1. Polinomio interpolante:
+Con M = 9 puntos distintos, existe un unico polinomio interpolante de grado a lo sumo 8. Resolviendo el sistema de Vandermonde se obtiene (coeficientes a 4 decimales):
+
+P_interp(x) = 3.0000*x^4 + 5.2500*x^3 - 16.5000*x^2 - 14.2500*x + 4.5000
+
+Particularidad observada: aunque se interpolaron 9 puntos (grado teorico maximo 8), los coeficientes de x^8, x^7, x^6 y x^5 resultaron nulos, por lo que el trazado original responde exactamente a un polinomio de grado 4.
+(El grafico se adjunta en el campo correspondiente usando 500 puntos en [-2, 2]).
+
+2. Nueva funcion para los datos medidos en obra (y2):
+- Metodo empleado: Minimos Cuadrados (regresion polinomial). Como las mediciones presentan desviaciones experimentales respecto del diseno y no se exige pasar exactamente por cada punto, interpolar copiaria el ruido e introduciria oscilaciones innecesarias. Minimos cuadrados busca una curva suave que minimice la suma de los cuadrados de los residuos.
+- Forma de la funcion elegida: Polinomio de grado 4. Se justifica porque conserva la forma general del diseno original (grado 4) y ademas cumple el criterio de varianza minima: al pasar de grado 3 (sigma^2 = 36.0790) a grado 4 (sigma^2 = 0.3742) la varianza cae drasticamente, mientras que para grado 5 vuelve a aumentar (sigma^2 = 0.3836), indicando que grados mayores sobreajustan el ruido.
+
+Funcion obtenida en forma desarrollada (4 decimales):
+P_mc(x) = 2.7900*x^4 + 5.1900*x^3 - 15.6763*x^2 - 14.1406*x + 4.3028
+
+3. Grafico y cuantificacion del error del ajuste:
+(El grafico con 500 puntos en [-2, 2] y los puntos medidos se adjunta en el campo correspondiente).
+Si es posible cuantificar el error del ajuste mediante las metricas de residuos:
+- Suma de cuadrados de los residuos (SSE):
+  SSE = sum_{i=1}^{9} (y2_i - P_mc(x_i))^2 = 1.4969
+- Error medio cuadratico (RMS):
+  RMS = sqrt(SSE / M) = sqrt(1.4969 / 9) = 0.4078
+- Varianza del ajuste (para M = 9, grado n = 4):
+  sigma^2 = SSE / (M - n - 1) = 1.4969 / (9 - 4 - 1) = 0.3742  (desvio estandar sigma = 0.6117)
+
+4. Evaluacion en x = 0.3 y x = 6 y analisis de validez:
+- Para x = 0.3:
+  P_interp(0.3) = -1.0940
+  P_mc(0.3) = -1.1875
+  Validez: ambos resultados son validos porque x = 0.3 pertenece al intervalo de muestreo [-2, 2] (interpolacion). Los valores son cercanos y su diferencia refleja las desviaciones medidas en obra.
+- Para x = 6:
+  P_interp(6) = 4347.0000
+  P_mc(6) = 4092.0315
+  Validez: ambos resultados NO son validos porque x = 6 esta muy fuera del intervalo [-2, 2] (extrapolacion). Fuera del dominio de datos el termino x^4 crece de forma desmedida, amplificando cualquier error de medicion o de modelo, sin garantia fisica de que la pared siga esa curva.
